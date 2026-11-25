@@ -1,44 +1,61 @@
-import { FlaskConical } from 'lucide-react';
-import { Badge } from '../../components/ui/Badge';
+import { useMemo, useState } from 'react';
+import { DayStrip } from '../../components/calendar/DayStrip';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { useDayActivities } from '../../hooks/data/useDayActivities';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
-import { formatLongDate, getGreeting } from '../../utils/date';
+import { formatFullDate, formatLongDate, getGreeting, isSameDay, toISODate } from '../../utils/date';
+import { DayRecap } from './components/DayRecap';
 import { ModuleCard } from './components/ModuleCard';
-import { SAMPLE_MODULE_PREVIEWS } from './sampleData';
+import { NutritionGauges } from './components/NutritionGauges';
+import { useModulePreviews } from './useModulePreviews';
 
 export function DashboardPage() {
   useDocumentTitle('Dashboard');
   const now = new Date();
+  const [selected, setSelected] = useState(now);
+  const selectedISO = toISODate(selected);
+
+  const { byDate } = useDayActivities();
+  const activeDays = useMemo(() => new Set(byDate.keys()), [byDate]);
+  const dayActivities = byDate.get(selectedISO) ?? [];
+  const previews = useModulePreviews();
+  const isToday = isSameDay(selected, now);
 
   return (
     <>
-      <PageHeader
-        eyebrow={formatLongDate(now)}
-        title={getGreeting(now)}
-        description="Voici un aperçu de vos activités sportives."
-        actions={
-          <Badge tone="accent">
-            <FlaskConical className="size-3" aria-hidden />
-            Données d'exemple
-          </Badge>
-        }
-      />
+      <PageHeader eyebrow={formatLongDate(now)} title={getGreeting(now)} description="Voici un aperçu de vos activités sportives." />
 
-      <section aria-labelledby="modules-heading">
-        <div className="mb-4 flex items-baseline justify-between">
+      <DayStrip selected={selected} onSelect={setSelected} activeDays={activeDays} />
+
+      <section aria-labelledby="recap-heading" className="mt-8">
+        <h2 id="recap-heading" className="mb-4 text-[17px] font-semibold tracking-[-0.015em]">
+          {isToday ? 'Aujourd’hui' : formatFullDate(selected)}
+          {dayActivities.length > 0 && (
+            <span className="ml-2 text-[14px] font-normal text-subtle">
+              {dayActivities.length} activité{dayActivities.length > 1 ? 's' : ''}
+            </span>
+          )}
+        </h2>
+        <DayRecap activities={dayActivities} />
+      </section>
+
+      <section aria-labelledby="nutrition-heading" className="mt-10">
+        <h2 id="nutrition-heading" className="mb-4 text-[17px] font-semibold tracking-[-0.015em]">
+          Nutrition
+        </h2>
+        <NutritionGauges date={selectedISO} />
+      </section>
+
+      <section aria-labelledby="modules-heading" className="mt-10">
+        <div className="mb-4 flex items-baseline justify-between gap-4">
           <h2 id="modules-heading" className="text-[17px] font-semibold tracking-[-0.015em]">
             Modules
           </h2>
-          <p className="text-[13px] text-subtle">Valeurs fictives, à titre d'illustration</p>
+          <p className="text-right text-[12px] text-subtle">Boxe et Cardio : valeurs fictives, à titre d’illustration</p>
         </div>
-
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {SAMPLE_MODULE_PREVIEWS.map((preview, index) => (
-            <ModuleCard
-              key={preview.sectionId}
-              preview={preview}
-              className={index === 0 ? 'sm:col-span-2' : undefined}
-            />
+          {previews.map((preview) => (
+            <ModuleCard key={preview.sectionId} preview={preview} />
           ))}
         </div>
       </section>

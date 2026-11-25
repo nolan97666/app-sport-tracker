@@ -6,6 +6,7 @@ import {
   LayoutGrid,
   Salad,
   Settings,
+  Volleyball,
 } from 'lucide-react';
 import type { NavItem, SectionId } from '../types/navigation';
 
@@ -27,7 +28,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: 'Nutrition',
     path: '/nutrition',
     icon: Salad,
-    description: 'Calories, macronutriments et hydratation.',
+    description: 'Journal alimentaire, calories et macronutriments.',
     mobilePrimary: true,
   },
   {
@@ -52,15 +53,23 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/cardio',
     icon: HeartPulse,
     description: 'Course, vélo, marche et endurance.',
-    mobilePrimary: true,
+    mobilePrimary: false,
+  },
+  {
+    id: 'free',
+    label: 'Activité libre',
+    path: '/activite-libre',
+    icon: Volleyball,
+    description: 'Football, tennis, randonnée et autres sports.',
+    mobilePrimary: false,
   },
   {
     id: 'progress',
     label: 'Progression',
     path: '/progression',
     icon: ChartLine,
-    description: 'Évolution de vos performances dans le temps.',
-    mobilePrimary: false,
+    description: 'Mesures, photos et évolution physique.',
+    mobilePrimary: true,
   },
   {
     id: 'settings',
@@ -84,7 +93,7 @@ export const NAV_GROUPS: ReadonlyArray<{ title: string | null; items: readonly N
   {
     title: 'Entraînement',
     items: NAV_ITEMS.filter((item) =>
-      (['nutrition', 'strength', 'boxing', 'cardio'] as SectionId[]).includes(item.id),
+      (['nutrition', 'strength', 'boxing', 'cardio', 'free'] as SectionId[]).includes(item.id),
     ),
   },
   {

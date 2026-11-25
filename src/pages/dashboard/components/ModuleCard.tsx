@@ -22,7 +22,7 @@ export function ModuleCard({ preview, className }: ModuleCardProps) {
       <Card interactive className="flex h-full flex-col">
         <div className="flex items-center gap-3">
           <IconTile icon={section.icon} />
-          <span className="flex-1 text-[15px] font-medium">{section.label}</span>
+          <span className="flex-1 truncate text-[15px] font-medium">{section.label}</span>
           <ArrowUpRight
             className="size-4 text-subtle opacity-0 transition-all duration-300 ease-apple group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
             aria-hidden
@@ -41,9 +41,11 @@ export function ModuleCard({ preview, className }: ModuleCardProps) {
           <PreviewVisualView visual={preview.visual} />
         </div>
 
-        <div className="mt-5 border-t border-hairline pt-4">
-          <Badge>Exemple</Badge>
-        </div>
+        {preview.isSample && (
+          <div className="mt-5 border-t border-hairline pt-4">
+            <Badge>Exemple · données fictives</Badge>
+          </div>
+        )}
       </Card>
     </Link>
   );

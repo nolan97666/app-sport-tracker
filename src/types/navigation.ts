@@ -7,6 +7,7 @@ export type SectionId =
   | 'strength'
   | 'boxing'
   | 'cardio'
+  | 'free'
   | 'progress'
   | 'settings';
 
