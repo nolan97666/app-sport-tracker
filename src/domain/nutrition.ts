@@ -1,4 +1,11 @@
-import type { NutritionEntry, NutritionTotals } from '../types/nutrition';
+import type {
+  DaySummary,
+  FoodUnit,
+  MacroKey,
+  NutrientProgress,
+  NutritionEntry,
+  NutritionTotals,
+} from '../types/nutrition';
 
 export const EMPTY_TOTALS: NutritionTotals = { calories: 0, protein: 0, carbs: 0, fat: 0 };
 
@@ -30,4 +37,55 @@ export function sumTotals(entries: Pick<NutritionEntry, keyof NutritionTotals>[]
 /** Energy provided by macros (4 kcal/g protein & carbs, 9 kcal/g fat). */
 export function caloriesFromMacros({ protein, carbs, fat }: Pick<NutritionTotals, 'protein' | 'carbs' | 'fat'>): number {
   return Math.round(protein * 4 + carbs * 4 + fat * 9);
+}
+
+/* ---------- Units ---------- */
+
+export const UNIT_LABELS: Record<FoodUnit, string> = { g: 'g', ml: 'ml', portion: 'portion', unit: 'unité' };
+
+/** Grams for a quantity typed in a unit. `unitGrams` is the size of one portion / unit. */
+export function toGrams(quantity: number, unit: FoodUnit, unitGrams?: number): number {
+  if (unit === 'g' || unit === 'ml') return quantity;
+  return quantity * (unitGrams ?? 100);
+}
+
+/** Human readable quantity of an entry: "2 unités", "150 g". */
+export function describeQuantity(entry: Pick<NutritionEntry, 'grams' | 'quantity' | 'unit'>): string {
+  const quantity = entry.quantity ?? entry.grams;
+  const unit = entry.unit ?? 'g';
+  const value = Math.round(quantity * 10) / 10;
+  const text = String(value).replace('.', ',');
+  if (unit === 'g' || unit === 'ml') return `${text} ${unit}`;
+  if (unit === 'portion') return `${text} portion${value > 1 ? 's' : ''}`;
+  return `${text} unité${value > 1 ? 's' : ''}`;
+}
+
+/* ---------- Day summary (shared by the Journal and the Dashboard) ---------- */
+
+export function progressOf(consumed: number, goal: number | null): NutrientProgress {
+  return {
+    consumed,
+    goal,
+    ratio: goal ? consumed / goal : 0,
+    remaining: goal !== null ? goal - consumed : null,
+  };
+}
+
+const MACRO_KEYS: MacroKey[] = ['calories', 'protein', 'carbs', 'fat'];
+
+/**
+ * Single place where a day is computed.
+ * Calorie budget = daily goal + calories burned; remaining = budget − eaten.
+ */
+export function summarizeDay(
+  entries: Pick<NutritionEntry, keyof NutritionTotals>[],
+  goals: NutritionTotals | null,
+  burned = 0,
+): DaySummary {
+  const totals = sumTotals(entries);
+  const budget = goals ? goals.calories + burned : null;
+  const progress = Object.fromEntries(
+    MACRO_KEYS.map((key) => [key, progressOf(totals[key], key === 'calories' ? budget : (goals?.[key] ?? null))]),
+  ) as DaySummary['progress'];
+  return { totals, goals, burned, budget, remaining: budget !== null ? budget - totals.calories : null, progress };
 }

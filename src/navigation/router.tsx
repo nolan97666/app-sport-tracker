@@ -22,7 +22,18 @@ function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, n
  */
 const SECTION_ROUTES: Record<SectionId, RouteObject[]> = {
   dashboard: [{ path: '/', Component: DashboardPage }],
-  nutrition: [{ path: '/nutrition', lazy: page(() => import('../pages/nutrition/NutritionPage'), 'NutritionPage') }],
+  nutrition: [
+    {
+      path: '/nutrition',
+      lazy: page(() => import('../pages/nutrition/NutritionLayout'), 'NutritionLayout'),
+      children: [
+        { index: true, lazy: page(() => import('../pages/nutrition/JournalPage'), 'JournalPage') },
+        { path: 'ajouter', lazy: page(() => import('../pages/nutrition/AddFoodPage'), 'AddFoodPage') },
+        { path: 'recettes', lazy: page(() => import('../pages/nutrition/RecipesPage'), 'RecipesPage') },
+        { path: 'objectifs', lazy: page(() => import('../pages/nutrition/GoalsPage'), 'GoalsPage') },
+      ],
+    },
+  ],
   strength: [
     {
       path: '/musculation',

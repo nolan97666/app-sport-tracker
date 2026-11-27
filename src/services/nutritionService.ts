@@ -1,6 +1,6 @@
 import { db } from '../db/database';
 import { computeIntake, EMPTY_TOTALS, sumTotals } from '../domain/nutrition';
-import type { MealType, NutritionEntry, NutritionGoals, NutritionTotals } from '../types/nutrition';
+import type { EntrySource, FoodUnit, MealType, NutritionEntry, NutritionGoals, NutritionTotals } from '../types/nutrition';
 import { createId } from '../utils/id';
 
 export { EMPTY_TOTALS };
@@ -57,23 +57,61 @@ export interface FoodInput {
   label: string;
   grams: number;
   per100g: NutritionTotals;
+  quantity?: number;
+  unit?: FoodUnit;
+  unitGrams?: number;
+  brand?: string;
+  foodId?: string;
+  source?: EntrySource;
 }
 
-export async function saveFoodEntry(id: string | null, input: FoodInput): Promise<void> {
+function buildEntry(id: string | null, input: FoodInput, existing: NutritionEntry | undefined): NutritionEntry {
   const timestamp = new Date().toISOString();
-  const existing = id ? await db.nutritionEntries.get(id) : undefined;
-  await db.nutritionEntries.put({
+  return {
     ...input,
     label: input.label.trim(),
     ...computeIntake(input.per100g, input.grams),
     id: id ?? createId(),
     createdAt: existing?.createdAt ?? timestamp,
     updatedAt: timestamp,
-  });
+  };
+}
+
+export async function saveFoodEntry(id: string | null, input: FoodInput): Promise<void> {
+  const existing = id ? await db.nutritionEntries.get(id) : undefined;
+  await db.nutritionEntries.put(buildEntry(id, input, existing));
+}
+
+/** Adds several foods at once (recipe ingredients), keeping their order. */
+export async function saveFoodEntries(inputs: FoodInput[]): Promise<void> {
+  const base = Date.now();
+  await db.nutritionEntries.bulkPut(
+    inputs.map((input, index) => {
+      const entry = buildEntry(null, input, undefined);
+      const createdAt = new Date(base + index).toISOString();
+      return { ...entry, createdAt, updatedAt: createdAt };
+    }),
+  );
 }
 
 export async function deleteFoodEntry(id: string): Promise<void> {
   await db.nutritionEntries.delete(id);
+}
+
+/** Puts back a deleted entry unchanged (undo). */
+export async function restoreFoodEntry(entry: NutritionEntry): Promise<void> {
+  await db.nutritionEntries.put(entry);
+}
+
+/** Calories burned on a day, 0 when not entered. */
+export async function getBurnedCalories(date: string): Promise<number> {
+  return (await db.nutritionBurn.get(date))?.burnedCalories ?? 0;
+}
+
+/** Sets the calories burned on a day; 0 removes the value. */
+export async function saveBurnedCalories(date: string, burnedCalories: number): Promise<void> {
+  if (burnedCalories > 0) await db.nutritionBurn.put({ date, burnedCalories });
+  else await db.nutritionBurn.delete(date);
 }
 
 export async function saveNutritionGoals(goals: NutritionTotals): Promise<void> {

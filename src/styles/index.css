@@ -102,3 +102,27 @@
     transition-duration: 1ms !important;
   }
 }
+
+/*
+ * Light "emerald" theme, scoped to the Nutrition module (add the class to a wrapper;
+ * Dialog accepts `className` so portals can opt in too).
+ * Overriding --color-white turns every `bg-white/[x]` tint of shared components
+ * into a dark tint, so they stay visible on light surfaces.
+ */
+.nutrition-theme {
+  color-scheme: light;
+  --color-white: #000;
+  --color-canvas: #ffffff;
+  --color-page: #f2f3f5;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f5f6f8;
+  --color-surface-hover: #ffffff; /* active pill of segmented controls / tabs */
+  --color-hairline: #e4e6ea;
+  --color-hairline-strong: #d3d6dc;
+  --color-fg: #14171c;
+  --color-muted: #5a616c;
+  --color-subtle: #868d98;
+  --color-accent: #059669;
+  --color-accent-soft: rgb(5 150 105 / 0.1);
+  color: var(--color-fg);
+}

@@ -11,10 +11,12 @@ interface DialogProps {
   /** Sticky footer (actions). */
   footer?: ReactNode;
   size?: 'md' | 'lg';
+  /** Extra classes on the portal root (e.g. a theme scope). */
+  className?: string;
 }
 
 /** Bottom sheet on smartphones, centered panel from tablet up. */
-export function Dialog({ open, onClose, title, children, footer, size = 'md' }: DialogProps) {
+export function Dialog({ open, onClose, title, children, footer, size = 'md', className }: DialogProps) {
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -32,7 +34,7 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md' }: 
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
+    <div className={cn('fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6', className)} role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 animate-fade-in bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden />
 
       <div

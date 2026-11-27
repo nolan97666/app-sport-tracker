@@ -2,7 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import type { Exercise } from '../types/exercise';
 import type { FreeActivity } from '../types/activity';
 import type { MeasurementEntry, ProgressPhoto } from '../types/measurement';
-import type { NutritionEntry, NutritionGoals } from '../types/nutrition';
+import type { DailyBurn, NutritionEntry, NutritionGoals } from '../types/nutrition';
 import type { Workout } from '../types/workout';
 
 /**
@@ -19,6 +19,7 @@ class PulseDatabase extends Dexie {
   photos!: EntityTable<ProgressPhoto, 'id'>;
   nutritionEntries!: EntityTable<NutritionEntry, 'id'>;
   nutritionGoals!: EntityTable<NutritionGoals, 'id'>;
+  nutritionBurn!: EntityTable<DailyBurn, 'date'>;
 
   constructor() {
     super('pulse');
@@ -30,6 +31,10 @@ class PulseDatabase extends Dexie {
       photos: 'id, entryId, date',
       nutritionEntries: 'id, date',
       nutritionGoals: 'id',
+    });
+    // v2: calories burned per day (Nutrition journal)
+    this.version(2).stores({
+      nutritionBurn: 'date',
     });
   }
 }

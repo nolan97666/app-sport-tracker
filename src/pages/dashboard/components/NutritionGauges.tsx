@@ -18,16 +18,14 @@ const MACROS: ReadonlyArray<{ key: MacroKey; label: string; unit: string }> = [
 export function NutritionGauges({ date }: { date: string }) {
   const data = useDailyNutrition(date);
   if (!data) return null;
-  const { totals, goals, entryCount } = data;
+  const { summary, entryCount } = data;
 
   return (
     <div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {MACROS.map(({ key, label, unit }) => {
-          const consumed = totals[key];
-          const goal = goals?.[key] ?? null;
-          const ratio = goal ? consumed / goal : 0;
-          const remaining = goal ? goal - consumed : null;
+          // Same computation as the Nutrition journal (calorie goal includes calories burned)
+          const { consumed, goal, ratio, remaining } = summary.progress[key];
           return (
             <Card key={key} className="flex flex-col items-center gap-3 p-4 text-center sm:p-5">
               <ProgressRing ratio={ratio} size={92} stroke={8} label={`${label} : ${goal ? `${Math.round(ratio * 100)} %` : 'objectif non défini'}`}>

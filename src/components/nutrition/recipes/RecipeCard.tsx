@@ -1,0 +1,54 @@
+import { Clock, Heart } from 'lucide-react';
+import type { RecipeDetail } from '../../../types/recipe';
+import { cn } from '../../../utils/cn';
+import { formatNumber } from '../../../utils/format';
+
+/** Illustration of a dish: emoji on a soft gradient (demo, no remote image). */
+export function RecipeIllustration({ recipe, className, emojiClass = 'text-5xl' }: { recipe: Pick<RecipeDetail, 'emoji' | 'gradient' | 'name'>; className?: string; emojiClass?: string }) {
+  return (
+    <div className={cn('flex items-center justify-center bg-gradient-to-br', recipe.gradient, className)} role="img" aria-label={recipe.name}>
+      <span className={cn('drop-shadow-sm select-none', emojiClass)} aria-hidden>
+        {recipe.emoji}
+      </span>
+    </div>
+  );
+}
+
+interface RecipeCardProps {
+  recipe: RecipeDetail;
+  favorite: boolean;
+  onOpen: () => void;
+  onToggleFavorite: () => void;
+  className?: string;
+}
+
+export function RecipeCard({ recipe, favorite, onOpen, onToggleFavorite, className }: RecipeCardProps) {
+  return (
+    <article className={cn('group relative overflow-hidden rounded-card border border-hairline bg-surface transition-[border-color,transform] duration-300 ease-apple hover:border-hairline-strong active:scale-[0.99]', className)}>
+      <button type="button" onClick={onOpen} className="block w-full text-left">
+        <RecipeIllustration recipe={recipe} className="h-32" emojiClass="text-5xl transition-transform duration-300 ease-apple group-hover:scale-110" />
+        <div className="p-3.5">
+          <h3 className="line-clamp-2 min-h-[2.5em] text-[14px] font-semibold leading-tight">{recipe.name}</h3>
+          <p className="mt-2 flex items-center gap-2 text-[12px] text-muted">
+            <span className="font-semibold text-accent tabular-nums">{formatNumber(recipe.perServing.calories, 0)} kcal</span>
+            <span className="flex items-center gap-1">
+              <Clock className="size-3" aria-hidden />
+              {recipe.prepMinutes} min
+            </span>
+          </p>
+        </div>
+      </button>
+      <button
+        type="button"
+        onClick={onToggleFavorite}
+        aria-pressed={favorite}
+        aria-label={favorite ? `Retirer ${recipe.name} des favoris` : `Ajouter ${recipe.name} aux favoris`}
+        className="absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-full shadow-sm backdrop-blur transition-transform active:scale-90"
+        // Literal white: `bg-white` is remapped to a dark tint inside .nutrition-theme
+        style={{ backgroundColor: 'rgb(255 255 255 / 0.85)' }}
+      >
+        <Heart className={cn('size-4', favorite ? 'fill-rose-500 text-rose-500' : 'text-[#5a616c]')} aria-hidden />
+      </button>
+    </article>
+  );
+}

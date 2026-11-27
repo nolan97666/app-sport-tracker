@@ -4,6 +4,12 @@ export type NutritionTotals = Record<MacroKey, number>;
 
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 
+/** Unit a quantity is typed in. `g` and `ml` are 1:1 with grams (density ≈ 1). */
+export type FoodUnit = 'g' | 'ml' | 'portion' | 'unit';
+
+/** Where an entry comes from. */
+export type EntrySource = 'catalog' | 'manual' | 'recipe';
+
 /** Daily targets, edited from the Nutrition module. */
 export interface NutritionGoals extends NutritionTotals {
   id: 'current';
@@ -20,8 +26,46 @@ export interface NutritionEntry extends NutritionTotals {
   date: string;
   meal: MealType;
   label: string;
+  /** Canonical quantity in grams (or ml). All totals are computed from it. */
   grams: number;
   per100g: NutritionTotals;
+  /** Quantity as typed by the user, in `unit` (absent on older entries: use grams). */
+  quantity?: number;
+  unit?: FoodUnit;
+  /** Size of one portion / unit in grams, to convert `quantity` back and forth. */
+  unitGrams?: number;
+  brand?: string;
+  foodId?: string;
+  source?: EntrySource;
   createdAt: string;
   updatedAt: string;
+}
+
+/** Calories burned on a day (entered by hand), shown in the journal summary. */
+export interface DailyBurn {
+  date: string;
+  burnedCalories: number;
+}
+
+/** Progress of one nutrient against its daily goal. */
+export interface NutrientProgress {
+  consumed: number;
+  goal: number | null;
+  /** 0–1+ (can exceed 1), 0 without goal. */
+  ratio: number;
+  remaining: number | null;
+}
+
+/**
+ * Everything the Journal and the Dashboard display for one day.
+ * Computed once, in domain/nutrition.ts (`summarizeDay`).
+ */
+export interface DaySummary {
+  totals: NutritionTotals;
+  goals: NutritionTotals | null;
+  burned: number;
+  /** Calorie budget = goal + burned. Null without goal. */
+  budget: number | null;
+  remaining: number | null;
+  progress: Record<MacroKey, NutrientProgress>;
 }

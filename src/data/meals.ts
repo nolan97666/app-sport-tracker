@@ -27,3 +27,10 @@ export const MACRO_LABELS: Record<MacroKey, { label: string; short: string; unit
   carbs: { label: 'Glucides', short: 'G', unit: 'g' },
   fat: { label: 'Lipides', short: 'L', unit: 'g' },
 };
+
+/** Optional per-meal calorie target, as a share of the daily goal. */
+export const MEAL_SHARES: Record<MealType, number> = { breakfast: 0.25, lunch: 0.35, dinner: 0.3, snack: 0.1 };
+
+export function isMealType(value: string | null): value is MealType {
+  return MEALS.some((m) => m.id === value);
+}
