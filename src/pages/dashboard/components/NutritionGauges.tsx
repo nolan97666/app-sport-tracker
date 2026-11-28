@@ -24,7 +24,7 @@ export function NutritionGauges({ date }: { date: string }) {
     <div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {MACROS.map(({ key, label, unit }) => {
-          // Same computation as the Nutrition journal (calorie goal includes calories burned)
+          // Same computation as the Nutrition journal (remaining = goal − eaten)
           const { consumed, goal, ratio, remaining } = summary.progress[key];
           return (
             <Card key={key} className="flex flex-col items-center gap-3 p-4 text-center sm:p-5">

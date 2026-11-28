@@ -97,7 +97,7 @@ export function JournalPage() {
       )}
 
       <EntryEditDialog entry={editing} onClose={() => setEditing(null)} />
-      <BurnedCaloriesDialog open={burnedOpen} onClose={() => setBurnedOpen(false)} date={date} burned={day?.burned ?? 0} />
+      <BurnedCaloriesDialog open={burnedOpen} onClose={() => setBurnedOpen(false)} date={date} />
       <UndoToast
         message={deleted ? `${deleted.label} supprimé` : null}
         onDismiss={dismissToast}

@@ -8,6 +8,8 @@ interface ConfirmDialogProps {
   confirmLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
+  /** Extra classes on the portal root (theme scope). */
+  className?: string;
 }
 
 /** Confirmation for destructive actions. */
@@ -18,12 +20,14 @@ export function ConfirmDialog({
   confirmLabel = 'Supprimer',
   onConfirm,
   onCancel,
+  className,
 }: ConfirmDialogProps) {
   return (
     <Dialog
       open={open}
       onClose={onCancel}
       title={title}
+      className={className}
       footer={
         <>
           <Button variant="ghost" onClick={onCancel}>

@@ -12,7 +12,8 @@ export function AppLayout() {
     <div className="min-h-dvh">
       <Sidebar />
 
-      <main className="md:pl-[76px] lg:pl-64">
+      {/* Offset = floating sidebar width + its 12px margin */}
+      <main className="md:pl-[88px] lg:pl-[268px]">
         {/* Keyed by route so each page fades in on navigation */}
         <div
           key={pathname}

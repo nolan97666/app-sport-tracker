@@ -1,8 +1,10 @@
-import { ChartLine } from 'lucide-react';
+import { ChartLine, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { TrendChart } from '../../components/charts/TrendChart';
 import { Card } from '../../components/ui/Card';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+import { removeMeasurementValue } from '../../services/measurementService';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { BODY_METRICS, getBodyMetric } from '../../data/bodyMetrics';
@@ -30,6 +32,7 @@ export function ChartsPage() {
   const entries = useMeasurements();
   const [params, setParams] = useSearchParams();
   const [span, setSpan] = useState<Span>('all');
+  const [pointToDelete, setPointToDelete] = useState<{ entryId: string; date: string; value: number } | null>(null);
 
   const requested = params.get('mesure') as BodyMetricKey | null;
   const metricKey: BodyMetricKey = BODY_METRICS.some((m) => m.key === requested) ? requested! : 'weight';
@@ -137,6 +140,9 @@ export function ChartsPage() {
               <tr className="text-left text-[11px] uppercase tracking-wide text-subtle">
                 <th className="px-5 py-2 font-medium">Date</th>
                 <th className="px-5 py-2 text-right font-medium">{metric.label}</th>
+                <th className="w-12 pr-3">
+                  <span className="sr-only">Actions</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -146,12 +152,36 @@ export function ChartsPage() {
                   <td className="px-5 py-2.5 text-right tabular-nums">
                     {formatNumber(p.value, 1)} {metric.unit}
                   </td>
+                  <td className="w-12 pr-3 text-right">
+                    <button
+                      type="button"
+                      onClick={() => setPointToDelete({ entryId: p.entryId, date: p.date, value: p.value })}
+                      aria-label={`Supprimer la mesure du ${formatFullDate(parseISODate(p.date))}`}
+                      className="inline-flex size-7 items-center justify-center rounded-full text-subtle transition-colors hover:bg-danger/10 hover:text-danger"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </Card>
       )}
+      <ConfirmDialog
+        open={pointToDelete !== null}
+        title="Supprimer cette mesure ?"
+        message={
+          pointToDelete
+            ? `${metric.label} du ${formatFullDate(parseISODate(pointToDelete.date))} (${formatNumber(pointToDelete.value, 1)} ${metric.unit}) sera supprimé. Les autres mesures de cette entrée sont conservées ; une entrée qui n’a plus aucune valeur ni photo est supprimée.`
+            : ''
+        }
+        onCancel={() => setPointToDelete(null)}
+        onConfirm={async () => {
+          if (pointToDelete) await removeMeasurementValue(pointToDelete.entryId, metricKey);
+          setPointToDelete(null);
+        }}
+      />
     </div>
   );
 }

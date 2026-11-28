@@ -7,6 +7,10 @@ interface ColumnChartProps<T extends object> {
   xKey: string;
   yKey: string;
   formatValue: (value: number) => string;
+  /** Axis tick format (defaults to `formatValue`); keep it short. */
+  formatTick?: (value: number) => string;
+  /** Whole numbers only on the axis (counts). */
+  integer?: boolean;
   /** Tooltip title from the datum. */
   title?: (datum: T) => string;
   height?: number;
@@ -18,6 +22,8 @@ export function ColumnChart<T extends object>({
   xKey,
   yKey,
   formatValue,
+  formatTick = formatValue,
+  integer = false,
   title,
   height = 220,
 }: ColumnChartProps<T>) {
@@ -32,7 +38,8 @@ export function ColumnChart<T extends object>({
             axisLine={false}
             tick={AXIS_TICK}
             width={48}
-            tickFormatter={(v: number) => formatValue(v)}
+            tickFormatter={(v: number) => formatTick(v)}
+            allowDecimals={!integer}
           />
           <Tooltip
             cursor={{ fill: 'rgba(255,255,255,0.04)' }}

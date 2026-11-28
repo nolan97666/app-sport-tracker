@@ -25,7 +25,7 @@ export function MobileTabBar() {
     <>
       <nav
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-canvas/80 pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+        className="glass-strong fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-40 rounded-[26px] px-1 md:hidden"
       >
         <div className="mx-auto flex max-w-lg px-2">
           {PRIMARY_ITEMS.map(({ id, path, label, icon: Icon }) => (

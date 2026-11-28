@@ -30,3 +30,13 @@ export function latestMetrics(entries: MeasurementEntry[]): LatestMetric[] {
     return latest ? [{ metric, latest, previous: series[series.length - 2] ?? null }] : [];
   });
 }
+
+/**
+ * Body weight to use for a given day: the last weight measured on or before that day,
+ * otherwise the closest one measured after. `null` when no weight was ever recorded.
+ */
+export function weightOnDate(entries: MeasurementEntry[], date: string): MetricPoint | null {
+  const series = metricSeries(entries, 'weight');
+  const before = series.filter((p) => p.date <= date);
+  return before[before.length - 1] ?? series[0] ?? null;
+}

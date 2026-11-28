@@ -41,12 +41,27 @@ supabase/
 - **Ajouter une section** : la déclarer dans `src/navigation/navItems.ts`, créer sa page dans `src/pages/`, puis ses routes dans `src/navigation/router.tsx`.
 - **Ajouter un exercice** : l'ajouter au fichier de sa région dans `src/data/exercises/` avec un `id` stable (ne jamais renommer un id existant).
 - **Ajouter un type d'activité libre** : l'ajouter dans `src/data/activityTypes.ts`.
-- **Repas** : définis dans `src/data/meals.ts`. Pas encore de base d'aliments : chaque aliment est saisi avec ses valeurs pour 100 g, les suggestions « Déjà saisis » viennent du journal.
+- **Aliments** : catalogue de démonstration dans `src/data/foods.ts` + catalogue personnel (aliments créés par l'utilisateur, table `customFoods`). Un repas enregistré garde une copie des valeurs : modifier ou supprimer un aliment personnel ne change pas l'historique.
+- **Ajouter un sport Cardio** : l'ajouter dans `src/data/cardioSports.ts` (id stable, icône, valeur MET) et étendre `CardioSportId`.
+- **Calories (règle)** : calories restantes = objectif − consommées. Les calories dépensées (somme des activités Cardio du jour, estimations MET × poids × durée, + saisie manuelle éventuelle) sont affichées à part et ne sont jamais ajoutées à l'objectif.
 - **Brancher un nouveau module au calendrier du Dashboard** : écrire sa fonction source dans `src/domain/activities/sources.ts` et l'ajouter dans `src/hooks/data/useDayActivities.ts`.
+
+- **Boxe** : séances de boxe fitness (`src/types/boxing.ts`, table `boxingSessions`, service `src/services/boxingService.ts`, statistiques dans `src/domain/boxing/stats.ts`). Ajouter un type de séance : `src/data/boxingTypes.ts`.
+- **Suppressions** : chaque module permet de supprimer ses enregistrements (séances, activités, repas, aliments et exercices personnels, objectifs nutritionnels). En Progression, une valeur précise (ex. tour de bras d'une date) se supprime seule depuis l'historique ou le tableau des graphiques ; une entrée sans aucune valeur ni photo est supprimée.
+- **GPS (prévu)** : types `GpsTrack` / `source` dans `src/types/cardio.ts` et calculs de distance dans `src/domain/cardio/geo.ts`. Aucun parcours n'est enregistré pour l'instant.
+
+## Design system « Liquid Glass »
+
+Tout est défini dans `src/styles/index.css` :
+- **Variables** : couleurs (`--color-*`, utilitaires Tailwind `bg-surface`, `text-muted`…) et verre (`--glass-fill`, `--glass-blur`, `--glass-border*`, `--glass-highlight`, `--glass-shadow*`).
+- **Utilitaires** : `glass` (cartes, panneaux), `glass-strong` (fenêtres, feuilles, menus, infobulles), `glass-subtle` (éléments imbriqués).
+- **Arrière-plan** : dégradés discrets + grain, fixés derrière le contenu.
+- **Thèmes scopés** : la Nutrition (classe `nutrition-theme`, sombre par défaut, variante claire) redéfinit les mêmes variables.
+- Ne pas mettre de `backdrop-filter` sur un conteneur de page : il décalerait les éléments `position: fixed` qu'il contient (toasts, minuteur).
 
 ## Données et persistance
 
-Les données (séances, séries, exercices personnalisés, activités, journal alimentaire, objectifs nutritionnels, mesures, photos) sont enregistrées
+Les données (séances, séries, exercices personnalisés, activités, activités Cardio, séances de boxe, journal alimentaire, aliments personnels, objectifs nutritionnels, mesures, photos) sont enregistrées
 **dans IndexedDB, sur l'appareil et le navigateur utilisés**. Elles survivent à la fermeture et à
 l'actualisation, mais ne sont ni synchronisées entre appareils ni sauvegardées en ligne.
 Les statistiques ne sont pas stockées : elles sont recalculées à partir des données enregistrées.

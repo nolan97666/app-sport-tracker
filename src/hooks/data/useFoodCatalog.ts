@@ -1,21 +1,23 @@
-import { useEffect, useState } from 'react';
-import { searchFoods, type FoodSearchOptions } from '../../services/foodCatalogService';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { listCustomFoods, searchFoods, type FoodSearchOptions } from '../../services/foodCatalogService';
 import type { Food } from '../../types/food';
 
-/** Live results of the catalog search. `null` while the first search runs. */
+/**
+ * Live results of the catalog search (demo list + personal foods).
+ * Re-runs automatically when a personal food is created, edited or deleted.
+ * `null` while the first search runs.
+ */
 export function useFoodSearch(options: FoodSearchOptions): Food[] | null {
-  const [results, setResults] = useState<Food[] | null>(null);
-  const { query, category, highProtein, lowCalorie } = options;
+  const { query, category, highProtein, lowCalorie, personalOnly } = options;
+  return (
+    useLiveQuery(
+      () => searchFoods({ query, category, highProtein, lowCalorie, personalOnly }),
+      [query, category, highProtein, lowCalorie, personalOnly],
+    ) ?? null
+  );
+}
 
-  useEffect(() => {
-    let cancelled = false;
-    void searchFoods({ query, category, highProtein, lowCalorie }).then((foods) => {
-      if (!cancelled) setResults(foods);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [query, category, highProtein, lowCalorie]);
-
-  return results;
+/** The user's personal foods, sorted by name. */
+export function useCustomFoods() {
+  return useLiveQuery(listCustomFoods, []);
 }

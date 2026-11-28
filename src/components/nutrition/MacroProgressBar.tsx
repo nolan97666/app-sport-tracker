@@ -19,7 +19,7 @@ export function MacroProgressBar({ label, unit, progress, className }: MacroProg
     <div className={className}>
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
         <p className="text-[13px] font-medium">{label}</p>
-        <p className={cn('text-[12px] font-semibold tabular-nums', over ? 'text-amber-600' : 'text-accent')}>
+        <p className={cn('text-[12px] font-semibold tabular-nums', over ? 'text-warning' : 'text-accent')}>
           {percent !== null ? `${percent} %` : '—'}
         </p>
       </div>

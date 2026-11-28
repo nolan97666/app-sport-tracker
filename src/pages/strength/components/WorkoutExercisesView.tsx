@@ -28,7 +28,7 @@ export function WorkoutExercisesView({ workout, getExercise, records }: WorkoutE
         const prs = records?.get(entry.exerciseId) ?? [];
         let normalIndex = 0;
         return (
-          <div key={entry.id} className="rounded-2xl border border-hairline bg-surface p-4">
+          <div key={entry.id} className="rounded-2xl glass p-4">
             <div className="mb-3 flex items-center gap-3">
               <ExerciseThumbnail exercise={exercise} className="size-11" />
               <div className="min-w-0 flex-1">

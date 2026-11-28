@@ -17,10 +17,12 @@ interface TrendChartProps {
   height?: number;
   /** Starts the y-axis at 0 (volumes) instead of fitting the data (weights). */
   zeroBased?: boolean;
+  /** Fixed y-axis bounds (e.g. a 1–5 scale). Takes precedence over `zeroBased`. */
+  domain?: [number, number];
 }
 
 /** Single-series evolution over time: 2px line, soft wash, crosshair tooltip. */
-export function TrendChart({ data, formatValue, height = 240, zeroBased = false }: TrendChartProps) {
+export function TrendChart({ data, formatValue, height = 240, zeroBased = false, domain }: TrendChartProps) {
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
@@ -38,7 +40,8 @@ export function TrendChart({ data, formatValue, height = 240, zeroBased = false 
             axisLine={false}
             tick={AXIS_TICK}
             width={48}
-            domain={zeroBased ? [0, 'auto'] : ['auto', 'auto']}
+            domain={domain ?? (zeroBased ? [0, 'auto'] : ['auto', 'auto'])}
+            ticks={domain ? Array.from({ length: domain[1] - domain[0] + 1 }, (_, i) => domain[0] + i) : undefined}
             tickFormatter={(v: number) => formatValue(v)}
             allowDecimals
           />

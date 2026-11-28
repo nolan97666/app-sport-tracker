@@ -4,6 +4,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { useDayActivities } from '../../hooks/data/useDayActivities';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { formatFullDate, formatLongDate, getGreeting, isSameDay, toISODate } from '../../utils/date';
+import { CardioDaySummary } from './components/CardioDaySummary';
 import { DayRecap } from './components/DayRecap';
 import { ModuleCard } from './components/ModuleCard';
 import { NutritionGauges } from './components/NutritionGauges';
@@ -36,6 +37,7 @@ export function DashboardPage() {
             </span>
           )}
         </h2>
+        <CardioDaySummary date={selectedISO} />
         <DayRecap activities={dayActivities} />
       </section>
 
@@ -51,7 +53,9 @@ export function DashboardPage() {
           <h2 id="modules-heading" className="text-[17px] font-semibold tracking-[-0.015em]">
             Modules
           </h2>
-          <p className="text-right text-[12px] text-subtle">Boxe et Cardio : valeurs fictives, à titre d’illustration</p>
+          {previews.some((p) => p.isSample) && (
+            <p className="text-right text-[12px] text-subtle">Les cartes « Exemple » affichent des valeurs fictives</p>
+          )}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {previews.map((preview) => (

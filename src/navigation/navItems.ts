@@ -44,7 +44,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: 'Boxe',
     path: '/boxe',
     icon: HandFist,
-    description: 'Rounds, sparring et travail technique.',
+    description: 'Boxe fitness : séances, durée et intensité.',
     mobilePrimary: false,
   },
   {
@@ -52,7 +52,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: 'Cardio',
     path: '/cardio',
     icon: HeartPulse,
-    description: 'Course, vélo, marche et endurance.',
+    description: 'Course, vélo, natation et sports d’endurance.',
     mobilePrimary: false,
   },
   {

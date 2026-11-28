@@ -34,6 +34,16 @@ export function sumTotals(entries: Pick<NutritionEntry, keyof NutritionTotals>[]
   );
 }
 
+/**
+ * Values per 100 g from values entered for another reference quantity
+ * (e.g. a personal food described "per 250 g"). Same rule as `computeIntake`, inverted.
+ */
+export function per100FromReference(values: NutritionTotals, referenceGrams: number): NutritionTotals {
+  const factor = 100 / referenceGrams;
+  const round2 = (v: number) => Math.round(v * factor * 100) / 100;
+  return { calories: round2(values.calories), protein: round2(values.protein), carbs: round2(values.carbs), fat: round2(values.fat) };
+}
+
 /** Energy provided by macros (4 kcal/g protein & carbs, 9 kcal/g fat). */
 export function caloriesFromMacros({ protein, carbs, fat }: Pick<NutritionTotals, 'protein' | 'carbs' | 'fat'>): number {
   return Math.round(protein * 4 + carbs * 4 + fat * 9);
@@ -74,8 +84,9 @@ export function progressOf(consumed: number, goal: number | null): NutrientProgr
 const MACRO_KEYS: MacroKey[] = ['calories', 'protein', 'carbs', 'fat'];
 
 /**
- * Single place where a day is computed.
- * Calorie budget = daily goal + calories burned; remaining = budget − eaten.
+ * Single place where a day is computed (Journal, Goals page and Dashboard).
+ * Remaining = calorie goal − calories eaten.
+ * Calories burned (sport) are reported separately and are NEVER added to the goal.
  */
 export function summarizeDay(
   entries: Pick<NutritionEntry, keyof NutritionTotals>[],
@@ -83,9 +94,8 @@ export function summarizeDay(
   burned = 0,
 ): DaySummary {
   const totals = sumTotals(entries);
-  const budget = goals ? goals.calories + burned : null;
   const progress = Object.fromEntries(
-    MACRO_KEYS.map((key) => [key, progressOf(totals[key], key === 'calories' ? budget : (goals?.[key] ?? null))]),
+    MACRO_KEYS.map((key) => [key, progressOf(totals[key], goals?.[key] ?? null)]),
   ) as DaySummary['progress'];
-  return { totals, goals, burned, budget, remaining: budget !== null ? budget - totals.calories : null, progress };
+  return { totals, goals, burned, remaining: progress.calories.remaining, progress };
 }

@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { cn } from '../../utils/cn';
 
 export const inputClass =
-  'h-11 w-full rounded-xl border border-hairline bg-surface-raised px-3.5 text-[15px] text-fg placeholder:text-subtle outline-none transition-colors focus:border-white/25';
+  'h-11 w-full rounded-xl border border-hairline bg-surface-raised px-3.5 text-[15px] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] placeholder:text-subtle outline-none transition-[border-color,background-color] focus:border-accent/45 focus:bg-surface-hover';
 
 interface FieldProps {
   label: string;

@@ -1,5 +1,5 @@
 import { db } from '../db/database';
-import type { MeasurementEntry, ProgressPhoto } from '../types/measurement';
+import type { BodyMetricKey, MeasurementEntry, ProgressPhoto } from '../types/measurement';
 import { createId } from '../utils/id';
 
 export type MeasurementInput = Omit<MeasurementEntry, 'id' | 'createdAt' | 'updatedAt'>;
@@ -53,6 +53,31 @@ export async function saveMeasurement(
   });
 
   return entryId;
+}
+
+/**
+ * Removes a single value (e.g. the arm circumference) from an entry.
+ * When the entry is left without any value nor photo, the entry itself is removed.
+ * Returns whether the whole entry was deleted.
+ */
+export async function removeMeasurementValue(entryId: string, key: BodyMetricKey): Promise<{ entryDeleted: boolean }> {
+  return db.transaction('rw', db.measurements, db.photos, async () => {
+    const entry = await db.measurements.get(entryId);
+    if (!entry) throw new Error('Entrée introuvable');
+    const next: MeasurementEntry = { ...entry, measurements: { ...entry.measurements }, updatedAt: new Date().toISOString() };
+    if (key === 'weight') next.weightKg = null;
+    else if (key === 'bodyFat') next.bodyFatPercent = null;
+    else delete next.measurements[key];
+
+    const hasValues = next.weightKg !== null || next.bodyFatPercent !== null || Object.keys(next.measurements).length > 0;
+    const photoCount = await db.photos.where('entryId').equals(entryId).count();
+    if (!hasValues && photoCount === 0) {
+      await db.measurements.delete(entryId);
+      return { entryDeleted: true };
+    }
+    await db.measurements.put(next);
+    return { entryDeleted: false };
+  });
 }
 
 export async function deleteMeasurement(id: string): Promise<void> {

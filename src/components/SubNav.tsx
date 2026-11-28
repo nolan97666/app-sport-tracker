@@ -14,7 +14,7 @@ export interface SubNavItem {
 export function SubNav({ items, label }: { items: readonly SubNavItem[]; label: string }) {
   return (
     <nav aria-label={label} className="-mx-5 mb-8 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-      <div className="inline-flex gap-1 rounded-full bg-white/[0.05] p-1">
+      <div className="glass inline-flex gap-1 rounded-full p-1">
         {items.map(({ to, label: itemLabel, icon: Icon, end }) => (
           <NavLink
             key={to}

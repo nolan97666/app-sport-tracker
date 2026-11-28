@@ -41,7 +41,7 @@ export interface NutritionEntry extends NutritionTotals {
   updatedAt: string;
 }
 
-/** Calories burned on a day (entered by hand), shown in the journal summary. */
+/** Extra calories burned entered by hand for a day (added to the Cardio estimates, informational only). */
 export interface DailyBurn {
   date: string;
   burnedCalories: number;
@@ -63,9 +63,9 @@ export interface NutrientProgress {
 export interface DaySummary {
   totals: NutritionTotals;
   goals: NutritionTotals | null;
+  /** Calories burned through sport — information only, never added to the goal. */
   burned: number;
-  /** Calorie budget = goal + burned. Null without goal. */
-  budget: number | null;
+  /** Calorie goal − calories eaten. Null without goal. */
   remaining: number | null;
   progress: Record<MacroKey, NutrientProgress>;
 }

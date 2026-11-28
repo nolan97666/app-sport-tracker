@@ -1,8 +1,7 @@
 import type { ComponentType } from 'react';
 import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { AppLayout } from '../layouts/AppLayout';
-import { BoxingPage } from '../pages/boxing/BoxingPage';
-import { CardioPage } from '../pages/cardio/CardioPage';
+import { RouteError } from '../components/RouteError';
 import { DashboardPage } from '../pages/dashboard/DashboardPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { ProgressLayout } from '../pages/progress/ProgressLayout';
@@ -49,8 +48,35 @@ const SECTION_ROUTES: Record<SectionId, RouteObject[]> = {
     { path: '/musculation/seances/:workoutId/edition', lazy: page(() => import('../pages/strength/editor/WorkoutEditorPage'), 'WorkoutEditorPage') },
     { path: '/musculation/exercices/:exerciseId', lazy: page(() => import('../pages/strength/library/ExerciseDetailPage'), 'ExerciseDetailPage') },
   ],
-  boxing: [{ path: '/boxe', Component: BoxingPage }],
-  cardio: [{ path: '/cardio', Component: CardioPage }],
+  boxing: [
+    {
+      path: '/boxe',
+      lazy: page(() => import('../pages/boxing/BoxingLayout'), 'BoxingLayout'),
+      ErrorBoundary: RouteError,
+      children: [
+        { index: true, lazy: page(() => import('../pages/boxing/OverviewPage'), 'OverviewPage'), ErrorBoundary: RouteError },
+        { path: 'historique', lazy: page(() => import('../pages/boxing/HistoryPage'), 'HistoryPage'), ErrorBoundary: RouteError },
+        { path: 'statistiques', lazy: page(() => import('../pages/boxing/StatsPage'), 'StatsPage'), ErrorBoundary: RouteError },
+      ],
+    },
+    { path: '/boxe/nouvelle', lazy: page(() => import('../pages/boxing/SessionFormPage'), 'SessionFormPage'), ErrorBoundary: RouteError },
+    { path: '/boxe/seances/:sessionId', lazy: page(() => import('../pages/boxing/SessionDetailPage'), 'SessionDetailPage'), ErrorBoundary: RouteError },
+    { path: '/boxe/seances/:sessionId/modifier', lazy: page(() => import('../pages/boxing/SessionFormPage'), 'SessionFormPage'), ErrorBoundary: RouteError },
+  ],
+  cardio: [
+    {
+      path: '/cardio',
+      lazy: page(() => import('../pages/cardio/CardioLayout'), 'CardioLayout'),
+      children: [
+        { index: true, lazy: page(() => import('../pages/cardio/OverviewPage'), 'OverviewPage') },
+        { path: 'enregistrer', lazy: page(() => import('../pages/cardio/RecordActivityPage'), 'RecordActivityPage') },
+        { path: 'historique', lazy: page(() => import('../pages/cardio/HistoryPage'), 'HistoryPage') },
+        { path: 'statistiques', lazy: page(() => import('../pages/cardio/CardioStatsPage'), 'CardioStatsPage') },
+      ],
+    },
+    { path: '/cardio/activites/:activityId', lazy: page(() => import('../pages/cardio/ActivityDetailPage'), 'ActivityDetailPage') },
+    { path: '/cardio/activites/:activityId/modifier', lazy: page(() => import('../pages/cardio/RecordActivityPage'), 'RecordActivityPage') },
+  ],
   free: [{ path: '/activite-libre', lazy: page(() => import('../pages/free/FreeActivityPage'), 'FreeActivityPage') }],
   progress: [
     {

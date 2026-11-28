@@ -20,7 +20,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn('inline-flex max-w-full overflow-x-auto rounded-full bg-white/[0.06] p-0.5', className)}
+      className={cn('inline-flex max-w-full overflow-x-auto glass-subtle rounded-full p-0.5', className)}
     >
       {options.map((option) => {
         const active = option.value === value;

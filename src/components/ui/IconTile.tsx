@@ -17,7 +17,7 @@ export function IconTile({ icon: Icon, size = 'md', className }: IconTileProps) 
   return (
     <div
       className={cn(
-        'flex shrink-0 items-center justify-center border border-hairline bg-surface-raised text-fg',
+        'glass-subtle flex shrink-0 items-center justify-center text-fg',
         SIZES[size].tile,
         className,
       )}

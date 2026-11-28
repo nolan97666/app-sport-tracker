@@ -13,9 +13,13 @@ interface CalorieSummaryCardProps {
   onEditBurned: () => void;
 }
 
-/** Day overview: eaten · ring with remaining · burned, then the three macro gauges. */
+/**
+ * Day overview: eaten · ring with remaining · burned, then the three macro gauges.
+ * Remaining = goal − eaten. Calories burned are shown apart and never added to the goal.
+ */
 export function CalorieSummaryCard({ summary, onEditBurned }: CalorieSummaryCardProps) {
-  const { totals, burned, budget, remaining, progress } = summary;
+  const { totals, burned, remaining, progress } = summary;
+  const goal = summary.goals?.calories ?? null;
   const over = remaining !== null && remaining < 0;
 
   return (
@@ -29,8 +33,8 @@ export function CalorieSummaryCard({ summary, onEditBurned }: CalorieSummaryCard
           size={176}
           stroke={13}
           label={
-            budget !== null
-              ? `${formatNumber(totals.calories, 0)} kcal consommées sur ${formatNumber(budget, 0)} kcal`
+            goal !== null
+              ? `${formatNumber(totals.calories, 0)} kcal consommées sur un objectif de ${formatNumber(goal, 0)} kcal`
               : 'Objectif calorique non défini'
           }
         >
@@ -47,20 +51,20 @@ export function CalorieSummaryCard({ summary, onEditBurned }: CalorieSummaryCard
           type="button"
           onClick={onEditBurned}
           className="group rounded-2xl py-2 text-center transition-colors hover:bg-white/[0.04]"
-          aria-label={`Calories brûlées : ${formatNumber(burned, 0)} kcal. Modifier`}
+          aria-label={`Calories dépensées : ${formatNumber(burned, 0)} kcal. Voir le détail`}
         >
           <p className="flex items-center justify-center gap-1 text-[22px] font-semibold tracking-[-0.02em] tabular-nums sm:text-[26px]">
             {formatNumber(burned, 0)}
           </p>
           <p className="flex items-center justify-center gap-1 text-[12px] font-medium text-muted">
             <Flame className="size-3 text-accent" aria-hidden />
-            Brûlées
+            Dépensées
             <Pencil className="size-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
           </p>
         </button>
       </div>
 
-      {budget === null ? (
+      {goal === null ? (
         <div className="mt-5 flex flex-col items-center gap-2 text-center">
           <p className="text-[13px] text-muted">Définissez vos objectifs quotidiens pour suivre votre progression.</p>
           <Link to="/nutrition/objectifs" className={buttonClass('accent', 'sm')}>
@@ -70,8 +74,10 @@ export function CalorieSummaryCard({ summary, onEditBurned }: CalorieSummaryCard
         </div>
       ) : (
         <p className="mt-4 text-center text-[12px] text-subtle tabular-nums">
-          Objectif {formatNumber(summary.goals?.calories ?? 0, 0)} kcal
-          {burned > 0 ? ` + ${formatNumber(burned, 0)} kcal brûlées` : ''} = {formatNumber(budget, 0)} kcal
+          Objectif {formatNumber(goal, 0)} kcal · restantes = objectif − consommées
+          {burned > 0 && (
+            <span className="block">Les {formatNumber(burned, 0)} kcal dépensées (estimation) sont indiquées à titre d’information.</span>
+          )}
         </p>
       )}
 

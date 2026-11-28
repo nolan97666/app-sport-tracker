@@ -76,7 +76,7 @@ export function EntryEditDialog({ entry, onClose }: EntryEditDialogProps) {
         <>
           <Button
             variant="ghost"
-            className="mr-auto hover:text-red-600"
+            className="mr-auto hover:text-danger"
             onClick={async () => {
               await deleteFoodEntry(entry.id);
               onClose();

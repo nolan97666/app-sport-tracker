@@ -6,10 +6,10 @@ export type ButtonSize = 'sm' | 'md' | 'icon';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-fg text-canvas hover:opacity-90',
-  accent: 'bg-accent text-canvas hover:opacity-90',
-  secondary: 'border border-hairline bg-surface-raised text-fg hover:bg-surface-hover',
+  accent: 'bg-accent text-canvas shadow-[0_8px_24px_-10px_var(--color-accent)] hover:opacity-90',
+  secondary: 'glass-subtle text-fg hover:bg-surface-hover',
   ghost: 'text-muted hover:bg-white/[0.05] hover:text-fg',
-  danger: 'bg-red-500/10 text-red-400 hover:bg-red-500/15',
+  danger: 'bg-danger/10 text-danger hover:bg-danger/15',
 };
 
 const SIZES: Record<ButtonSize, string> = {

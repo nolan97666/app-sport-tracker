@@ -254,7 +254,7 @@ function HistoryRow({ session, previous }: { session: ExerciseSession; previous:
   return (
     <Link
       to={`/musculation/seances/${session.workoutId}`}
-      className="rounded-2xl border border-hairline bg-surface p-4 transition-colors hover:bg-surface-raised"
+      className="rounded-2xl glass p-4 transition-colors hover:bg-surface-raised"
     >
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[15px] font-medium">{session.workoutName}</p>

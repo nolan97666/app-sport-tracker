@@ -12,9 +12,16 @@ interface FoodResultCardProps {
 export function FoodResultCard({ food, onSelect }: FoodResultCardProps) {
   const portion = computeIntake(food.per100g, food.portion.grams);
   return (
-    <li className="flex items-center gap-3 rounded-2xl border border-hairline bg-surface px-4 py-3 transition-colors hover:border-hairline-strong">
+    <li className="flex items-center gap-3 rounded-2xl glass px-4 py-3 transition-colors hover:border-hairline-strong">
       <button type="button" onClick={() => onSelect(food)} className="min-w-0 flex-1 text-left">
-        <p className="truncate text-[15px] font-medium">{food.name}</p>
+        <p className="flex items-center gap-2 text-[15px] font-medium">
+          <span className="truncate">{food.name}</span>
+          {food.isCustom && (
+            <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+              Personnel
+            </span>
+          )}
+        </p>
         <p className="truncate text-[12px] text-muted">
           {food.brand && <span className="font-medium text-fg/70">{food.brand} · </span>}
           {food.portion.label} ({formatNumber(food.portion.grams, 0)} {food.liquid ? 'ml' : 'g'})
@@ -29,7 +36,7 @@ export function FoodResultCard({ food, onSelect }: FoodResultCardProps) {
         type="button"
         onClick={() => onSelect(food)}
         aria-label={`Ajouter ${food.name}`}
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent transition-[background-color,transform] duration-200 hover:bg-accent hover:text-[#fff] active:scale-90"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent transition-[background-color,transform] duration-200 hover:bg-accent hover:text-canvas active:scale-90"
       >
         <Plus className="size-4.5" strokeWidth={2.5} />
       </button>

@@ -34,7 +34,7 @@ export function DayStrip({ selected, onSelect, activeDays, activeLabel = 'activi
   }, [selected]);
 
   return (
-    <section aria-label="Calendrier" className="rounded-card border border-hairline bg-surface p-4 sm:p-5">
+    <section aria-label="Calendrier" className="rounded-card glass p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-1 sm:gap-3">
         <div className="flex items-center gap-1">
           <Button size="icon" variant="ghost" onClick={() => onSelect(addMonths(selected, -1))} aria-label="Mois précédent">

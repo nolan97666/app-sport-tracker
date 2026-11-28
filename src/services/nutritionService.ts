@@ -1,4 +1,6 @@
 import { db } from '../db/database';
+import { activityTitle } from '../domain/cardio/metrics';
+import { dayTotals, sortActivitiesDesc } from '../domain/cardio/stats';
 import { computeIntake, EMPTY_TOTALS, sumTotals } from '../domain/nutrition';
 import type { EntrySource, FoodUnit, MealType, NutritionEntry, NutritionGoals, NutritionTotals } from '../types/nutrition';
 import { createId } from '../utils/id';
@@ -103,15 +105,48 @@ export async function restoreFoodEntry(entry: NutritionEntry): Promise<void> {
   await db.nutritionEntries.put(entry);
 }
 
-/** Calories burned on a day, 0 when not entered. */
-export async function getBurnedCalories(date: string): Promise<number> {
-  return (await db.nutritionBurn.get(date))?.burnedCalories ?? 0;
+export interface BurnedBreakdown {
+  /** Cardio activities of the day with their calories (estimated or entered). */
+  activities: Array<{ id: string; title: string; calories: number | null }>;
+  cardio: number;
+  /** Extra value entered by hand in the journal. */
+  manual: number;
+  total: number;
 }
 
-/** Sets the calories burned on a day; 0 removes the value. */
+/**
+ * Calories burned on a day = calories of that day's Cardio activities + extra entered by hand.
+ * Information only: it is never added to the calorie goal.
+ */
+export async function getBurnedBreakdown(date: string): Promise<BurnedBreakdown> {
+  const [activities, manualRow] = await Promise.all([
+    db.cardioActivities.where('date').equals(date).toArray(),
+    db.nutritionBurn.get(date),
+  ]);
+  const cardio = dayTotals(activities, date).calories;
+  const manual = manualRow?.burnedCalories ?? 0;
+  return {
+    activities: sortActivitiesDesc(activities).map((a) => ({ id: a.id, title: activityTitle(a), calories: a.calories })),
+    cardio,
+    manual,
+    total: cardio + manual,
+  };
+}
+
+/** Total calories burned on a day (see `getBurnedBreakdown`). */
+export async function getBurnedCalories(date: string): Promise<number> {
+  return (await getBurnedBreakdown(date)).total;
+}
+
+/** Sets the extra calories burned entered by hand for a day; 0 removes the value. */
 export async function saveBurnedCalories(date: string, burnedCalories: number): Promise<void> {
   if (burnedCalories > 0) await db.nutritionBurn.put({ date, burnedCalories });
   else await db.nutritionBurn.delete(date);
+}
+
+/** Removes the daily goals (the journal keeps working, gauges show "objectif non défini"). */
+export async function deleteNutritionGoals(): Promise<void> {
+  await db.nutritionGoals.delete('current');
 }
 
 export async function saveNutritionGoals(goals: NutritionTotals): Promise<void> {

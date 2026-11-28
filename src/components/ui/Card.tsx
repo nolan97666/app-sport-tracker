@@ -6,13 +6,14 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   interactive?: boolean;
 }
 
+/** Frosted glass surface (see `glass` in styles/index.css). */
 export function Card({ interactive = false, className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-card border border-hairline bg-surface p-5 sm:p-6',
+        'glass rounded-card p-5 sm:p-6',
         interactive &&
-          'transition-[background-color,border-color,transform] duration-300 ease-apple hover:border-hairline-strong hover:bg-surface-raised active:scale-[0.99]',
+          'transition-[border-color,transform,box-shadow] duration-300 ease-apple hover:-translate-y-0.5 hover:border-[var(--glass-border-hover)] active:translate-y-0 active:scale-[0.99]',
         className,
       )}
       {...props}

@@ -6,8 +6,11 @@ import { useCompletedWorkouts } from '../../hooks/data/useStrengthData';
 import type { ModulePreview } from '../../types/dashboard';
 import type { SectionId } from '../../types/navigation';
 import { addDays, formatShortDate, parseISODate, startOfWeek, todayISO, toISODate } from '../../utils/date';
-import { formatNumber } from '../../utils/format';
+import { formatDuration, formatNumber } from '../../utils/format';
 import { SAMPLE_MODULE_PREVIEWS } from './sampleData';
+import { totalsOf } from '../../domain/cardio/stats';
+import { useCardioActivities } from '../../hooks/data/useCardioData';
+import { useBoxingSessions } from '../../hooks/data/useBoxingData';
 
 /** ISO days of the current week, Monday first. */
 function currentWeek(): string[] {
@@ -20,6 +23,8 @@ export function useModulePreviews(): ModulePreview[] {
   const workouts = useCompletedWorkouts();
   const activities = useFreeActivities();
   const measurements = useMeasurements();
+  const cardio = useCardioActivities();
+  const boxing = useBoxingSessions();
   const nutrition = useDailyNutrition(todayISO());
 
   return useMemo(() => {
@@ -28,12 +33,35 @@ export function useModulePreviews(): ModulePreview[] {
 
     const weekWorkouts = (workouts ?? []).filter((w) => inWeek(w.date));
     const weekActivities = (activities ?? []).filter((a) => inWeek(a.date));
+    const weekCardio = (cardio ?? []).filter((a) => inWeek(a.date));
+    const cardioTotals = totalsOf(weekCardio);
+    const weekBoxing = (boxing ?? []).filter((s) => inWeek(s.date));
+    const boxingMinutes = weekBoxing.reduce((sum, s) => sum + s.durationMinutes, 0);
 
     const lastWeight = (measurements ?? []).find((e) => readMetric(e, 'weight') !== null);
     const goal = nutrition?.goals?.calories ?? null;
     const calories = nutrition?.totals.calories ?? 0;
 
-    const real: Record<Exclude<SectionId, 'dashboard' | 'settings' | 'boxing' | 'cardio'>, ModulePreview> = {
+    const real: Record<Exclude<SectionId, 'dashboard' | 'settings'>, ModulePreview> = {
+      boxing: {
+        sectionId: 'boxing',
+        value: String(weekBoxing.length),
+        unit: weekBoxing.length > 1 ? 'séances' : 'séance',
+        caption: `Cette semaine · ${formatDuration(boxingMinutes)}`,
+        visual: { kind: 'week', activeDays: week.map((d) => weekBoxing.some((s) => s.date === d)) },
+        isSample: false,
+      },
+      cardio: {
+        sectionId: 'cardio',
+        value: formatNumber(cardioTotals.distanceKm, 1),
+        unit: 'km',
+        caption: `Cette semaine · ${cardioTotals.count} activité${cardioTotals.count > 1 ? 's' : ''}`,
+        visual: {
+          kind: 'bars',
+          values: week.map((d) => weekCardio.filter((a) => a.date === d).reduce((s, a) => s + a.durationSeconds / 60, 0)),
+        },
+        isSample: false,
+      },
       nutrition: {
         sectionId: 'nutrition',
         value: formatNumber(calories, 0),
@@ -71,5 +99,5 @@ export function useModulePreviews(): ModulePreview[] {
     const samples = Object.fromEntries(SAMPLE_MODULE_PREVIEWS.map((p) => [p.sectionId, p]));
     const order: SectionId[] = ['strength', 'nutrition', 'free', 'boxing', 'cardio', 'progress'];
     return order.map((id) => (real as Partial<Record<SectionId, ModulePreview>>)[id] ?? samples[id]!).filter(Boolean);
-  }, [workouts, activities, measurements, nutrition]);
+  }, [workouts, activities, measurements, nutrition, cardio, boxing]);
 }

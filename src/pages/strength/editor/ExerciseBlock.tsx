@@ -94,7 +94,7 @@ export function ExerciseBlock({
     : 'gap-1.5 sm:gap-2 grid-cols-[2rem_minmax(0,1fr)_3.75rem_3.25rem_2.25rem_1.5rem] sm:grid-cols-[2.25rem_minmax(0,1fr)_4.5rem_3.75rem_2.25rem_1.75rem]';
 
   return (
-    <section className="rounded-card border border-hairline bg-surface p-4 sm:p-5" aria-label={exercise.name}>
+    <section className="rounded-card glass p-4 sm:p-5" aria-label={exercise.name}>
       {/* Header */}
       <div className="flex items-center gap-3">
         <ExerciseThumbnail exercise={exercise} className="size-11" />

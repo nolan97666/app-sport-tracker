@@ -106,7 +106,7 @@ export function ManualFoodForm({ date, initialMeal, onAdded }: ManualFoodFormPro
         </fieldset>
         <NutritionPreview title={parsedGrams ? `Apport pour ${parsedGrams} g` : 'Apport pour la quantité saisie'} values={intake} />
         {error && (
-          <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-[14px] text-red-700" role="alert">
+          <p className="rounded-2xl bg-danger/10 px-4 py-3 text-[14px] text-danger" role="alert">
             {error}
           </p>
         )}

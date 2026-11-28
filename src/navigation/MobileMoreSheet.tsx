@@ -28,12 +28,12 @@ export function MobileMoreSheet({ items, onClose }: MobileMoreSheetProps) {
   return (
     <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Plus">
       <div
-        className="absolute inset-0 animate-fade-in bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 animate-fade-in bg-black/45 backdrop-blur-md"
         onClick={onClose}
         aria-hidden
       />
 
-      <div className="absolute inset-x-0 bottom-0 animate-sheet-in rounded-t-[28px] border-t border-hairline bg-surface px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-3">
+      <div className="absolute inset-x-0 bottom-0 animate-sheet-in glass-strong rounded-t-[30px] px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-3">
         <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-white/20" aria-hidden />
 
         <div className="mb-3 flex items-center justify-between px-2">
@@ -48,7 +48,7 @@ export function MobileMoreSheet({ items, onClose }: MobileMoreSheetProps) {
           </button>
         </div>
 
-        <ul className="overflow-hidden rounded-2xl bg-surface-raised">
+        <ul className="glass-subtle overflow-hidden rounded-2xl">
           {items.map((item) => (
             <li key={item.id} className="border-b border-hairline last:border-b-0">
               <Link

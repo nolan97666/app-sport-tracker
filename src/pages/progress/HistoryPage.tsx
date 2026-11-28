@@ -1,4 +1,4 @@
-import { History, Pencil, Trash2 } from 'lucide-react';
+import { History, Pencil, Trash2, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, buttonClass } from '../../components/ui/Button';
@@ -9,7 +9,8 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { BODY_METRICS, readMetric } from '../../data/bodyMetrics';
 import { useAllPhotos, useMeasurements } from '../../hooks/data/useBodyData';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
-import { deleteMeasurement } from '../../services/measurementService';
+import { deleteMeasurement, removeMeasurementValue } from '../../services/measurementService';
+import type { BodyMetricKey } from '../../types/measurement';
 import type { ProgressPhoto } from '../../types/measurement';
 import { formatFullDate, parseISODate } from '../../utils/date';
 import { formatNumber } from '../../utils/format';
@@ -22,6 +23,8 @@ export function HistoryPage() {
   const photos = useAllPhotos();
   const [toDelete, setToDelete] = useState<string | null>(null);
   const [viewing, setViewing] = useState<ProgressPhoto | null>(null);
+  /** A single value to delete (one measure of one entry). */
+  const [valueToDelete, setValueToDelete] = useState<{ entryId: string; key: BodyMetricKey; text: string; lastOne: boolean } | null>(null);
 
   const photosByEntry = useMemo(() => {
     const map = new Map<string, ProgressPhoto[]>();
@@ -75,10 +78,25 @@ export function HistoryPage() {
                 {values.length > 0 && (
                   <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
                     {values.map(({ metric, value }) => (
-                      <div key={metric.key} className="flex items-baseline justify-between gap-2 border-b border-hairline pb-1.5">
+                      <div key={metric.key} className="group flex items-baseline justify-between gap-2 border-b border-hairline pb-1.5">
                         <dt className="text-[13px] text-muted">{metric.label}</dt>
-                        <dd className="text-[14px] font-medium tabular-nums">
+                        <dd className="flex items-center gap-1 text-[14px] font-medium tabular-nums">
                           {formatNumber(value!, 1)} <span className="text-[12px] text-subtle">{metric.unit}</span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setValueToDelete({
+                                entryId: entry.id,
+                                key: metric.key,
+                                text: `${metric.label} : ${formatNumber(value!, 1)} ${metric.unit}`,
+                                lastOne: values.length === 1 && entryPhotos.length === 0,
+                              })
+                            }
+                            aria-label={`Supprimer la mesure ${metric.label} du ${formatFullDate(parseISODate(entry.date))}`}
+                            className="ml-0.5 flex size-6 items-center justify-center rounded-full text-subtle opacity-60 transition-[opacity,color,background-color] hover:bg-danger/10 hover:text-danger hover:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                          >
+                            <X className="size-3.5" />
+                          </button>
                         </dd>
                       </div>
                     ))}
@@ -118,6 +136,20 @@ export function HistoryPage() {
         {viewing && <PrivatePhoto blob={viewing.blob} alt="Photo de progression" fit="contain" className="h-[70dvh] w-full bg-black" />}
       </Dialog>
 
+      <ConfirmDialog
+        open={valueToDelete !== null}
+        title="Supprimer cette mesure ?"
+        message={
+          valueToDelete
+            ? `${valueToDelete.text} sera supprimée de cette entrée.${valueToDelete.lastOne ? ' C’est la dernière valeur de l’entrée : l’entrée sera supprimée.' : ' Les autres mesures sont conservées.'}`
+            : ''
+        }
+        onCancel={() => setValueToDelete(null)}
+        onConfirm={async () => {
+          if (valueToDelete) await removeMeasurementValue(valueToDelete.entryId, valueToDelete.key);
+          setValueToDelete(null);
+        }}
+      />
       <ConfirmDialog
         open={toDelete !== null}
         title="Supprimer cette entrée ?"

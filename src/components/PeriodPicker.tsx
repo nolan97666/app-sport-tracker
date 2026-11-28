@@ -15,7 +15,7 @@ import { Button } from './ui/Button';
 import { TextInput } from './ui/Field';
 import { SegmentedControl } from './ui/SegmentedControl';
 
-export type PeriodMode = 'week' | 'month' | 'custom';
+export type PeriodMode = 'week' | 'month' | 'year' | 'custom';
 
 export interface PeriodState {
   mode: PeriodMode;
@@ -45,6 +45,14 @@ export function resolvePeriod(state: PeriodState): { range: DateRange; label: st
       comparisonLabel: 'vs semaine précédente',
     };
   }
+  if (state.mode === 'year') {
+    const year = anchor.getFullYear();
+    return {
+      range: { from: `${year}-01-01`, to: `${year}-12-31` },
+      label: String(year),
+      comparisonLabel: 'vs année précédente',
+    };
+  }
   if (state.mode === 'month') {
     return {
       range: { from: toISODate(startOfMonth(anchor)), to: toISODate(endOfMonth(anchor)) },
@@ -60,25 +68,37 @@ export function resolvePeriod(state: PeriodState): { range: DateRange; label: st
   };
 }
 
-const MODES = [
-  { value: 'week', label: 'Semaine' },
-  { value: 'month', label: 'Mois' },
-  { value: 'custom', label: 'Personnalisée' },
-] as const;
+const MODE_LABELS: Record<PeriodMode, string> = {
+  week: 'Semaine',
+  month: 'Mois',
+  year: 'Année',
+  custom: 'Personnalisée',
+};
 
-/** Week / month navigation or custom date range. */
-export function PeriodPicker({ value, onChange }: { value: PeriodState; onChange: (value: PeriodState) => void }) {
+const DEFAULT_MODES: readonly PeriodMode[] = ['week', 'month', 'custom'];
+
+interface PeriodPickerProps {
+  value: PeriodState;
+  onChange: (value: PeriodState) => void;
+  /** Modes offered (default: week, month, custom). */
+  modes?: readonly PeriodMode[];
+}
+
+/** Week / month / year navigation or custom date range. */
+export function PeriodPicker({ value, onChange, modes = DEFAULT_MODES }: PeriodPickerProps) {
   const { label } = resolvePeriod(value);
+  const options = modes.map((m) => ({ value: m, label: MODE_LABELS[m] }));
 
   const shift = (direction: -1 | 1) => {
     const anchor = parseISODate(value.anchor);
-    const next = value.mode === 'week' ? addDays(anchor, 7 * direction) : addMonths(anchor, direction);
+    const next =
+      value.mode === 'week' ? addDays(anchor, 7 * direction) : addMonths(anchor, value.mode === 'year' ? 12 * direction : direction);
     onChange({ ...value, anchor: toISODate(next) });
   };
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <SegmentedControl label="Période" options={MODES} value={value.mode} onChange={(mode) => onChange({ ...value, mode })} />
+      <SegmentedControl label="Période" options={options} value={value.mode} onChange={(mode) => onChange({ ...value, mode })} />
 
       {value.mode === 'custom' ? (
         <div className="flex items-center gap-2">

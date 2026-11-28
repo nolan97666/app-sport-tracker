@@ -1,4 +1,4 @@
-import { Check, RotateCcw } from 'lucide-react';
+import { Check, RotateCcw, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MacroProgressBar } from '../../components/nutrition/MacroProgressBar';
 import { Button } from '../../components/ui/Button';
@@ -8,7 +8,8 @@ import { ProgressRing } from '../../components/ui/ProgressRing';
 import { MACRO_LABELS } from '../../data/meals';
 import { caloriesFromMacros } from '../../domain/nutrition';
 import { useNutritionDay } from '../../hooks/data/useNutritionData';
-import { saveNutritionGoals } from '../../services/nutritionService';
+import { NutritionConfirmDialog } from '../../components/nutrition/NutritionDialog';
+import { deleteNutritionGoals, saveNutritionGoals } from '../../services/nutritionService';
 import type { MacroKey, NutritionTotals } from '../../types/nutrition';
 import { formatLongDate, isSameDay, parseISODate } from '../../utils/date';
 import { formatNumber, parseDecimal } from '../../utils/format';
@@ -32,6 +33,7 @@ export function GoalsPage() {
   const day = useNutritionDay(date);
   const [values, setValues] = useState<Record<MacroKey, string> | null>(null);
   const [saved, setSaved] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   // Fill the form once the stored goals are known
   useEffect(() => {
@@ -98,7 +100,7 @@ export function GoalsPage() {
                   }}
                   suffix={f.unit}
                   aria-invalid={errors.includes(f.key)}
-                  className={errors.includes(f.key) ? 'border-red-400' : undefined}
+                  className={errors.includes(f.key) ? 'border-danger' : undefined}
                 />
               </Field>
             ))}
@@ -107,11 +109,17 @@ export function GoalsPage() {
             Vos macronutriments représentent <strong className="text-fg tabular-nums">{formatNumber(macroKcal, 0)} kcal</strong>
             {parsed.calories ? ` sur ${formatNumber(parsed.calories, 0)} kcal` : ''} (protéines et glucides : 4 kcal/g, lipides : 9 kcal/g).
             {parsed.calories && Math.abs(macroKcal - parsed.calories) > parsed.calories * 0.1 && (
-              <span className="mt-1 block text-amber-700">Écart de plus de 10 % avec l’objectif calorique.</span>
+              <span className="mt-1 block text-warning">Écart de plus de 10 % avec l’objectif calorique.</span>
             )}
           </p>
-          {!valid && <p className="text-[13px] text-red-600">Vérifiez les valeurs saisies (nombres positifs, calories supérieures à 0).</p>}
-          <div className="flex items-center justify-end gap-2">
+          {!valid && <p className="text-[13px] text-danger">Vérifiez les valeurs saisies (nombres positifs, calories supérieures à 0).</p>}
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {day.goals && (
+              <Button variant="ghost" onClick={() => setConfirmDelete(true)} className="mr-auto hover:text-danger">
+                <Trash2 className="size-3.5" aria-hidden />
+                Supprimer les objectifs
+              </Button>
+            )}
             {day.goals && (
               <Button
                 variant="ghost"
@@ -144,13 +152,13 @@ export function GoalsPage() {
               <div>
                 <p className="text-[26px] font-semibold tracking-[-0.02em] tabular-nums">
                   {formatNumber(summary.totals.calories, 0)}
-                  <span className="text-[15px] font-normal text-subtle"> / {formatNumber(summary.budget ?? 0, 0)} kcal</span>
+                  <span className="text-[15px] font-normal text-subtle"> / {formatNumber(summary.goals.calories, 0)} kcal</span>
                 </p>
                 <p className="text-[13px] text-muted">
                   {summary.remaining !== null && summary.remaining >= 0
                     ? `${formatNumber(summary.remaining, 0)} kcal restantes`
                     : `${formatNumber(Math.abs(summary.remaining ?? 0), 0)} kcal au-delà de l’objectif`}
-                  {summary.burned > 0 && ` · dont ${formatNumber(summary.burned, 0)} kcal brûlées`}
+                  {summary.burned > 0 && ` · ${formatNumber(summary.burned, 0)} kcal dépensées (information, non ajoutées à l’objectif)`}
                 </p>
               </div>
             </div>
@@ -166,6 +174,17 @@ export function GoalsPage() {
           </p>
         )}
       </Card>
+      <NutritionConfirmDialog
+        open={confirmDelete}
+        title="Supprimer vos objectifs ?"
+        message="Vos objectifs quotidiens seront supprimés. Votre journal alimentaire est conservé ; les jauges indiqueront « objectif non défini »."
+        onCancel={() => setConfirmDelete(false)}
+        onConfirm={async () => {
+          await deleteNutritionGoals();
+          setValues(null);
+          setConfirmDelete(false);
+        }}
+      />
     </div>
   );
 }

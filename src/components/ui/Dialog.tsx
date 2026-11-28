@@ -35,11 +35,11 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md', cl
 
   return createPortal(
     <div className={cn('fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6', className)} role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 animate-fade-in bg-black/60 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 animate-fade-in bg-black/45 backdrop-blur-md" onClick={onClose} aria-hidden />
 
       <div
         className={cn(
-          'relative flex max-h-[92dvh] w-full animate-sheet-in flex-col rounded-t-[28px] border border-hairline bg-surface sm:max-h-[85dvh] sm:animate-page-in sm:rounded-[24px]',
+          'relative flex max-h-[92dvh] w-full animate-sheet-in flex-col glass-strong rounded-t-[30px] sm:max-h-[85dvh] sm:animate-pop-in sm:rounded-[28px]',
           size === 'md' ? 'sm:max-w-lg' : 'sm:max-w-3xl',
         )}
       >

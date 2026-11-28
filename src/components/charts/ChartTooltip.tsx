@@ -25,7 +25,7 @@ export function ChartTooltip({ active, payload, label, format, title }: ChartToo
   const showSwatch = payload.length > 1;
 
   return (
-    <div className="min-w-36 rounded-xl border border-hairline-strong bg-surface-raised/95 px-3 py-2.5 shadow-xl backdrop-blur-md">
+    <div className="min-w-36 glass-strong rounded-xl px-3 py-2.5">
       <p className="mb-1.5 text-[12px] font-medium text-muted">{title ? title(datum) : label}</p>
       <div className="flex flex-col gap-1">
         {payload.map((entry, index) => (

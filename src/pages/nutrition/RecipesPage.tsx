@@ -116,7 +116,7 @@ export function RecipesPage() {
         (favoriteRecipes.length > 0 ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{favoriteRecipes.map((r) => card(r))}</div>
         ) : (
-          <div className="flex flex-col items-center rounded-card border border-hairline bg-surface px-6 py-14 text-center">
+          <div className="flex flex-col items-center rounded-card glass px-6 py-14 text-center">
             <span className="flex size-12 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-500">
               <Heart className="size-5" aria-hidden />
             </span>

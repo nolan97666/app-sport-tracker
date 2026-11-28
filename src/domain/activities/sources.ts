@@ -1,5 +1,10 @@
 import { Dumbbell } from 'lucide-react';
 import { getActivityType, INTENSITY_LABELS } from '../../data/activityTypes';
+import { getBoxingType, intensityLabel } from '../../data/boxingTypes';
+import { getCardioSport } from '../../data/cardioSports';
+import type { BoxingSession } from '../../types/boxing';
+import type { CardioActivity } from '../../types/cardio';
+import { activityTitle, formatDistance, performanceFigures } from '../cardio/metrics';
 import type { DayActivity, FreeActivity } from '../../types/activity';
 import type { Exercise } from '../../types/exercise';
 import type { Workout } from '../../types/workout';
@@ -59,6 +64,44 @@ export function freeActivities(activities: FreeActivity[]): DatedActivity[] {
       durationMinutes: activity.durationMinutes,
       highlights,
       href: `/activite-libre?activite=${activity.id}`,
+    };
+  });
+}
+
+export function cardioActivities(activities: CardioActivity[]): DatedActivity[] {
+  return activities.map((activity) => {
+    const sport = getCardioSport(activity.sportId);
+    const highlights: string[] = [];
+    if (activity.distanceKm) highlights.push(formatDistance(activity.distanceKm));
+    highlights.push(...performanceFigures(activity, sport).slice(0, 1).map((f) => `${f.label} : ${f.value}`));
+    if (activity.calories !== null) highlights.push(`≈ ${formatNumber(activity.calories, 0)} kcal estimées`);
+    return {
+      id: `cardio-${activity.id}`,
+      date: activity.date,
+      sectionId: 'cardio',
+      title: activityTitle(activity),
+      kindLabel: `Cardio · ${sport.label}`,
+      icon: sport.icon,
+      durationMinutes: Math.round(activity.durationSeconds / 60),
+      highlights,
+      href: `/cardio/activites/${activity.id}`,
+    };
+  });
+}
+
+export function boxingActivities(sessions: BoxingSession[]): DatedActivity[] {
+  return sessions.map((session) => {
+    const type = getBoxingType(session.type);
+    return {
+      id: `boxing-${session.id}`,
+      date: session.date,
+      sectionId: 'boxing',
+      title: type.label,
+      kindLabel: 'Boxe',
+      icon: type.icon,
+      durationMinutes: session.durationMinutes,
+      highlights: [`Intensité ${session.intensity}/5 · ${intensityLabel(session.intensity).toLowerCase()}`, ...(session.comment ? [session.comment] : [])],
+      href: `/boxe/seances/${session.id}`,
     };
   });
 }

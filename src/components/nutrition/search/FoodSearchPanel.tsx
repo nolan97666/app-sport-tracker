@@ -1,5 +1,5 @@
-import { Info, Search, X } from 'lucide-react';
-import { useDeferredValue, useState } from 'react';
+import { Info, Plus, Search, UserRound, X } from 'lucide-react';
+import { useDeferredValue, useState, type ReactNode } from 'react';
 import { FOOD_CATEGORIES } from '../../../data/foods';
 import { useFoodSearch } from '../../../hooks/data/useFoodCatalog';
 import type { Food, FoodCategory } from '../../../types/food';
@@ -8,17 +8,20 @@ import { FoodResultCard } from './FoodResultCard';
 
 interface FoodSearchPanelProps {
   onSelect: (food: Food) => void;
+  /** Opens the "create a personal food" form. */
+  onCreate: () => void;
 }
 
 /** Search bar + filters + instant results on the demo catalog. */
-export function FoodSearchPanel({ onSelect }: FoodSearchPanelProps) {
+export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FoodCategory | null>(null);
   const [highProtein, setHighProtein] = useState(false);
   const [lowCalorie, setLowCalorie] = useState(false);
+  const [personalOnly, setPersonalOnly] = useState(false);
   const deferredQuery = useDeferredValue(query);
-  const results = useFoodSearch({ query: deferredQuery, category, highProtein, lowCalorie });
-  const filtered = category !== null || highProtein || lowCalorie;
+  const results = useFoodSearch({ query: deferredQuery, category, highProtein, lowCalorie, personalOnly });
+  const filtered = category !== null || highProtein || lowCalorie || personalOnly;
 
   return (
     <div className="flex flex-col gap-4">
@@ -31,7 +34,7 @@ export function FoodSearchPanel({ onSelect }: FoodSearchPanelProps) {
           placeholder="Rechercher un aliment (riz, poulet, skyr…)"
           aria-label="Rechercher un aliment"
           autoFocus
-          className="h-13 w-full rounded-2xl border border-hairline bg-surface pl-11 pr-11 text-[16px] text-fg shadow-sm outline-none transition-colors placeholder:text-subtle focus:border-accent [&::-webkit-search-cancel-button]:hidden"
+          className="h-13 w-full rounded-2xl glass pl-11 pr-11 text-[16px] text-fg shadow-sm outline-none transition-colors placeholder:text-subtle focus:border-accent [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
@@ -45,7 +48,26 @@ export function FoodSearchPanel({ onSelect }: FoodSearchPanelProps) {
         )}
       </div>
 
+      <button
+        type="button"
+        onClick={onCreate}
+        className="flex items-center gap-3 rounded-2xl border border-dashed border-accent/50 bg-accent-soft px-4 py-3 text-left transition-colors hover:border-accent"
+      >
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-canvas">
+          <Plus className="size-4.5" strokeWidth={2.5} aria-hidden />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[15px] font-semibold text-accent">Créer un aliment personnalisé</span>
+          <span className="block text-[12px] text-muted">Enregistrez un aliment absent du catalogue pour le retrouver ensuite.</span>
+        </span>
+      </button>
+
       <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label="Filtres">
+        <Chip active={personalOnly} onClick={() => setPersonalOnly((v) => !v)}>
+          <UserRound className="size-3.5" aria-hidden />
+          Mes aliments
+        </Chip>
+        <span className="mx-1 w-px shrink-0 self-stretch bg-hairline" aria-hidden />
         <Chip active={highProtein} onClick={() => setHighProtein((v) => !v)}>
           Riche en protéines
         </Chip>
@@ -70,6 +92,7 @@ export function FoodSearchPanel({ onSelect }: FoodSearchPanelProps) {
                 setCategory(null);
                 setHighProtein(false);
                 setLowCalorie(false);
+                setPersonalOnly(false);
               }}
               className="ml-2 font-semibold text-accent hover:underline"
             >
@@ -79,7 +102,7 @@ export function FoodSearchPanel({ onSelect }: FoodSearchPanelProps) {
         </p>
         <p className="flex items-center gap-1 text-subtle">
           <Info className="size-3.5" aria-hidden />
-          Catalogue de démonstration
+          Catalogue de démonstration + vos aliments
         </p>
       </div>
 
@@ -92,23 +115,30 @@ export function FoodSearchPanel({ onSelect }: FoodSearchPanelProps) {
       )}
       {results && results.length === 0 && (
         <div className="rounded-2xl border border-dashed border-hairline-strong px-6 py-10 text-center">
-          <p className="text-[15px] font-medium">Aucun aliment trouvé</p>
-          <p className="mt-1 text-[13px] text-muted">Essayez un autre mot-clé ou utilisez l’ajout manuel.</p>
+          <p className="text-[15px] font-medium">{personalOnly && !query ? 'Aucun aliment personnel' : 'Aucun aliment trouvé'}</p>
+          <p className="mt-1 text-[13px] text-muted">
+            {personalOnly && !query
+              ? 'Vos aliments personnalisés apparaîtront ici.'
+              : 'Essayez un autre mot-clé, ou créez cet aliment dans votre catalogue.'}
+          </p>
+          <button type="button" onClick={onCreate} className="mt-3 text-[14px] font-semibold text-accent hover:underline">
+            Créer un aliment personnalisé
+          </button>
         </div>
       )}
     </div>
   );
 }
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: string }) {
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'h-8 shrink-0 rounded-full border px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200',
-        active ? 'border-accent bg-accent text-[#fff]' : 'border-hairline bg-surface text-muted hover:text-fg',
+        'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200',
+        active ? 'border-accent bg-accent text-canvas' : 'border-hairline bg-surface text-muted hover:text-fg',
       )}
     >
       {children}

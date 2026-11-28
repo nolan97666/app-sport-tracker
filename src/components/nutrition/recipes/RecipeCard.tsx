@@ -24,7 +24,7 @@ interface RecipeCardProps {
 
 export function RecipeCard({ recipe, favorite, onOpen, onToggleFavorite, className }: RecipeCardProps) {
   return (
-    <article className={cn('group relative overflow-hidden rounded-card border border-hairline bg-surface transition-[border-color,transform] duration-300 ease-apple hover:border-hairline-strong active:scale-[0.99]', className)}>
+    <article className={cn('group relative overflow-hidden rounded-card glass transition-[border-color,transform] duration-300 ease-apple hover:border-hairline-strong active:scale-[0.99]', className)}>
       <button type="button" onClick={onOpen} className="block w-full text-left">
         <RecipeIllustration recipe={recipe} className="h-32" emojiClass="text-5xl transition-transform duration-300 ease-apple group-hover:scale-110" />
         <div className="p-3.5">

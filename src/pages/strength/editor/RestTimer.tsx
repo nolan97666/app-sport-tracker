@@ -44,11 +44,11 @@ export function RestTimer({ rest, onChange }: RestTimerProps) {
   const progress = Math.min(1, Math.max(0, remaining / rest.total));
 
   return (
-    <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] z-30 flex justify-center px-4 md:bottom-6 md:pl-[76px] lg:pl-64">
+    <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex justify-center px-4 md:bottom-6 md:pl-[88px] lg:pl-[268px]">
       <div
         role="timer"
         aria-live="polite"
-        className="flex animate-page-in items-center gap-3 rounded-full border border-hairline-strong bg-surface-raised/95 py-2 pl-4 pr-2 shadow-2xl backdrop-blur-xl"
+        className="flex animate-page-in items-center gap-3 glass-strong rounded-full py-2 pl-4 pr-2"
       >
         <Timer className="size-4 text-accent" aria-hidden />
         <div className="w-24">

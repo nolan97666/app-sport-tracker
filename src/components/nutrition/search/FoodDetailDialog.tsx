@@ -1,8 +1,9 @@
+import { Pencil, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { computeIntake, toGrams, UNIT_LABELS } from '../../../domain/nutrition';
 import { availableUnits, unitGramsOf } from '../../../domain/recipes';
 import { saveFoodEntry } from '../../../services/nutritionService';
-import type { Food } from '../../../types/food';
+import type { CustomFood, Food } from '../../../types/food';
 import type { FoodUnit, MealType } from '../../../types/nutrition';
 import { formatNumber, parseDecimal } from '../../../utils/format';
 import { Button } from '../../ui/Button';
@@ -15,24 +16,29 @@ interface FoodDetailDialogProps {
   initialMeal: MealType;
   onClose: () => void;
   onAdded: (food: Food, meal: MealType) => void;
+  /** Personal foods only. */
+  onEdit?: (food: CustomFood) => void;
+  onDelete?: (food: CustomFood) => void;
 }
 
 const toText = (v: number) => String(Math.round(v * 10) / 10).replace('.', ',');
 
 /** Pick quantity, unit and meal for a catalog food, then add it to the journal. */
-export function FoodDetailDialog({ food, date, initialMeal, onClose, onAdded }: FoodDetailDialogProps) {
-  const [quantity, setQuantity] = useState('1');
-  const [unit, setUnit] = useState<FoodUnit>('portion');
+export function FoodDetailDialog({ food, date, initialMeal, onClose, onAdded, onEdit, onDelete }: FoodDetailDialogProps) {
+  const [quantity, setQuantity] = useState('');
+  const [unit, setUnit] = useState<FoodUnit>('g');
   const [meal, setMeal] = useState<MealType>(initialMeal);
 
+  // Grams by default (ml for drinks), pre-filled with the reference portion — freely editable
   useEffect(() => {
     if (!food) return;
-    setQuantity('1');
-    setUnit('portion');
+    setUnit(food.liquid ? 'ml' : 'g');
+    setQuantity(toText(food.portion.grams));
     setMeal(initialMeal);
   }, [food, initialMeal]);
 
   if (!food) return null;
+  const custom = food.isCustom ? (food as CustomFood) : null;
 
   const base = food.liquid ? 'ml' : 'g';
   const unitGrams = unitGramsOf(food, unit);
@@ -78,6 +84,16 @@ export function FoodDetailDialog({ food, date, initialMeal, onClose, onAdded }: 
       title={food.name}
       footer={
         <>
+          {custom && (
+            <div className="mr-auto flex gap-1">
+              <Button size="icon" variant="ghost" onClick={() => onEdit?.(custom)} aria-label="Modifier l’aliment personnel">
+                <Pencil className="size-4" />
+              </Button>
+              <Button size="icon" variant="ghost" onClick={() => onDelete?.(custom)} aria-label="Supprimer l’aliment personnel" className="hover:text-danger">
+                <Trash2 className="size-4" />
+              </Button>
+            </div>
+          )}
           <Button variant="ghost" onClick={onClose}>
             Annuler
           </Button>
@@ -94,10 +110,22 @@ export function FoodDetailDialog({ food, date, initialMeal, onClose, onAdded }: 
           void add();
         }}
       >
+        {custom && (
+          <div className="-mt-1 flex flex-col gap-1">
+            <span className="self-start rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+              Personnel
+            </span>
+            {custom.description && <p className="text-[13px] text-muted">{custom.description}</p>}
+          </div>
+        )}
         <p className="-mt-1 text-[13px] text-muted">
           {food.brand ? `${food.brand} · ` : ''}Pour 100 {base} : {formatNumber(food.per100g.calories, 0)} kcal · P{' '}
           {formatNumber(food.per100g.protein, 1)} g · G {formatNumber(food.per100g.carbs, 1)} g · L {formatNumber(food.per100g.fat, 1)} g
-          <span className="block text-[11px] text-subtle">Valeurs de démonstration, indicatives.</span>
+          <span className="block text-[11px] text-subtle">
+            {custom
+              ? `Valeurs saisies pour ${formatNumber(custom.referenceGrams, 0)} g : ${formatNumber(custom.referenceValues.calories, 0)} kcal.`
+              : 'Valeurs de démonstration, indicatives.'}
+          </span>
         </p>
 
         <FoodAmountFields
