@@ -59,7 +59,7 @@ export function CalorieSummaryCard({ summary, onEditBurned }: CalorieSummaryCard
           <p className="flex items-center justify-center gap-1 text-[12px] font-medium text-muted">
             <Flame className="size-3 text-accent" aria-hidden />
             Dépensées
-            <Pencil className="size-3 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+            <Pencil className="size-3 transition-opacity desk:opacity-0 desk:group-hover:opacity-100" aria-hidden />
           </p>
         </button>
       </div>

@@ -43,7 +43,7 @@ export function RecipeCard({ recipe, favorite, onOpen, onToggleFavorite, classNa
         onClick={onToggleFavorite}
         aria-pressed={favorite}
         aria-label={favorite ? `Retirer ${recipe.name} des favoris` : `Ajouter ${recipe.name} aux favoris`}
-        className="absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-full shadow-sm backdrop-blur transition-transform active:scale-90"
+        className="hit absolute! right-2.5 top-2.5 flex size-8 items-center justify-center rounded-full shadow-sm backdrop-blur transition-transform active:scale-90"
         // Literal white: `bg-white` is remapped to a dark tint inside .nutrition-theme
         style={{ backgroundColor: 'rgb(255 255 255 / 0.85)' }}
       >

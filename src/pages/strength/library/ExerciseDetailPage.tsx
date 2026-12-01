@@ -157,7 +157,7 @@ export function ExerciseDetailPage() {
         </Card>
       </div>
 
-      <section className="mt-10">
+      <section className="mt-7 md:mt-10">
         <h2 className="mb-4 text-[20px] font-semibold tracking-[-0.02em]">Records personnels</h2>
         {history.length === 0 ? (
           <p className="text-[14px] text-subtle">Aucune performance enregistrée pour cet exercice.</p>
@@ -171,7 +171,7 @@ export function ExerciseDetailPage() {
       </section>
 
       {history.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-7 md:mt-10">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Évolution</h2>
             <SegmentedControl label="Mesure affichée" options={METRICS} value={metric} onChange={setMetric} />
@@ -194,7 +194,7 @@ export function ExerciseDetailPage() {
       )}
 
       {history.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-7 md:mt-10">
           <h2 className="mb-4 text-[20px] font-semibold tracking-[-0.02em]">Historique</h2>
           <div className="flex flex-col gap-3">
             {[...history].reverse().map((session, index, list) => (
@@ -214,7 +214,7 @@ export function ExerciseDetailPage() {
           setConfirmDelete(false);
           try {
             await deleteCustomExercise(exercise.id);
-            navigate('/musculation/exercices');
+            navigate('/musculation/exercices', { replace: true });
           } catch (e) {
             setError(e instanceof Error ? e.message : 'Suppression impossible.');
           }

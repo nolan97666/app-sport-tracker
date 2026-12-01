@@ -8,7 +8,7 @@ interface SegmentedControlProps<T extends string> {
   className?: string;
 }
 
-/** iOS-style segmented control. */
+/** iOS-style segmented control: fills the width on phones. Keep labels short (they never scroll there). */
 export function SegmentedControl<T extends string>({
   options,
   value,
@@ -20,7 +20,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn('inline-flex max-w-full overflow-x-auto glass-subtle rounded-full p-0.5', className)}
+      className={cn('glass-subtle flex w-full rounded-full p-0.5 [scrollbar-width:none] md:inline-flex md:w-auto md:max-w-full md:overflow-x-auto', className)}
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -32,7 +32,7 @@ export function SegmentedControl<T extends string>({
             aria-checked={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'h-8 shrink-0 rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap transition-[background-color,color] duration-200 ease-apple',
+              'hit h-10 min-w-0 flex-auto rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap transition-[background-color,color] duration-200 ease-apple md:shrink-0 md:px-3.5 desk:h-8 desk:text-[13px]',
               active ? 'bg-surface-hover text-fg shadow-sm' : 'text-muted hover:text-fg',
             )}
           >

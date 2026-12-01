@@ -23,9 +23,9 @@ type Evolution = 'distance' | 'duration' | 'frequency' | 'pace' | 'speed';
 const EVOLUTIONS = [
   { value: 'distance', label: 'Distance' },
   { value: 'duration', label: 'Durée' },
-  { value: 'frequency', label: 'Fréquence' },
-  { value: 'pace', label: 'Allure course' },
-  { value: 'speed', label: 'Vitesse vélo' },
+  { value: 'frequency', label: 'Séances' },
+  { value: 'pace', label: 'Allure' },
+  { value: 'speed', label: 'Vitesse' },
 ] as const;
 
 export function CardioStatsPage() {
@@ -58,7 +58,7 @@ export function CardioStatsPage() {
   const bucketUnit = buckets[0]?.label.startsWith('Sem.') ? 'semaine' : 'jour';
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <PeriodPicker value={period} onChange={setPeriod} modes={MODES} />
 
       <section>

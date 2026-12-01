@@ -1,3 +1,4 @@
+import { chipClass } from '../../components/ui/Chip';
 import { ChartLine, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -12,15 +13,14 @@ import { metricSeries } from '../../domain/measurements';
 import { useMeasurements } from '../../hooks/data/useBodyData';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import type { BodyMetricKey } from '../../types/measurement';
-import { cn } from '../../utils/cn';
 import { addMonths, formatFullDate, formatShortDate, parseISODate, toISODate } from '../../utils/date';
 import { formatNumber, formatSigned } from '../../utils/format';
 
 type Span = '1m' | '3m' | '6m' | '1y' | 'all';
 const SPANS = [
-  { value: '1m', label: '1 mois' },
-  { value: '3m', label: '3 mois' },
-  { value: '6m', label: '6 mois' },
+  { value: '1m', label: '1 m' },
+  { value: '3m', label: '3 m' },
+  { value: '6m', label: '6 m' },
   { value: '1y', label: '1 an' },
   { value: 'all', label: 'Tout' },
 ] as const;
@@ -63,21 +63,14 @@ export function ChartsPage() {
     <div className="flex flex-col gap-6">
       <div>
         <p className="mb-2 text-[13px] font-medium text-muted">Mesure</p>
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Mesure affichée">
+        <div className="rail -mx-4 gap-2 px-4 py-0.5 md:mx-0 md:flex-wrap md:gap-1.5 md:px-0" role="group" aria-label="Mesure affichée">
           {BODY_METRICS.map((m) => (
             <button
               key={m.key}
               type="button"
               onClick={() => setParams({ mesure: m.key }, { replace: true })}
               aria-pressed={m.key === metricKey}
-              className={cn(
-                'h-8 rounded-full px-3.5 text-[13px] font-medium transition-colors',
-                m.key === metricKey
-                  ? 'bg-fg text-canvas'
-                  : available.has(m.key)
-                    ? 'bg-white/[0.06] text-muted hover:text-fg'
-                    : 'bg-white/[0.03] text-subtle/60 hover:text-subtle',
-              )}
+              className={chipClass(m.key === metricKey, m.key !== metricKey && !available.has(m.key) ? 'opacity-45' : undefined)}
             >
               {m.label}
             </button>
@@ -157,7 +150,7 @@ export function ChartsPage() {
                       type="button"
                       onClick={() => setPointToDelete({ entryId: p.entryId, date: p.date, value: p.value })}
                       aria-label={`Supprimer la mesure du ${formatFullDate(parseISODate(p.date))}`}
-                      className="inline-flex size-7 items-center justify-center rounded-full text-subtle transition-colors hover:bg-danger/10 hover:text-danger"
+                      className="inline-flex size-11 items-center justify-center rounded-full text-subtle desk:size-7 transition-colors hover:bg-danger/10 hover:text-danger"
                     >
                       <Trash2 className="size-3.5" />
                     </button>

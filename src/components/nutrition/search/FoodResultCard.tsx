@@ -12,12 +12,12 @@ interface FoodResultCardProps {
 export function FoodResultCard({ food, onSelect }: FoodResultCardProps) {
   const portion = computeIntake(food.per100g, food.portion.grams);
   return (
-    <li className="flex items-center gap-3 rounded-2xl glass px-4 py-3 transition-colors hover:border-hairline-strong">
-      <button type="button" onClick={() => onSelect(food)} className="min-w-0 flex-1 text-left">
+    <li className="flex items-center gap-3 glass rounded-2xl px-4 py-2.5 transition-colors hover:border-hairline-strong">
+      <button type="button" onClick={() => onSelect(food)} className="min-h-11 min-w-0 flex-1 text-left">
         <p className="flex items-center gap-2 text-[15px] font-medium">
           <span className="truncate">{food.name}</span>
           {food.isCustom && (
-            <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+            <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
               Personnel
             </span>
           )}
@@ -36,7 +36,7 @@ export function FoodResultCard({ food, onSelect }: FoodResultCardProps) {
         type="button"
         onClick={() => onSelect(food)}
         aria-label={`Ajouter ${food.name}`}
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent transition-[background-color,transform] duration-200 hover:bg-accent hover:text-canvas active:scale-90"
+        className="flex size-11 shrink-0 desk:size-9 items-center justify-center rounded-full bg-accent-soft text-accent transition-[background-color,transform] duration-200 hover:bg-accent hover:text-canvas active:scale-90"
       >
         <Plus className="size-4.5" strokeWidth={2.5} />
       </button>

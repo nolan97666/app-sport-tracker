@@ -3,18 +3,31 @@ import { DayStrip } from '../../components/calendar/DayStrip';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { useDayActivities } from '../../hooks/data/useDayActivities';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
-import { formatFullDate, formatLongDate, getGreeting, isSameDay, toISODate } from '../../utils/date';
+import { useIsMobile } from '../../hooks/useMediaQuery';
+import { formatFullDate, formatLongDate, getGreeting, isSameDay, parseISODate, todayISO, toISODate } from '../../utils/date';
 import { CardioDaySummary } from './components/CardioDaySummary';
 import { DayRecap } from './components/DayRecap';
 import { ModuleCard } from './components/ModuleCard';
 import { NutritionGauges } from './components/NutritionGauges';
+import { MobileDashboard, type DashboardViewProps } from './MobileDashboard';
 import { useModulePreviews } from './useModulePreviews';
 
+/** Home. Phones get their own composition; both read the same data. */
 export function DashboardPage() {
-  useDocumentTitle('Dashboard');
+  useDocumentTitle('Accueil');
+  // Kept here: rotating the phone switches layout and must not lose the selected day
+  const [selected, setSelected] = useState(todayISO);
+  const isMobile = useIsMobile();
+  return isMobile ? (
+    <MobileDashboard selected={selected} onSelect={setSelected} />
+  ) : (
+    <DesktopDashboard selected={selected} onSelect={setSelected} />
+  );
+}
+
+function DesktopDashboard({ selected: selectedISO, onSelect }: DashboardViewProps) {
   const now = new Date();
-  const [selected, setSelected] = useState(now);
-  const selectedISO = toISODate(selected);
+  const selected = useMemo(() => parseISODate(selectedISO), [selectedISO]);
 
   const { byDate } = useDayActivities();
   const activeDays = useMemo(() => new Set(byDate.keys()), [byDate]);
@@ -26,7 +39,7 @@ export function DashboardPage() {
     <>
       <PageHeader eyebrow={formatLongDate(now)} title={getGreeting(now)} description="Voici un aperçu de vos activités sportives." />
 
-      <DayStrip selected={selected} onSelect={setSelected} activeDays={activeDays} />
+      <DayStrip selected={selected} onSelect={(day) => onSelect(toISODate(day))} activeDays={activeDays} />
 
       <section aria-labelledby="recap-heading" className="mt-8">
         <h2 id="recap-heading" className="mb-4 text-[17px] font-semibold tracking-[-0.015em]">

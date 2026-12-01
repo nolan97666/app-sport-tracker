@@ -1,3 +1,5 @@
+import { FormActions } from '../../components/ui/ActionBar';
+import { useGoBack } from '../../hooks/useGoBack';
 import { ArrowLeft, Calculator, Info, SearchX } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -32,6 +34,7 @@ export function RecordActivityPage() {
   const existing = useCardioActivity(activityId);
   const measurements = useMeasurements();
   const navigate = useNavigate();
+  const goBack = useGoBack();
   useDocumentTitle(isEdit ? 'Modifier une activité' : 'Enregistrer une activité');
 
   const [sportId, setSportId] = useState<CardioSportId | null>(null);
@@ -105,7 +108,9 @@ export function RecordActivityPage() {
       caloriesMode: mode,
       notes,
     });
-    navigate(`/cardio/activites/${id}`, { replace: isEdit });
+    // The form never stays behind in the history
+    if (isEdit) goBack(`/cardio/activites/${id}`);
+    else navigate(`/cardio/activites/${id}`, { replace: true });
   };
 
   if (isEdit && existing === undefined) return null;
@@ -121,22 +126,22 @@ export function RecordActivityPage() {
   if (!sport) {
     return (
       <section aria-labelledby="sport-heading">
-        <h2 id="sport-heading" className="mb-1 text-[20px] font-semibold tracking-[-0.02em]">
+        <h2 id="sport-heading" className="mb-4 text-[34px] font-bold leading-[1.15] tracking-[-0.03em] md:mb-1 md:text-[20px] md:font-semibold md:tracking-[-0.02em]">
           Quel sport ?
         </h2>
-        <p className="mb-5 text-[14px] text-muted">Choisissez l’activité à enregistrer.</p>
+        <p className="mb-5 hidden text-[14px] text-muted md:block">Choisissez l’activité à enregistrer.</p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {CARDIO_SPORTS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => setSportId(id)}
-              className="flex flex-col items-start gap-3 rounded-card glass p-4 text-left transition-[background-color,border-color,transform] duration-300 ease-apple hover:border-hairline-strong hover:bg-surface-raised active:scale-[0.98]"
+              className="glass flex min-h-16 items-center gap-3 rounded-card p-2.5 text-left sm:flex-col sm:items-start sm:p-4 transition-[background-color,border-color,transform] duration-300 ease-apple hover:border-hairline-strong hover:bg-surface-raised active:scale-[0.98]"
             >
               <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
                 <Icon className="size-5" strokeWidth={1.75} aria-hidden />
               </span>
-              <span className="text-[15px] font-medium">{label}</span>
+              <span className="min-w-0 text-[15px] font-medium leading-tight">{label}</span>
             </button>
           ))}
         </div>
@@ -150,6 +155,7 @@ export function RecordActivityPage() {
     <div className="pb-6">
       {isEdit && <BackLink to={`/cardio/activites/${activityId}`} label="Activité" />}
       <form
+        id="cardio-form"
         onSubmit={(e) => {
           e.preventDefault();
           void save();
@@ -162,11 +168,11 @@ export function RecordActivityPage() {
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-[22px] font-semibold tracking-[-0.02em]">{isEdit ? 'Modifier l’activité' : sport.label}</h2>
-            <p className="text-[13px] text-muted">{isEdit ? sport.label : 'Saisie manuelle'}</p>
+            <p className="text-[13px] text-muted max-md:hidden">{isEdit ? sport.label : 'Saisie manuelle'}</p>
           </div>
           <Button size="sm" variant="ghost" onClick={() => setSportId(null)}>
             <ArrowLeft className="size-3.5" aria-hidden />
-            Changer de sport
+            Changer<span className="max-md:hidden"> de sport</span>
           </Button>
         </div>
 
@@ -178,7 +184,7 @@ export function RecordActivityPage() {
             <Field label="Date">
               <TextInput type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="[color-scheme:dark]" required />
             </Field>
-            <Field label="Heure de début (facultatif)">
+            <Field label="Heure (facultatif)">
               <TextInput type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="[color-scheme:dark]" />
             </Field>
           </div>
@@ -271,14 +277,11 @@ export function RecordActivityPage() {
           </p>
         )}
 
-        <div className="flex justify-end gap-2">
-          <Button variant="ghost" onClick={() => navigate(isEdit ? `/cardio/activites/${activityId}` : '/cardio')}>
-            Annuler
-          </Button>
-          <Button type="submit" variant="accent">
-            {isEdit ? 'Enregistrer les modifications' : 'Enregistrer l’activité'}
-          </Button>
-        </div>
+        <FormActions
+          formId="cardio-form"
+          submitLabel={isEdit ? 'Enregistrer les modifications' : 'Enregistrer l’activité'}
+          onCancel={() => goBack(isEdit ? `/cardio/activites/${activityId}` : '/cardio')}
+        />
       </form>
     </div>
   );

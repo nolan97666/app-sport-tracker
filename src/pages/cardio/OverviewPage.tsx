@@ -61,10 +61,10 @@ export function OverviewPage() {
     metric === 'hours' ? `${formatNumber(v, 1)} h` : metric === 'distanceKm' ? `${formatNumber(v, 1)} km` : formatNumber(v, 0);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <section>
         <PeriodPicker value={period} onChange={setPeriod} modes={MODES} />
-        <p className="mb-3 mt-4 text-[13px] text-subtle">{label}</p>
+        <p className="mb-3 mt-2 text-[13px] text-subtle md:mt-4 max-md:sr-only">{label}</p>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatTile label="Activités" value={String(current.count)} delta={delta(current.count, previous.count)} deltaLabel={comparisonLabel} />
           <StatTile
@@ -102,7 +102,7 @@ export function OverviewPage() {
             <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Volume d’activité</h2>
             <p className="text-[13px] text-subtle">Par semaine</p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-col gap-2 md:flex-row md:flex-wrap">
             <SegmentedControl label="Indicateur" options={METRICS} value={metric} onChange={setMetric} />
             <SegmentedControl label="Période du graphique" options={SPANS} value={span} onChange={setSpan} />
           </div>
@@ -121,7 +121,7 @@ export function OverviewPage() {
       <section>
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Activités récentes</h2>
-          <Link to="/cardio/historique" className="text-[14px] font-medium text-muted hover:text-fg">
+          <Link to="/cardio/historique" className="hit shrink-0 text-[15px] font-medium text-muted hover:text-fg desk:text-[14px]">
             Tout l’historique
           </Link>
         </div>

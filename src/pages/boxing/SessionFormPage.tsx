@@ -1,3 +1,6 @@
+import { FormActions } from '../../components/ui/ActionBar';
+import { Chip } from '../../components/ui/Chip';
+import { useGoBack } from '../../hooks/useGoBack';
 import { SearchX } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -25,6 +28,7 @@ export function SessionFormPage() {
   const isEdit = Boolean(sessionId);
   const existing = useBoxingSession(sessionId);
   const navigate = useNavigate();
+  const goBack = useGoBack();
   useDocumentTitle(isEdit ? 'Modifier une séance' : 'Nouvelle séance de boxe');
 
   const [date, setDate] = useState(todayISO());
@@ -59,7 +63,9 @@ export function SessionFormPage() {
     setSaving(true);
     try {
       const id = await saveBoxingSession(sessionId ?? null, { date, type, durationMinutes: minutes, intensity, comment });
-      navigate(`/boxe/seances/${id}`, { replace: isEdit });
+      // The form never stays behind in the history
+      if (isEdit) goBack(`/boxe/seances/${id}`);
+      else navigate(`/boxe/seances/${id}`, { replace: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'L’enregistrement a échoué.');
       setSaving(false);
@@ -78,10 +84,11 @@ export function SessionFormPage() {
   return (
     <div className="pb-6">
       <BackLink to={isEdit ? `/boxe/seances/${sessionId}` : '/boxe'} label={isEdit ? 'Séance' : 'Boxe'} />
-      <h1 className="mb-6 text-[30px] font-semibold tracking-[-0.025em] sm:text-[36px]">{isEdit ? 'Modifier la séance' : 'Nouvelle séance'}</h1>
+      <h1 className="mb-4 md:mb-6 text-[34px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[36px] md:font-semibold md:tracking-[-0.025em]">{isEdit ? 'Modifier la séance' : 'Nouvelle séance'}</h1>
 
       <form
-        className="flex flex-col gap-5"
+        id="boxing-form"
+        className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
           void save();
@@ -100,7 +107,7 @@ export function SessionFormPage() {
                   aria-checked={active}
                   onClick={() => setType(id)}
                   className={cn(
-                    'flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left text-[13px] font-medium transition-[background-color,border-color,color,transform] duration-200 ease-apple active:scale-[0.97] lg:flex-col lg:items-start',
+                    'flex min-h-14 items-center gap-2.5 rounded-2xl border px-3 py-2 text-left text-[14px] desk:text-[13px] font-medium transition-[background-color,border-color,color,transform] duration-200 ease-apple active:scale-[0.97] lg:flex-col lg:items-start',
                     active ? 'border-accent/50 bg-accent-soft text-fg' : 'border-hairline bg-surface text-muted hover:text-fg',
                   )}
                 >
@@ -117,22 +124,14 @@ export function SessionFormPage() {
             <Field label="Date">
               <TextInput type="date" value={date} max={today} onChange={(e) => e.target.value && setDate(e.target.value)} className="[color-scheme:dark]" required />
             </Field>
-            <div className="flex gap-1.5">
+            <div className="flex gap-2">
               {[
                 { label: 'Aujourd’hui', value: today },
                 { label: 'Hier', value: yesterday },
               ].map((d) => (
-                <button
-                  key={d.value}
-                  type="button"
-                  onClick={() => setDate(d.value)}
-                  className={cn(
-                    'h-7 rounded-full px-3 text-[12px] font-medium transition-colors',
-                    date === d.value ? 'bg-fg text-canvas' : 'bg-white/[0.06] text-muted hover:text-fg',
-                  )}
-                >
+                <Chip key={d.value} active={date === d.value} onClick={() => setDate(d.value)} className="max-md:flex-1">
                   {d.label}
-                </button>
+                </Chip>
               ))}
             </div>
           </div>
@@ -140,19 +139,11 @@ export function SessionFormPage() {
             <Field label="Durée totale">
               <NumberInput value={duration} onChange={setDuration} suffix="min" placeholder="60" aria-label="Durée en minutes" />
             </Field>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex gap-2 md:flex-wrap">
               {QUICK_DURATIONS.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setDuration(String(m))}
-                  className={cn(
-                    'h-7 rounded-full px-3 text-[12px] font-medium transition-colors',
-                    minutes === m ? 'bg-fg text-canvas' : 'bg-white/[0.06] text-muted hover:text-fg',
-                  )}
-                >
-                  {m} min
-                </button>
+                <Chip key={m} active={minutes === m} onClick={() => setDuration(String(m))} aria-label={`${m} min`} className="max-md:min-w-0 max-md:flex-1 max-md:px-0">
+                  {m}<span className="max-md:hidden"> min</span>
+                </Chip>
               ))}
             </div>
           </div>
@@ -173,14 +164,12 @@ export function SessionFormPage() {
           </p>
         )}
 
-        <div className="flex justify-end gap-2">
-          <Button variant="ghost" onClick={() => navigate(isEdit ? `/boxe/seances/${sessionId}` : '/boxe')}>
-            Annuler
-          </Button>
-          <Button type="submit" variant="accent" disabled={saving}>
-            {saving ? 'Enregistrement…' : isEdit ? 'Enregistrer les modifications' : 'Enregistrer la séance'}
-          </Button>
-        </div>
+        <FormActions
+          formId="boxing-form"
+          submitLabel={saving ? 'Enregistrement…' : isEdit ? 'Enregistrer les modifications' : 'Enregistrer la séance'}
+          onCancel={() => goBack(isEdit ? `/boxe/seances/${sessionId}` : '/boxe')}
+          disabled={saving}
+        />
       </form>
     </div>
   );

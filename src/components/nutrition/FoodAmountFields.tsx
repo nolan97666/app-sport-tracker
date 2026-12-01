@@ -34,7 +34,7 @@ export function FoodAmountFields({
     <div className="flex flex-col gap-5">
       <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
         <Field label="Quantité" hint={unitHint}>
-          <NumberInput value={quantity} onChange={onQuantityChange} suffix={UNIT_LABELS[unit]} placeholder="0" autoFocus />
+          <NumberInput value={quantity} onChange={onQuantityChange} suffix={UNIT_LABELS[unit]} placeholder="0" autoFocus={window.matchMedia('(pointer: fine)').matches} />
         </Field>
         <div className="flex flex-col gap-1.5 sm:pb-[1px]">
           <span className="text-[13px] font-medium text-muted">Unité</span>

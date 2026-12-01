@@ -55,18 +55,18 @@ export function HistoryPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4" role="group" aria-label="Filtres">
+      <Card className="grid grid-cols-2 gap-3 p-4 sm:p-5 lg:grid-cols-4" role="group" aria-label="Filtres">
         <label className="flex flex-col gap-1.5">
           <span className="text-[12px] font-medium text-muted">Du</span>
-          <TextInput type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="h-10 text-[14px] [color-scheme:dark]" />
+          <TextInput type="date" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="desk:h-10 desk:text-[14px] [color-scheme:dark]" />
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="text-[12px] font-medium text-muted">Au</span>
-          <TextInput type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="h-10 text-[14px] [color-scheme:dark]" />
+          <TextInput type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="desk:h-10 desk:text-[14px] [color-scheme:dark]" />
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="text-[12px] font-medium text-muted">Type d’activité</span>
-          <Select value={type} onChange={(e) => setType(e.target.value as BoxingSessionType | 'all')} className="h-10 text-[14px]">
+          <Select value={type} onChange={(e) => setType(e.target.value as BoxingSessionType | 'all')} className="desk:h-10 desk:text-[14px]">
             <option value="all">Tous les types</option>
             {BOXING_TYPES.map((t) => (
               <option key={t.id} value={t.id}>
@@ -77,9 +77,9 @@ export function HistoryPage() {
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="text-[12px] font-medium text-muted">Ordre</span>
-          <Select value={order} onChange={(e) => setOrder(e.target.value as Order)} className="h-10 text-[14px]">
-            <option value="recent">Plus récentes d’abord</option>
-            <option value="oldest">Plus anciennes d’abord</option>
+          <Select value={order} onChange={(e) => setOrder(e.target.value as Order)} className="desk:h-10 desk:text-[14px]">
+            <option value="recent">Plus récentes</option>
+            <option value="oldest">Plus anciennes</option>
           </Select>
         </label>
       </Card>

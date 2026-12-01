@@ -28,14 +28,17 @@ export function DayStrip({ selected, onSelect, activeDays, activeLabel = 'activi
   const selectedRef = useRef<HTMLButtonElement>(null);
   const isToday = isSameDay(selected, today);
 
-  // Keep the selected day visible
+  // Keep the selected day visible (moves the rail only, never the page)
   useEffect(() => {
-    selectedRef.current?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    const day = selectedRef.current;
+    const rail = day?.parentElement;
+    if (!day || !rail) return;
+    rail.scrollTo({ left: day.offsetLeft - rail.offsetLeft - (rail.clientWidth - day.offsetWidth) / 2, behavior: 'smooth' });
   }, [selected]);
 
   return (
-    <section aria-label="Calendrier" className="rounded-card glass p-4 sm:p-5">
-      <div className="mb-4 flex items-center justify-between gap-1 sm:gap-3">
+    <section aria-label="Calendrier" className="glass rounded-card p-3 sm:p-5">
+      <div className="mb-2 flex items-center justify-between gap-1 sm:mb-4 sm:gap-3">
         <div className="flex items-center gap-1">
           <Button size="icon" variant="ghost" onClick={() => onSelect(addMonths(selected, -1))} aria-label="Mois précédent">
             <ChevronLeft className="size-4" />
@@ -63,7 +66,7 @@ export function DayStrip({ selected, onSelect, activeDays, activeLabel = 'activi
         </div>
       </div>
 
-      <div className="-mx-1 flex snap-x gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      <div className="rail -mx-3 gap-1.5 px-3 pb-1 sm:-mx-1 sm:px-1">
         {days.map((day) => {
           const iso = toISODate(day);
           const isSelected = isSameDay(day, selected);

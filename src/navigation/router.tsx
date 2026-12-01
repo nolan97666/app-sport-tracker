@@ -97,6 +97,12 @@ const SECTION_ROUTES: Record<SectionId, RouteObject[]> = {
 export const router = createBrowserRouter([
   {
     Component: AppLayout,
-    children: [...NAV_ITEMS.flatMap((item) => SECTION_ROUTES[item.id]), { path: '*', Component: NotFoundPage }],
+    children: [
+      ...NAV_ITEMS.flatMap((item) => SECTION_ROUTES[item.id]),
+      // Phone tabs (see mobileTabs.ts)
+      { path: '/activites', lazy: page(() => import('../pages/activities/ActivitiesPage'), 'ActivitiesPage') },
+      { path: '/profil', lazy: page(() => import('../pages/profile/ProfilePage'), 'ProfilePage') },
+      { path: '*', Component: NotFoundPage },
+    ],
   },
 ]);

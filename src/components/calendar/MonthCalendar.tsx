@@ -29,7 +29,7 @@ export function MonthCalendar({ month, onMonthChange, selected, onSelect, active
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-1 flex items-center justify-between sm:mb-4">
         <h2 className="text-[17px] font-semibold tracking-[-0.015em]">{formatMonthYear(month)}</h2>
         <div className="flex items-center gap-1">
           <Button size="sm" variant="ghost" onClick={() => onMonthChange(startOfMonth(today))}>
@@ -44,7 +44,7 @@ export function MonthCalendar({ month, onMonthChange, selected, onSelect, active
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+      <div className="-mx-1 grid grid-cols-7 gap-1 sm:mx-0 sm:gap-1.5">
         {WEEKDAY_INITIALS.map((initial, index) => (
           <div key={index} className="pb-2 text-center text-[11px] font-medium text-subtle">
             {initial}
@@ -66,7 +66,7 @@ export function MonthCalendar({ month, onMonthChange, selected, onSelect, active
               aria-pressed={isSelected}
               aria-label={`${day.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}${active ? ', séance enregistrée' : ''}`}
               className={cn(
-                'flex aspect-square flex-col items-center justify-center gap-1 rounded-xl text-[14px] font-medium tabular-nums transition-colors duration-200 ease-apple sm:rounded-2xl sm:text-[15px]',
+                'flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl text-[17px] font-medium tabular-nums transition-colors duration-200 ease-apple sm:rounded-2xl sm:text-[15px]',
                 isSelected
                   ? 'bg-fg text-canvas'
                   : active

@@ -6,6 +6,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { requestPersistentStorage } from '../../db/database';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { useRegisterBack } from '../../navigation/pageChrome';
 import { getNavItem } from '../../navigation/navItems';
 import { formatNumber } from '../../utils/format';
 
@@ -17,6 +18,7 @@ interface StorageInfo {
 export function SettingsPage() {
   const section = getNavItem('settings');
   useDocumentTitle(section.label);
+  useRegisterBack('/profil');
   const [info, setInfo] = useState<StorageInfo | null>(null);
 
   const refresh = async () => {

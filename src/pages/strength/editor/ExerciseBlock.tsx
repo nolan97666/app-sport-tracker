@@ -1,4 +1,8 @@
-import { ArrowDown, ArrowUp, Check, Info, NotebookPen, Plus, Target, Trash2, TrendingUp, X } from 'lucide-react';
+import { Dialog } from '../../../components/ui/Dialog';
+import { ListGroup, ListRow } from '../../../components/ui/ListGroup';
+import { SegmentedControl } from '../../../components/ui/SegmentedControl';
+import { useIsMobile } from '../../../hooks/useMediaQuery';
+import { ArrowDown, ArrowUp, Check, Ellipsis, Info, NotebookPen, Plus, Target, Trash2, TrendingUp, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExerciseThumbnail } from '../../../components/body/ExerciseThumbnail';
@@ -53,6 +57,10 @@ export function ExerciseBlock({
   onSetCompleted,
 }: ExerciseBlockProps) {
   const [showNotes, setShowNotes] = useState(entry.notes.length > 0);
+  const isMobile = useIsMobile();
+  const [showOptions, setShowOptions] = useState(false);
+  /** Id of the set whose options are open (phones). */
+  const [setOptions, setSetOptions] = useState<string | null>(null);
   const [showRpe, setShowRpe] = useState(entry.sets.some((s) => s.rpe !== null));
 
   const previousSets = matchPreviousSets(entry.sets, previous);
@@ -88,35 +96,14 @@ export function ExerciseBlock({
   const advice = getProgressionAdvice(previous, rangeInvalid ? null : entry.repRange, exercise.equipment);
 
   let normalIndex = 0;
-  // Tighter columns on phones so the "Précédent" column stays readable
+  // Phones: no delete column, the set number opens its options
   const grid = showRpe
-    ? 'gap-1.5 sm:gap-2 grid-cols-[1.75rem_minmax(0,1fr)_3.5rem_3rem_2.5rem_2.25rem_1.25rem] sm:grid-cols-[2.25rem_minmax(0,1fr)_4.25rem_3.5rem_3rem_2.25rem_1.75rem]'
-    : 'gap-1.5 sm:gap-2 grid-cols-[2rem_minmax(0,1fr)_3.75rem_3.25rem_2.25rem_1.5rem] sm:grid-cols-[2.25rem_minmax(0,1fr)_4.5rem_3.75rem_2.25rem_1.75rem]';
+    ? 'gap-1.5 sm:gap-2 grid-cols-[2.75rem_minmax(0,1fr)_4rem_3.25rem_3.25rem_3rem] md:grid-cols-[2.25rem_minmax(0,1fr)_4.25rem_3.5rem_3rem_2.75rem_2.75rem]'
+    : 'gap-1.5 sm:gap-2 grid-cols-[2.75rem_minmax(0,1fr)_4.75rem_4rem_3rem] md:grid-cols-[2.25rem_minmax(0,1fr)_4.5rem_3.75rem_2.75rem_2.75rem]';
 
-  return (
-    <section className="rounded-card glass p-4 sm:p-5" aria-label={exercise.name}>
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <ExerciseThumbnail exercise={exercise} className="size-11" />
-        <Link to={`/musculation/exercices/${exercise.id}`} className="min-w-0 flex-1 truncate text-[16px] font-semibold hover:underline">
-          {exercise.name}
-        </Link>
-        <div className="flex shrink-0 items-center">
-          <Button size="icon" variant="ghost" onClick={() => onMove(-1)} disabled={isFirst} aria-label="Monter l’exercice">
-            <ArrowUp className="size-4" />
-          </Button>
-          <Button size="icon" variant="ghost" onClick={() => onMove(1)} disabled={isLast} aria-label="Descendre l’exercice">
-            <ArrowDown className="size-4" />
-          </Button>
-          <Button size="icon" variant="ghost" onClick={onRemove} aria-label="Retirer l’exercice" className="hover:text-red-400">
-            <Trash2 className="size-4" />
-          </Button>
-        </div>
-      </div>
-
-      {/* Settings */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted">
-        <label className="flex items-center gap-2">
+  const settings = (
+    <div className="flex flex-col gap-4 text-[16px] text-muted md:mt-4 md:flex-row md:flex-wrap md:items-center md:gap-x-4 md:gap-y-2 desk:text-[13px]">
+        <label className="flex items-center justify-between gap-2">
           Fourchette
           <span className="flex items-center gap-1">
             <DecimalCell
@@ -125,8 +112,8 @@ export function ExerciseBlock({
               allowDecimals={false}
               placeholder="8"
               label="Répétitions minimum"
-              width="w-11"
-              className={cn('h-8 text-[14px]', rangeInvalid && 'ring-1 ring-red-400/60')}
+              width="w-16 desk:w-11"
+              className={cn('desk:h-8 desk:text-[14px]', rangeInvalid && 'ring-1 ring-danger/60')}
             />
             –
             <DecimalCell
@@ -135,18 +122,18 @@ export function ExerciseBlock({
               allowDecimals={false}
               placeholder="12"
               label="Répétitions maximum"
-              width="w-11"
-              className={cn('h-8 text-[14px]', rangeInvalid && 'ring-1 ring-red-400/60')}
+              width="w-16 desk:w-11"
+              className={cn('desk:h-8 desk:text-[14px]', rangeInvalid && 'ring-1 ring-danger/60')}
             />
             reps
           </span>
         </label>
-        <label className="flex items-center gap-2">
+        <label className="flex items-center justify-between gap-2">
           Repos
           <select
             value={entry.restSeconds ?? 0}
             onChange={(e) => onChange({ ...entry, restSeconds: Number(e.target.value) || null })}
-            className="h-8 rounded-lg bg-white/[0.06] px-2 text-[14px] text-fg outline-none"
+            className="h-12 rounded-xl bg-white/[0.07] px-3 text-[16px] text-fg outline-none desk:h-8 desk:rounded-lg desk:px-2 desk:text-[14px]"
           >
             {REST_OPTIONS.map((s) => (
               <option key={s} value={s}>
@@ -155,7 +142,7 @@ export function ExerciseBlock({
             ))}
           </select>
         </label>
-        <div className="ml-auto flex gap-1">
+        <div className="flex gap-2 max-md:[&>button]:flex-1 md:ml-auto md:gap-1">
           <Button size="sm" variant={showRpe ? 'secondary' : 'ghost'} onClick={() => setShowRpe((v) => !v)} aria-pressed={showRpe}>
             RPE
           </Button>
@@ -165,13 +152,47 @@ export function ExerciseBlock({
           </Button>
         </div>
       </div>
+  );
+
+  const optionsSet = entry.sets.find((item) => item.id === setOptions) ?? null;
+
+  return (
+    <section className="glass rounded-card p-3 sm:p-5" aria-label={exercise.name}>
+      {/* Header */}
+      <div className="flex items-center gap-3">
+        <ExerciseThumbnail exercise={exercise} className="size-11" />
+        <Link to={`/musculation/exercices/${exercise.id}`} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center hover:underline">
+          <span className="w-full truncate text-[17px] font-semibold md:text-[16px]">{exercise.name}</span>
+          <span className="truncate text-[13px] text-subtle md:hidden">
+            {[entry.repRange && !rangeInvalid ? `${entry.repRange.min}–${entry.repRange.max} reps` : null, entry.restSeconds ? `Repos ${formatRest(entry.restSeconds)}` : null]
+              .filter(Boolean)
+              .join(' · ') || 'Aucun objectif'}
+          </span>
+        </Link>
+        <Button size="icon" variant="ghost" onClick={() => setShowOptions(true)} aria-label={`Options : ${exercise.name}`} className="-mr-1 md:hidden">
+          <Ellipsis className="size-5" aria-hidden />
+        </Button>
+        <div className="hidden shrink-0 items-center md:flex">
+          <Button size="icon" variant="ghost" onClick={() => onMove(-1)} disabled={isFirst} aria-label="Monter l’exercice">
+            <ArrowUp className="size-4" />
+          </Button>
+          <Button size="icon" variant="ghost" onClick={() => onMove(1)} disabled={isLast} aria-label="Descendre l’exercice">
+            <ArrowDown className="size-4" />
+          </Button>
+          <Button size="icon" variant="ghost" onClick={onRemove} aria-label="Retirer l’exercice" className="hover:text-danger">
+            <Trash2 className="size-4" />
+          </Button>
+        </div>
+      </div>
+
+      {!isMobile && settings}
 
       {showNotes && (
         <TextArea
           value={entry.notes}
           onChange={(e) => onChange({ ...entry, notes: e.target.value })}
           placeholder="Notes personnelles (réglages, sensations…)"
-          className="mt-3 min-h-16 text-[14px]"
+          className="mt-3 min-h-16 desk:text-[14px]"
         />
       )}
 
@@ -184,14 +205,14 @@ export function ExerciseBlock({
           <div>
             <p className="text-[14px] font-medium">{advice.title}</p>
             <p className="text-[13px] text-muted">{advice.detail}</p>
-            <p className="mt-1 text-[11px] text-subtle">Suggestion indicative : rien n’est modifié automatiquement.</p>
+            <p className="mt-1 text-[12px] text-subtle">Suggestion indicative : rien n’est modifié automatiquement.</p>
           </div>
         </div>
       )}
 
       {/* Sets */}
       <div className="mt-4" role="table" aria-label={`Séries — ${exercise.name}`}>
-        <div role="row" className={cn('grid items-center px-1 pb-1.5 text-[11px] font-medium uppercase tracking-wide text-subtle', grid)}>
+        <div role="row" className={cn('grid items-center pb-1.5 text-[11px] md:px-1 font-medium uppercase tracking-wide text-subtle', grid)}>
           <span role="columnheader" className="text-center">Série</span>
           <span role="columnheader">Précédent</span>
           <span role="columnheader" className="text-center">Kg</span>
@@ -211,7 +232,7 @@ export function ExerciseBlock({
               key={set.id}
               role="row"
               className={cn(
-                'grid items-center rounded-xl px-1 py-1 transition-colors duration-200',
+                'grid items-center rounded-2xl py-1 transition-colors md:px-1 duration-200',
                 grid,
                 set.done && 'bg-accent-soft',
               )}
@@ -219,12 +240,12 @@ export function ExerciseBlock({
               <button
                 type="button"
                 role="cell"
-                onClick={() => updateSet(set.id, { kind: isWarmup ? 'normal' : 'warmup' })}
+                onClick={() => (isMobile ? setSetOptions(set.id) : updateSet(set.id, { kind: isWarmup ? 'normal' : 'warmup' }))}
                 title={isWarmup ? 'Échauffement — cliquer pour une série normale' : 'Cliquer pour une série d’échauffement'}
-                aria-label={`Série ${label}, ${isWarmup ? 'échauffement' : 'normale'}. Changer le type`}
+                aria-label={`Série ${label}, ${isWarmup ? 'échauffement' : 'normale'}. ${isMobile ? 'Options' : 'Changer le type'}`}
                 className={cn(
-                  'h-8 rounded-lg text-[14px] font-semibold transition-colors hover:bg-white/[0.06]',
-                  isWarmup ? 'text-amber-300/90' : 'text-fg',
+                  'h-12 rounded-xl text-[17px] font-semibold transition-colors hover:bg-white/[0.06] desk:h-8 desk:rounded-lg desk:text-[14px]',
+                  isWarmup ? 'text-warning' : 'text-fg',
                 )}
               >
                 {label}
@@ -235,7 +256,7 @@ export function ExerciseBlock({
                 disabled={!prev}
                 onClick={() => prev && updateSet(set.id, { weight: prev.weight, reps: prev.reps })}
                 title={prev ? 'Reprendre ces valeurs' : undefined}
-                className="truncate text-left text-[13px] tabular-nums text-subtle transition-colors enabled:hover:text-fg"
+                className="h-12 min-w-11 truncate text-left text-[15px] tabular-nums text-muted transition-colors enabled:hover:text-fg desk:h-9 desk:text-[13px]"
               >
                 {prev ? formatSet(prev) : '—'}
               </button>
@@ -274,18 +295,18 @@ export function ExerciseBlock({
                 aria-pressed={set.done}
                 aria-label={set.done ? `Série ${label} validée — annuler` : `Valider la série ${label}`}
                 className={cn(
-                  'flex size-9 items-center justify-center rounded-lg transition-[background-color,transform] duration-200 active:scale-90 disabled:opacity-30',
+                  'flex size-12 items-center justify-center rounded-xl transition-[background-color,transform] desk:size-9 desk:rounded-lg duration-200 active:scale-90 disabled:opacity-30',
                   set.done ? 'bg-accent text-canvas' : 'bg-white/[0.06] text-subtle hover:text-fg',
                 )}
               >
-                <Check className="size-4" strokeWidth={2.5} />
+                <Check className="size-5 desk:size-4" strokeWidth={2.75} />
               </button>
               <button
                 type="button"
                 role="cell"
                 onClick={() => onChange({ ...entry, sets: entry.sets.filter((s) => s.id !== set.id) })}
                 aria-label={`Supprimer la série ${label}`}
-                className="flex size-7 items-center justify-center rounded-full text-subtle transition-colors hover:text-red-400"
+                className="hidden size-11 items-center justify-center rounded-full text-subtle transition-colors hover:text-danger md:flex desk:size-7"
               >
                 <X className="size-3.5" />
               </button>
@@ -294,10 +315,46 @@ export function ExerciseBlock({
         })}
       </div>
 
-      <Button variant="ghost" size="sm" onClick={addSet} className="mt-2 w-full rounded-xl bg-white/[0.04]">
+      <Button variant="ghost" size="sm" onClick={addSet} className="mt-2 w-full rounded-xl bg-white/[0.05]">
         <Plus className="size-3.5" aria-hidden />
         Ajouter une série
       </Button>
+
+      <Dialog open={showOptions} onClose={() => setShowOptions(false)} title={exercise.name}>
+        {settings}
+        <ListGroup className="mt-5">
+          <ListRow icon={ArrowUp} label="Monter" onClick={() => onMove(-1)} disabled={isFirst} />
+          <ListRow icon={ArrowDown} label="Descendre" onClick={() => onMove(1)} disabled={isLast} />
+          <ListRow icon={Trash2} label="Retirer l’exercice" onClick={onRemove} tone="danger" />
+        </ListGroup>
+      </Dialog>
+
+      <Dialog open={optionsSet !== null} onClose={() => setSetOptions(null)} title="Série">
+        {optionsSet && (
+          <>
+            <SegmentedControl
+              label="Type de série"
+              value={optionsSet.kind}
+              onChange={(kind) => updateSet(optionsSet.id, { kind })}
+              options={[
+                { value: 'normal', label: 'Normale' },
+                { value: 'warmup', label: 'Échauffement' },
+              ]}
+            />
+            <ListGroup className="mt-5">
+              <ListRow
+                icon={Trash2}
+                label="Supprimer la série"
+                tone="danger"
+                onClick={() => {
+                  setSetOptions(null);
+                  onChange({ ...entry, sets: entry.sets.filter((item) => item.id !== optionsSet.id) });
+                }}
+              />
+            </ListGroup>
+          </>
+        )}
+      </Dialog>
     </section>
   );
 }

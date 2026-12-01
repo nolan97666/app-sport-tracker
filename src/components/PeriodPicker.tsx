@@ -107,7 +107,7 @@ export function PeriodPicker({ value, onChange, modes = DEFAULT_MODES }: PeriodP
             value={value.custom.from}
             onChange={(e) => e.target.value && onChange({ ...value, custom: { ...value.custom, from: e.target.value } })}
             aria-label="Date de début"
-            className="h-9 w-auto text-[14px] [color-scheme:dark]"
+            className="min-w-0 flex-1 desk:h-9 desk:text-[14px] md:w-auto [color-scheme:dark]"
           />
           <span className="text-subtle">→</span>
           <TextInput
@@ -115,15 +115,15 @@ export function PeriodPicker({ value, onChange, modes = DEFAULT_MODES }: PeriodP
             value={value.custom.to}
             onChange={(e) => e.target.value && onChange({ ...value, custom: { ...value.custom, to: e.target.value } })}
             aria-label="Date de fin"
-            className="h-9 w-auto text-[14px] [color-scheme:dark]"
+            className="min-w-0 flex-1 desk:h-9 desk:text-[14px] md:w-auto [color-scheme:dark]"
           />
         </div>
       ) : (
-        <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between gap-1">
           <Button size="icon" variant="ghost" onClick={() => shift(-1)} aria-label="Période précédente">
             <ChevronLeft className="size-4" />
           </Button>
-          <p className="min-w-44 text-center text-[14px] font-medium">{label}</p>
+          <p className="min-w-0 text-center text-[16px] md:min-w-44 desk:text-[14px] font-medium">{label}</p>
           <Button size="icon" variant="ghost" onClick={() => shift(1)} aria-label="Période suivante">
             <ChevronRight className="size-4" />
           </Button>

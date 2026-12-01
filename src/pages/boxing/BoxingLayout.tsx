@@ -1,12 +1,14 @@
 import { ChartColumn, History, LayoutGrid, Plus } from 'lucide-react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { AnimatedOutlet } from '../../components/AnimatedOutlet';
 import { SubNav, type SubNavItem } from '../../components/SubNav';
 import { buttonClass } from '../../components/ui/Button';
 import { PageHeader } from '../../components/ui/PageHeader';
+import { useRegisterBack } from '../../navigation/pageChrome';
 import { getNavItem } from '../../navigation/navItems';
 
 const TABS: SubNavItem[] = [
-  { to: '/boxe', label: 'Tableau de bord', icon: LayoutGrid, end: true },
+  { to: '/boxe', label: 'Tableau de bord', shortLabel: 'Aperçu', icon: LayoutGrid, end: true },
   { to: '/boxe/historique', label: 'Historique', icon: History },
   { to: '/boxe/statistiques', label: 'Statistiques', icon: ChartColumn },
 ];
@@ -14,6 +16,7 @@ const TABS: SubNavItem[] = [
 /** Shell of the Boxing module: header with the quick add action, secondary navigation. */
 export function BoxingLayout() {
   const section = getNavItem('boxing');
+  useRegisterBack('/activites');
   return (
     <>
       <PageHeader
@@ -22,12 +25,13 @@ export function BoxingLayout() {
         actions={
           <Link to="/boxe/nouvelle" className={buttonClass('accent')}>
             <Plus className="size-4" aria-hidden />
-            Nouvelle séance
+            <span className="max-md:hidden">Nouvelle séance</span>
+            <span className="md:hidden">Séance</span>
           </Link>
         }
       />
       <SubNav items={TABS} label="Navigation Boxe" />
-      <Outlet />
+      <AnimatedOutlet />
     </>
   );
 }

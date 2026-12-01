@@ -12,7 +12,7 @@ import type { NavItem, SectionId } from '../types/navigation';
 
 /**
  * Single source of truth for the app's sections.
- * Sidebar, mobile tab bar, page headers and routes all read from here.
+ * Sidebar, page headers and routes all read from here (phone tabs: mobileTabs.ts).
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   {
@@ -21,7 +21,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/',
     icon: LayoutGrid,
     description: "Vue d'ensemble de votre activité.",
-    mobilePrimary: true,
   },
   {
     id: 'nutrition',
@@ -29,7 +28,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/nutrition',
     icon: Salad,
     description: 'Journal alimentaire, calories et macronutriments.',
-    mobilePrimary: true,
   },
   {
     id: 'strength',
@@ -37,7 +35,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/musculation',
     icon: Dumbbell,
     description: 'Séances, exercices, séries et charges.',
-    mobilePrimary: true,
   },
   {
     id: 'boxing',
@@ -45,7 +42,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/boxe',
     icon: HandFist,
     description: 'Boxe fitness : séances, durée et intensité.',
-    mobilePrimary: false,
   },
   {
     id: 'cardio',
@@ -53,7 +49,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/cardio',
     icon: HeartPulse,
     description: 'Course, vélo, natation et sports d’endurance.',
-    mobilePrimary: false,
   },
   {
     id: 'free',
@@ -61,7 +56,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/activite-libre',
     icon: Volleyball,
     description: 'Football, tennis, randonnée et autres sports.',
-    mobilePrimary: false,
   },
   {
     id: 'progress',
@@ -69,7 +63,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/progression',
     icon: ChartLine,
     description: 'Mesures, photos et évolution physique.',
-    mobilePrimary: true,
   },
   {
     id: 'settings',
@@ -77,7 +70,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: '/parametres',
     icon: Settings,
     description: 'Profil, objectifs et préférences.',
-    mobilePrimary: false,
   },
 ];
 

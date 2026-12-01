@@ -1,28 +1,31 @@
 import { CalendarDays, ChartColumn, Library, ListChecks, Play } from 'lucide-react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { AnimatedOutlet } from '../../components/AnimatedOutlet';
 import { SubNav, type SubNavItem } from '../../components/SubNav';
 import { buttonClass } from '../../components/ui/Button';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { useInProgressWorkout } from '../../hooks/data/useStrengthData';
+import { useRegisterBack } from '../../navigation/pageChrome';
 import { getNavItem } from '../../navigation/navItems';
 
 const TABS: SubNavItem[] = [
-  { to: '/musculation', label: 'Mes séances', icon: ListChecks, end: true },
+  { to: '/musculation', label: 'Mes séances', shortLabel: 'Séances', icon: ListChecks, end: true },
   { to: '/musculation/calendrier', label: 'Calendrier', icon: CalendarDays },
   { to: '/musculation/exercices', label: 'Exercices', icon: Library },
-  { to: '/musculation/statistiques', label: 'Statistiques', icon: ChartColumn },
+  { to: '/musculation/statistiques', label: 'Statistiques', shortLabel: 'Stats', icon: ChartColumn },
 ];
 
 /** Shell of the strength module: header, current workout banner, secondary navigation. */
 export function StrengthLayout() {
   const section = getNavItem('strength');
+  useRegisterBack('/activites');
 
   return (
     <>
       <PageHeader title={section.label} description={section.description} />
       <InProgressBanner />
       <SubNav items={TABS} label="Navigation Musculation" />
-      <Outlet />
+      <AnimatedOutlet />
     </>
   );
 }

@@ -106,7 +106,7 @@ export function WorkoutDetailPage() {
         message="La séance et toutes ses performances seront définitivement supprimées. Vos statistiques et records seront recalculés."
         onConfirm={async () => {
           await deleteWorkout(workout.id);
-          navigate('/musculation');
+          navigate('/musculation', { replace: true });
         }}
         onCancel={() => setConfirmDelete(false)}
       />

@@ -12,10 +12,11 @@ const VARIANTS: Record<ButtonVariant, string> = {
   danger: 'bg-danger/10 text-danger hover:bg-danger/15',
 };
 
+/** Finger-sized by default, compact with a mouse (`desk:`). */
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 rounded-full px-3 text-[13px]',
-  md: 'h-10 gap-2 rounded-full px-4.5 text-[14px]',
-  icon: 'size-9 rounded-full',
+  sm: 'h-11 gap-1.5 rounded-full px-4 text-[15px] desk:h-8 desk:px-3 desk:text-[13px]',
+  md: 'h-12 gap-2 rounded-full px-5 text-[16px] desk:h-10 desk:px-4.5 desk:text-[14px]',
+  icon: 'size-11 rounded-full desk:size-9',
 };
 
 /** Shared classes, also used to style links as buttons. */

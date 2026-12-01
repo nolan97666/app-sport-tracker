@@ -45,7 +45,7 @@ export function HistoryPage() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <section>
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Toutes les entrées</h2>
@@ -76,9 +76,9 @@ export function HistoryPage() {
                 </div>
 
                 {values.length > 0 && (
-                  <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
+                  <dl className="mt-2 grid gap-x-6 sm:mt-4 sm:grid-cols-3 sm:gap-y-2 lg:grid-cols-4">
                     {values.map(({ metric, value }) => (
-                      <div key={metric.key} className="group flex items-baseline justify-between gap-2 border-b border-hairline pb-1.5">
+                      <div key={metric.key} className="group flex items-center justify-between gap-2 border-b border-hairline">
                         <dt className="text-[13px] text-muted">{metric.label}</dt>
                         <dd className="flex items-center gap-1 text-[14px] font-medium tabular-nums">
                           {formatNumber(value!, 1)} <span className="text-[12px] text-subtle">{metric.unit}</span>
@@ -93,7 +93,7 @@ export function HistoryPage() {
                               })
                             }
                             aria-label={`Supprimer la mesure ${metric.label} du ${formatFullDate(parseISODate(entry.date))}`}
-                            className="ml-0.5 flex size-6 items-center justify-center rounded-full text-subtle opacity-60 transition-[opacity,color,background-color] hover:bg-danger/10 hover:text-danger hover:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                            className="-mr-3 flex size-11 items-center justify-center rounded-full text-subtle desk:-mr-1 desk:size-6 transition-[opacity,color,background-color] hover:bg-danger/10 hover:text-danger hover:opacity-100 focus-visible:opacity-100 desk:opacity-0 desk:group-hover:opacity-100"
                           >
                             <X className="size-3.5" />
                           </button>

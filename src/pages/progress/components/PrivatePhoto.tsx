@@ -57,7 +57,7 @@ export function PhotoPrivacyToggle() {
       type="button"
       onClick={() => setHidden(!hidden)}
       aria-pressed={!hidden}
-      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/[0.06] px-3 text-[13px] font-medium text-muted transition-colors hover:text-fg"
+      className="inline-flex h-11 items-center desk:h-8 gap-1.5 rounded-full bg-white/[0.06] px-3 text-[13px] font-medium text-muted transition-colors hover:text-fg"
     >
       <Icon className="size-3.5" aria-hidden />
       {hidden ? 'Afficher les photos' : 'Masquer les photos'}

@@ -1,3 +1,4 @@
+import { chipClass } from '../../../components/ui/Chip';
 import { ChartColumn } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -76,7 +77,7 @@ export function StrengthStatsPage() {
   const delta = (a: number, b: number) => percentChange(a, b);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <PeriodPicker value={period} onChange={setPeriod} />
 
       {/* 3.1 Monthly / period report */}
@@ -114,29 +115,32 @@ export function StrengthStatsPage() {
         {ranking.length === 0 ? (
           <p className="text-[14px] text-subtle">Aucun exercice sur cette période.</p>
         ) : (
-          <Card className="overflow-x-auto p-0 sm:p-0">
-            <table className="w-full min-w-[480px] text-[14px]">
+          <Card className="overflow-hidden p-0 sm:p-0">
+            <table className="w-full text-[15px] desk:text-[14px]">
               <thead>
                 <tr className="text-left text-[11px] uppercase tracking-wide text-subtle">
-                  <th className="px-5 py-3 font-medium">#</th>
+                  <th className="py-3 pl-4 pr-3 font-medium md:px-5">#</th>
                   <th className="py-3 font-medium">Exercice</th>
-                  <th className="py-3 text-right font-medium">Séances</th>
-                  <th className="py-3 text-right font-medium">Séries</th>
-                  <th className="px-5 py-3 text-right font-medium">Évolution</th>
+                  <th className="hidden py-3 text-right font-medium md:table-cell">Séances</th>
+                  <th className="hidden py-3 text-right font-medium md:table-cell">Séries</th>
+                  <th className="px-4 py-3 text-right font-medium md:px-5">Évolution</th>
                 </tr>
               </thead>
               <tbody>
                 {ranking.slice(0, 10).map((row, index) => (
                   <tr key={row.exerciseId} className="border-t border-hairline">
-                    <td className="px-5 py-3 tabular-nums text-subtle">{index + 1}</td>
-                    <td className="py-3">
-                      <Link to={`/musculation/exercices/${row.exerciseId}`} className="font-medium hover:underline">
+                    <td className="py-1 pl-4 pr-3 tabular-nums text-subtle md:px-5 md:py-3">{index + 1}</td>
+                    <td className="py-1 md:py-3">
+                      <Link to={`/musculation/exercices/${row.exerciseId}`} className="flex min-h-13 flex-col justify-center font-medium leading-tight hover:underline desk:min-h-0">
                         {getExercise(row.exerciseId).name}
+                        <span className="mt-0.5 text-[13px] font-normal text-subtle md:hidden">
+                          {row.sessions} séance{row.sessions > 1 ? 's' : ''} · {row.sets} séries
+                        </span>
                       </Link>
                     </td>
-                    <td className="py-3 text-right tabular-nums">{row.sessions}</td>
-                    <td className="py-3 text-right tabular-nums">{row.sets}</td>
-                    <td className={cn('px-5 py-3 text-right tabular-nums', row.evolution && row.evolution > 0 ? 'text-accent' : 'text-muted')}>
+                    <td className="hidden py-3 text-right tabular-nums md:table-cell">{row.sessions}</td>
+                    <td className="hidden py-3 text-right tabular-nums md:table-cell">{row.sets}</td>
+                    <td className={cn('whitespace-nowrap px-4 py-3 text-right tabular-nums md:px-5', row.evolution && row.evolution > 0 ? 'text-accent' : 'text-muted')}>
                       {row.evolution === null ? '—' : `${formatSigned(row.evolution, 1)} %`}
                     </td>
                   </tr>
@@ -163,7 +167,7 @@ export function StrengthStatsPage() {
             value={includeSecondary ? 'all' : 'primary'}
             onChange={(v) => setIncludeSecondary(v === 'all')}
             options={[
-              { value: 'all', label: 'Principaux + secondaires' },
+              { value: 'all', label: 'Tous les muscles' },
               { value: 'primary', label: 'Principaux' },
             ]}
           />
@@ -231,14 +235,14 @@ function MuscleDistribution({
         </div>
       </Card>
 
-      <Card className="overflow-x-auto p-0 sm:p-0">
-        <table className="w-full min-w-[420px] text-[14px]">
+      <Card className="overflow-hidden p-0 sm:p-0">
+        <table className="w-full text-[14px]">
           <thead>
             <tr className="text-left text-[11px] uppercase tracking-wide text-subtle">
-              <th className="px-5 py-3 font-medium">Muscle</th>
-              <th className="py-3 text-right font-medium">Principal</th>
-              {includeSecondary && <th className="py-3 text-right font-medium">Secondaire</th>}
-              <th className="px-5 py-3 font-medium">Répartition</th>
+              <th className="py-3 pl-4 pr-2 font-medium md:px-5">Muscle</th>
+              <th className="py-3 text-right font-medium">Princ.</th>
+              {includeSecondary && <th className="py-3 text-right font-medium">Sec.</th>}
+              <th className="px-4 py-3 text-right font-medium md:px-5 md:text-left">Part</th>
             </tr>
           </thead>
           <tbody>
@@ -251,12 +255,12 @@ function MuscleDistribution({
                   onMouseEnter={() => onHover(row.muscle)}
                   onMouseLeave={() => onHover(null)}
                 >
-                  <td className="px-5 py-2.5 font-medium">{MUSCLE_LABELS[row.muscle]}</td>
+                  <td className="py-3 pl-4 pr-2 font-medium md:px-5">{MUSCLE_LABELS[row.muscle]}</td>
                   <td className="py-2.5 text-right tabular-nums">{row.primary}</td>
                   {includeSecondary && <td className="py-2.5 text-right tabular-nums text-muted">{row.secondary}</td>}
-                  <td className="px-5 py-2.5">
-                    <div className="flex items-center gap-3">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+                  <td className="px-4 py-2.5 md:px-5">
+                    <div className="flex items-center justify-end gap-2 md:gap-3">
+                      <div className="h-1.5 w-10 flex-1 max-md:max-w-14 overflow-hidden rounded-full bg-white/[0.06]">
                         <div className="h-full rounded-full bg-accent" style={{ width: `${share * 100}%` }} />
                       </div>
                       <span className="w-12 text-right text-[13px] tabular-nums text-muted">{formatNumber(share * 100, 1)} %</span>
@@ -294,17 +298,14 @@ function MainExercises({
   return (
     <section>
       <SectionTitle title="Exercices principaux" subtitle="Vos exercices les plus fréquents, sur tout l’historique" />
-      <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      <div className="rail -mx-4 mb-3 gap-2 px-4 py-0.5 md:-mx-1 md:gap-1.5 md:px-1">
         {top.map((id) => (
           <button
             key={id}
             type="button"
             onClick={() => setSelected(id)}
             aria-pressed={id === exerciseId}
-            className={cn(
-              'h-8 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition-colors',
-              id === exerciseId ? 'bg-fg text-canvas' : 'bg-white/[0.06] text-muted hover:text-fg',
-            )}
+            className={chipClass(id === exerciseId)}
           >
             {getName(id)}
           </button>

@@ -22,7 +22,7 @@ export function WorkoutListItem({ workout }: { workout: Workout }) {
       className="group flex items-center gap-4 rounded-2xl px-3 py-3 transition-colors hover:bg-white/[0.04]"
     >
       <div className="flex w-11 shrink-0 flex-col items-center rounded-xl bg-surface-raised py-1.5">
-        <span className="text-[10px] font-medium uppercase text-subtle">{formatWeekdayShort(date).replace('.', '')}</span>
+        <span className="text-[11px] font-medium uppercase text-subtle">{formatWeekdayShort(date).replace('.', '')}</span>
         <span className="text-[17px] font-semibold leading-tight tabular-nums">{date.getDate()}</span>
       </div>
       <div className="min-w-0 flex-1">

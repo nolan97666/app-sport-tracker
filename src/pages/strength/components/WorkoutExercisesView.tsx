@@ -32,7 +32,7 @@ export function WorkoutExercisesView({ workout, getExercise, records }: WorkoutE
             <div className="mb-3 flex items-center gap-3">
               <ExerciseThumbnail exercise={exercise} className="size-11" />
               <div className="min-w-0 flex-1">
-                <Link to={`/musculation/exercices/${exercise.id}`} className="block truncate text-[15px] font-medium hover:underline">
+                <Link to={`/musculation/exercices/${exercise.id}`} className="flex min-h-11 items-center text-[16px] font-medium leading-tight hover:underline desk:min-h-0 desk:text-[15px]">
                   {exercise.name}
                 </Link>
                 {entry.repRange && (
@@ -54,7 +54,7 @@ export function WorkoutExercisesView({ workout, getExercise, records }: WorkoutE
               </div>
             )}
 
-            <table className="w-full text-[14px]">
+            <table className="w-full text-[15px] desk:text-[14px]">
               <thead>
                 <tr className="text-left text-[11px] font-medium uppercase tracking-wide text-subtle">
                   <th className="w-14 pb-1.5 font-medium">Série</th>
@@ -67,7 +67,7 @@ export function WorkoutExercisesView({ workout, getExercise, records }: WorkoutE
                   const label = set.kind === 'warmup' ? 'É' : String(++normalIndex);
                   return (
                     <tr key={set.id} className={cn('border-t border-hairline', !set.done && 'text-subtle')}>
-                      <td className={cn('py-1.5 font-medium', set.kind === 'warmup' && 'text-amber-300/80')}>{label}</td>
+                      <td className={cn('py-1.5 font-medium', set.kind === 'warmup' && 'text-warning')}>{label}</td>
                       <td className="py-1.5 tabular-nums">
                         {set.reps !== null
                           ? `${set.weight !== null ? `${formatNumber(set.weight, 2)} kg` : 'PDC'} × ${set.reps}`

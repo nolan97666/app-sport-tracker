@@ -1,3 +1,6 @@
+import { ActionBar } from '../../../components/ui/ActionBar';
+import { useGoBack } from '../../../hooks/useGoBack';
+import { useIsMobile } from '../../../hooks/useMediaQuery';
 import { Check, Dumbbell, Plus, SearchX } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -31,6 +34,8 @@ export function WorkoutEditorPage() {
   const completed = useCompletedWorkouts();
   const { getExercise } = useExerciseCatalog();
   const navigate = useNavigate();
+  const goBack = useGoBack();
+  const isMobile = useIsMobile();
 
   const [draft, setDraft] = useState<Workout | null>(null);
   const [saveState, setSaveState] = useState<SaveState>('idle');
@@ -120,12 +125,14 @@ export function WorkoutEditorPage() {
     const withDuration = { ...draft, durationMinutes: parseDecimal(durationText) ?? draft.durationMinutes };
     if (action === 'discard') {
       await deleteWorkout(draft.id);
-      navigate('/musculation');
+      navigate('/musculation', { replace: true });
       return;
     }
     const saved = action === 'finish' ? await finishWorkout(withDuration) : withDuration;
     if (action === 'save') await saveWorkout(saved);
-    navigate(`/musculation/seances/${draft.id}`);
+    // "Back" must not reopen the editor
+    if (action === 'save') goBack(`/musculation/seances/${draft.id}`);
+    else navigate(`/musculation/seances/${draft.id}`, { replace: true });
   };
 
   /* ---------- Render ---------- */
@@ -138,47 +145,8 @@ export function WorkoutEditorPage() {
     );
   }
 
-  return (
-    <div className="pb-16">
-      <BackLink to="/musculation" label="Musculation" />
-
-      <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <input
-            value={draft.name}
-            onChange={(e) => update((w) => ({ ...w, name: e.target.value }))}
-            aria-label="Nom de la séance"
-            maxLength={60}
-            className="w-full bg-transparent text-[30px] font-semibold tracking-[-0.025em] outline-none placeholder:text-subtle sm:text-[36px]"
-            placeholder="Nom de la séance"
-          />
-          <p className="mt-1 flex items-center gap-2 text-[13px] text-subtle" aria-live="polite">
-            {isDraft && <ElapsedTime startedAt={draft.startedAt} />}
-            {isDraft && <span aria-hidden>·</span>}
-            <SaveIndicator state={saveState} />
-          </p>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          {isDraft ? (
-            <>
-              <Button variant="ghost" onClick={() => setConfirm('discard')} className="hover:text-red-400">
-                Abandonner
-              </Button>
-              <Button variant="accent" onClick={() => (doneSets ? close('finish') : setConfirm('finish-empty'))}>
-                <Check className="size-4" aria-hidden />
-                Terminer
-              </Button>
-            </>
-          ) : (
-            <Button variant="accent" onClick={() => close('save')}>
-              <Check className="size-4" aria-hidden />
-              Enregistrer
-            </Button>
-          )}
-        </div>
-      </header>
-
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:max-w-md">
+  const details = (
+      <div className="grid grid-cols-2 gap-3 sm:max-w-md md:mb-6">
         <Field label="Date">
           <TextInput
             type="date"
@@ -199,6 +167,49 @@ export function WorkoutEditorPage() {
           />
         </Field>
       </div>
+  );
+
+  return (
+    <div className="md:pb-16">
+      <BackLink to="/musculation" label="Musculation" />
+
+      <header className="mb-4 flex flex-col gap-4 md:mb-6 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 flex-1">
+          <input
+            value={draft.name}
+            onChange={(e) => update((w) => ({ ...w, name: e.target.value }))}
+            aria-label="Nom de la séance"
+            maxLength={60}
+            className="min-h-12 w-full bg-transparent text-[34px] font-bold leading-[1.15] tracking-[-0.03em] outline-none placeholder:text-subtle sm:text-[36px]"
+            placeholder="Nom de la séance"
+          />
+          <p className="mt-1 flex items-center gap-2 text-[13px] text-subtle" aria-live="polite">
+            {isDraft && <ElapsedTime startedAt={draft.startedAt} />}
+            {isDraft && <span aria-hidden>·</span>}
+            <SaveIndicator state={saveState} />
+          </p>
+        </div>
+        <div className="hidden shrink-0 gap-2 md:flex">
+          {isDraft ? (
+            <>
+              <Button variant="ghost" onClick={() => setConfirm('discard')} className="hover:text-danger">
+                Abandonner
+              </Button>
+              <Button variant="accent" onClick={() => (doneSets ? close('finish') : setConfirm('finish-empty'))}>
+                <Check className="size-4" aria-hidden />
+                Terminer
+              </Button>
+            </>
+          ) : (
+            <Button variant="accent" onClick={() => close('save')}>
+              <Check className="size-4" aria-hidden />
+              Enregistrer
+            </Button>
+          )}
+        </div>
+      </header>
+
+      {!isMobile && details}
 
       {draft.exercises.length === 0 ? (
         <EmptyState compact icon={Dumbbell} title="Aucun exercice" description="Ajoutez un exercice depuis la bibliothèque pour commencer.">
@@ -223,20 +234,41 @@ export function WorkoutEditorPage() {
               onSetCompleted={startRest}
             />
           ))}
-          <Button onClick={() => setPickerOpen(true)} className="h-12 w-full rounded-2xl">
+          <Button onClick={() => setPickerOpen(true)} className="w-full rounded-2xl">
             <Plus className="size-4" aria-hidden />
             Ajouter un exercice
           </Button>
         </div>
       )}
 
-      <Field label="Notes de séance" className="mt-8">
+      {isMobile && <div className="mt-6">{details}</div>}
+
+      <Field label="Notes de séance" className="mt-4 md:mt-8">
         <TextArea
           value={draft.notes}
           onChange={(e) => update((w) => ({ ...w, notes: e.target.value }))}
           placeholder="Ressenti général, contexte…"
         />
       </Field>
+
+      {isMobile && (
+        <>
+          {isDraft && (
+            <Button variant="ghost" onClick={() => setConfirm('discard')} className="mt-4 w-full text-danger">
+              Abandonner la séance
+            </Button>
+          )}
+          <ActionBar>
+            <Button size="icon" variant="ghost" onClick={() => setPickerOpen(true)} aria-label="Ajouter un exercice à la séance" className="size-12">
+              <Plus className="size-6" aria-hidden />
+            </Button>
+            <Button variant="accent" onClick={() => (isDraft ? (doneSets ? close('finish') : setConfirm('finish-empty')) : close('save'))}>
+              <Check className="size-5" aria-hidden />
+              {isDraft ? 'Terminer la séance' : 'Enregistrer'}
+            </Button>
+          </ActionBar>
+        </>
+      )}
 
       <ExercisePickerDialog open={pickerOpen} onClose={() => setPickerOpen(false)} onPick={(e) => void addExercise(e.id)} />
       {rest && <RestTimer rest={rest} onChange={setRest} />}
@@ -263,7 +295,7 @@ export function WorkoutEditorPage() {
 
 function SaveIndicator({ state }: { state: SaveState }) {
   if (state === 'saving') return <span>Enregistrement…</span>;
-  if (state === 'error') return <span className="text-red-400">Échec de l’enregistrement</span>;
+  if (state === 'error') return <span className="text-danger">Échec de l’enregistrement</span>;
   return <span>Enregistré sur cet appareil</span>;
 }
 

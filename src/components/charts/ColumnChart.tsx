@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { AXIS_TICK, CHART } from './chartTheme';
+import { AXIS_TICK, CHART, Y_AXIS } from './chartTheme';
 import { ChartTooltip } from './ChartTooltip';
 
 interface ColumnChartProps<T extends object> {
@@ -30,14 +30,11 @@ export function ColumnChart<T extends object>({
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data as Record<string, unknown>[]} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barCategoryGap="20%">
+        <BarChart data={data as Record<string, unknown>[]} margin={{ top: 8, right: 8, left: -4, bottom: 0 }} barCategoryGap="20%">
           <CartesianGrid vertical={false} stroke={CHART.grid} />
           <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={AXIS_TICK} minTickGap={16} tickMargin={8} />
           <YAxis
-            tickLine={false}
-            axisLine={false}
-            tick={AXIS_TICK}
-            width={48}
+            {...Y_AXIS}
             tickFormatter={(v: number) => formatTick(v)}
             allowDecimals={!integer}
           />

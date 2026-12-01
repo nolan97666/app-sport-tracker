@@ -115,7 +115,7 @@ export function CustomFoodDialog({ open, onClose, food, onSaved }: CustomFoodDia
       >
         <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
           <Field label="Nom de l’aliment">
-            <TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Gâteau maison" maxLength={80} autoFocus required />
+            <TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Gâteau maison" maxLength={80} autoFocus={window.matchMedia('(pointer: fine)').matches} required />
           </Field>
           <Field label="Marque (facultatif)">
             <TextInput value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="—" maxLength={40} />

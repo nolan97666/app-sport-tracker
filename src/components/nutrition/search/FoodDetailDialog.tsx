@@ -112,7 +112,7 @@ export function FoodDetailDialog({ food, date, initialMeal, onClose, onAdded, on
       >
         {custom && (
           <div className="-mt-1 flex flex-col gap-1">
-            <span className="self-start rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+            <span className="self-start rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
               Personnel
             </span>
             {custom.description && <p className="text-[13px] text-muted">{custom.description}</p>}

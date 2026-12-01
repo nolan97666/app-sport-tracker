@@ -1,6 +1,6 @@
 import { Dumbbell, Plus, Repeat } from 'lucide-react';
-import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../../../components/ui/Button';
 import { Card } from '../../../components/ui/Card';
 import { EmptyState } from '../../../components/ui/EmptyState';
@@ -20,7 +20,18 @@ export function SessionsPage() {
   const navigate = useNavigate();
   const [isNewOpen, setIsNewOpen] = useState(false);
 
+  const closeNew = useCallback(() => setIsNewOpen(false), []);
+
   const hasDraft = Boolean(inProgress);
+
+  // Opened by the "+" button (?nouvelle=1)
+  const [params, setParams] = useSearchParams();
+  const requested = params.has('nouvelle');
+  useEffect(() => {
+    if (!requested || inProgress === undefined) return;
+    if (!inProgress) setIsNewOpen(true);
+    setParams({}, { replace: true });
+  }, [requested, inProgress, setParams]);
 
   /** Latest workout for each distinct name: reusable as a template. */
   const templates = useMemo(() => {
@@ -49,12 +60,12 @@ export function SessionsPage() {
   if (workouts === undefined) return null;
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <section>
-        <div className="mb-4 flex items-end justify-between gap-4">
+        <div className="mb-3 flex items-center justify-between gap-3 md:mb-4 md:items-end md:gap-4">
           <div>
             <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Démarrer</h2>
-            <p className="text-[14px] text-muted">
+            <p className="text-[14px] text-muted max-md:hidden">
               {hasDraft
                 ? 'Terminez ou abandonnez la séance en cours avant d’en commencer une autre.'
                 : 'Créez une séance vide ou reprenez la structure d’une séance passée.'}
@@ -116,7 +127,7 @@ export function SessionsPage() {
         )}
       </section>
 
-      <NewWorkoutDialog open={isNewOpen} onClose={() => setIsNewOpen(false)} />
+      <NewWorkoutDialog open={isNewOpen} onClose={closeNew} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { chipClass } from '../../../components/ui/Chip';
 import { ChevronRight, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -14,7 +15,6 @@ import {
   TYPE_LABELS,
 } from '../../../data/exercises/labels';
 import type { Equipment, Exercise, ExerciseCategory, ExerciseType } from '../../../types/exercise';
-import { cn } from '../../../utils/cn';
 
 interface ExerciseBrowserProps {
   exercises: Exercise[];
@@ -65,17 +65,14 @@ export function ExerciseBrowser({ exercises, onSelect }: ExerciseBrowserProps) {
         />
       </div>
 
-      <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label="Groupe musculaire">
+      <div className="rail -mx-4 mb-3 gap-2 px-4 py-0.5 md:-mx-1 md:gap-1.5 md:px-1" role="group" aria-label="Groupe musculaire">
         {(['all', ...CATEGORIES] as const).map((c) => (
           <button
             key={c}
             type="button"
             onClick={() => setCategory(c)}
             aria-pressed={category === c}
-            className={cn(
-              'h-8 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition-colors',
-              category === c ? 'bg-fg text-canvas' : 'bg-white/[0.06] text-muted hover:text-fg',
-            )}
+            className={chipClass(category === c)}
           >
             {c === 'all' ? 'Tous' : CATEGORY_LABELS[c]}
           </button>
@@ -83,7 +80,7 @@ export function ExerciseBrowser({ exercises, onSelect }: ExerciseBrowserProps) {
       </div>
 
       <div className="mb-5 grid grid-cols-2 gap-2">
-        <Select value={equipment} onChange={(e) => setEquipment(e.target.value as Equipment | 'all')} aria-label="Matériel" className="h-10 text-[14px]">
+        <Select value={equipment} onChange={(e) => setEquipment(e.target.value as Equipment | 'all')} aria-label="Matériel" className="desk:h-10 desk:text-[14px]">
           <option value="all">Tout le matériel</option>
           {EQUIPMENTS.map((eq) => (
             <option key={eq} value={eq}>
@@ -91,7 +88,7 @@ export function ExerciseBrowser({ exercises, onSelect }: ExerciseBrowserProps) {
             </option>
           ))}
         </Select>
-        <Select value={type} onChange={(e) => setType(e.target.value as ExerciseType | 'all')} aria-label="Type d’exercice" className="h-10 text-[14px]">
+        <Select value={type} onChange={(e) => setType(e.target.value as ExerciseType | 'all')} aria-label="Type d’exercice" className="desk:h-10 desk:text-[14px]">
           <option value="all">Tous les types</option>
           {(Object.keys(TYPE_LABELS) as ExerciseType[]).map((t) => (
             <option key={t} value={t}>

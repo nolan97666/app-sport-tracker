@@ -1,3 +1,4 @@
+import { chipClass } from '../../../components/ui/Chip';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/Button';
 import { Dialog } from '../../../components/ui/Dialog';
@@ -6,7 +7,6 @@ import { SegmentedControl } from '../../../components/ui/SegmentedControl';
 import { EQUIPMENT_LABELS, EQUIPMENTS, MUSCLE_GROUPS, MUSCLE_LABELS, TYPE_LABELS } from '../../../data/exercises/labels';
 import { createCustomExercise, updateCustomExercise, type CustomExerciseInput } from '../../../services/exerciseService';
 import type { Equipment, Exercise, ExerciseType, MuscleGroup } from '../../../types/exercise';
-import { cn } from '../../../utils/cn';
 
 interface ExerciseFormDialogProps {
   open: boolean;
@@ -86,7 +86,7 @@ export function ExerciseFormDialog({ open, onClose, exercise, onSaved }: Exercis
     >
       <div className="flex flex-col gap-4">
         <Field label="Nom">
-          <TextInput value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="Ex. Rowing Meadows" autoFocus maxLength={80} />
+          <TextInput value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="Ex. Rowing Meadows" autoFocus={window.matchMedia('(pointer: fine)').matches} maxLength={80} />
         </Field>
 
         <div className="grid grid-cols-2 gap-3">
@@ -121,10 +121,7 @@ export function ExerciseFormDialog({ open, onClose, exercise, onSaved }: Exercis
                   type="button"
                   onClick={() => toggleSecondary(muscle)}
                   aria-pressed={active}
-                  className={cn(
-                    'h-8 rounded-full px-3 text-[13px] font-medium transition-colors',
-                    active ? 'bg-fg text-canvas' : 'bg-white/[0.06] text-muted hover:text-fg',
-                  )}
+                  className={chipClass(active)}
                 >
                   {MUSCLE_LABELS[muscle]}
                 </button>

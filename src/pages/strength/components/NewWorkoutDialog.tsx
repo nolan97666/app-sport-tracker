@@ -1,10 +1,10 @@
+import { chipClass } from '../../../components/ui/Chip';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../../../components/ui/Button';
 import { Dialog } from '../../../components/ui/Dialog';
 import { Field, TextInput } from '../../../components/ui/Field';
 import { startWorkout } from '../../../services/workoutService';
-import { cn } from '../../../utils/cn';
 
 const SUGGESTIONS = ['Push', 'Pull', 'Legs', 'Upper', 'Lower', 'Full Body'];
 
@@ -45,7 +45,7 @@ export function NewWorkoutDialog({ open, onClose }: { open: boolean; onClose: ()
         className="flex flex-col gap-4"
       >
         <Field label="Nom de la séance">
-          <TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Push" autoFocus maxLength={60} />
+          <TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Push" autoFocus={window.matchMedia('(pointer: fine)').matches} maxLength={60} />
         </Field>
         <div className="flex flex-wrap gap-1.5">
           {SUGGESTIONS.map((suggestion) => (
@@ -53,10 +53,7 @@ export function NewWorkoutDialog({ open, onClose }: { open: boolean; onClose: ()
               key={suggestion}
               type="button"
               onClick={() => setName(suggestion)}
-              className={cn(
-                'h-8 rounded-full px-3.5 text-[13px] font-medium transition-colors',
-                name === suggestion ? 'bg-fg text-canvas' : 'bg-white/[0.06] text-muted hover:text-fg',
-              )}
+              className={chipClass(name === suggestion)}
             >
               {suggestion}
             </button>

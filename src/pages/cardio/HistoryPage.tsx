@@ -63,7 +63,7 @@ export function HistoryPage() {
   if (activities === undefined) return null;
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] lg:items-start">
         <Card>
           <MonthCalendar
@@ -105,7 +105,7 @@ export function HistoryPage() {
         </div>
 
         <div className="mb-5 grid grid-cols-2 gap-2 lg:grid-cols-4" role="group" aria-label="Filtres">
-          <Select value={sport} onChange={(e) => setSport(e.target.value as CardioSportId | 'all')} aria-label="Type de sport" className="h-10 text-[14px]">
+          <Select value={sport} onChange={(e) => setSport(e.target.value as CardioSportId | 'all')} aria-label="Type de sport" className="desk:h-10 desk:text-[14px]">
             <option value="all">Tous les sports</option>
             {practised.map((s) => (
               <option key={s.id} value={s.id}>
@@ -113,21 +113,21 @@ export function HistoryPage() {
               </option>
             ))}
           </Select>
-          <Select value={period} onChange={(e) => setPeriod(e.target.value as PeriodFilter)} aria-label="Période" className="h-10 text-[14px]">
+          <Select value={period} onChange={(e) => setPeriod(e.target.value as PeriodFilter)} aria-label="Période" className="desk:h-10 desk:text-[14px]">
             {Object.entries(PERIODS).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
               </option>
             ))}
           </Select>
-          <Select value={duration} onChange={(e) => setDuration(e.target.value as DurationFilter)} aria-label="Durée" className="h-10 text-[14px]">
+          <Select value={duration} onChange={(e) => setDuration(e.target.value as DurationFilter)} aria-label="Durée" className="desk:h-10 desk:text-[14px]">
             {Object.entries(DURATIONS).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
               </option>
             ))}
           </Select>
-          <Select value={distance} onChange={(e) => setDistance(e.target.value as DistanceFilter)} aria-label="Distance" className="h-10 text-[14px]">
+          <Select value={distance} onChange={(e) => setDistance(e.target.value as DistanceFilter)} aria-label="Distance" className="desk:h-10 desk:text-[14px]">
             {Object.entries(DISTANCES).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}

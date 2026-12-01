@@ -10,19 +10,21 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { getActivityType, INTENSITY_LABELS } from '../../data/activityTypes';
 import { useFreeActivities } from '../../hooks/data/useActivityData';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { useRegisterBack } from '../../navigation/pageChrome';
 import { getNavItem } from '../../navigation/navItems';
 import { deleteFreeActivity } from '../../services/activityService';
 import type { FreeActivity } from '../../types/activity';
 import { cn } from '../../utils/cn';
-import { formatFullDate, formatMonthYear, parseISODate } from '../../utils/date';
+import { formatShortDate, formatMonthYear, parseISODate } from '../../utils/date';
 import { formatDuration, formatNumber } from '../../utils/format';
 import { ActivityFormDialog } from './ActivityFormDialog';
 
 export function FreeActivityPage() {
   const section = getNavItem('free');
   useDocumentTitle(section.label);
+  useRegisterBack('/activites');
   const activities = useFreeActivities();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const highlighted = params.get('activite');
 
   const [editing, setEditing] = useState<FreeActivity | 'new' | null>(null);
@@ -33,6 +35,14 @@ export function FreeActivityPage() {
     for (const a of activities ?? []) groups.set(a.date.slice(0, 7), [...(groups.get(a.date.slice(0, 7)) ?? []), a]);
     return [...groups.entries()];
   }, [activities]);
+
+  // Opened by the "+" button (?nouvelle=1)
+  const requested = params.has('nouvelle');
+  useEffect(() => {
+    if (!requested) return;
+    setEditing('new');
+    setParams({}, { replace: true });
+  }, [requested, setParams]);
 
   // Scroll to the activity opened from the dashboard
   useEffect(() => {
@@ -49,7 +59,7 @@ export function FreeActivityPage() {
         actions={
           <Button variant="accent" onClick={() => setEditing('new')}>
             <Plus className="size-4" aria-hidden />
-            Ajouter une activité
+            Ajouter<span className="max-md:hidden"> une activité</span>
           </Button>
         }
       />
@@ -71,7 +81,7 @@ export function FreeActivityPage() {
                 {list.map((activity) => {
                   const type = getActivityType(activity.typeId);
                   const meta = [
-                    formatFullDate(parseISODate(activity.date)),
+                    formatShortDate(parseISODate(activity.date)),
                     activity.durationMinutes ? formatDuration(activity.durationMinutes) : null,
                     activity.distanceKm ? `${formatNumber(activity.distanceKm, 2)} km` : null,
                     activity.intensity ? INTENSITY_LABELS[activity.intensity] : null,

@@ -1,8 +1,10 @@
+import { ChevronDown } from 'lucide-react';
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 import { cn } from '../../utils/cn';
 
+/** 16px text on touch screens: below that, Safari zooms into the focused field. */
 export const inputClass =
-  'h-11 w-full rounded-xl border border-hairline bg-surface-raised px-3.5 text-[15px] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] placeholder:text-subtle outline-none transition-[border-color,background-color] focus:border-accent/45 focus:bg-surface-hover';
+  'h-12 w-full rounded-2xl border border-hairline bg-surface-raised px-4 text-[16px] desk:h-11 desk:rounded-xl desk:px-3.5 desk:text-[15px] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] placeholder:text-subtle outline-none transition-[border-color,background-color] focus:border-accent/45 focus:bg-surface-hover';
 
 interface FieldProps {
   label: string;
@@ -14,7 +16,7 @@ interface FieldProps {
 /** Label + control wrapper. */
 export function Field({ label, hint, children, className }: FieldProps) {
   return (
-    <label className={cn('flex flex-col gap-1.5', className)}>
+    <label className={cn('flex min-w-0 flex-col gap-1.5', className)}>
       <span className="text-[13px] font-medium text-muted">{label}</span>
       {children}
       {hint && <span className="text-[12px] text-subtle">{hint}</span>}
@@ -32,9 +34,12 @@ export function TextArea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
 
 export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select className={cn(inputClass, 'appearance-none bg-[length:12px] pr-9', className)} {...props}>
-      {children}
-    </select>
+    <span className="relative block min-w-0">
+      <select className={cn(inputClass, 'appearance-none truncate pr-10', className)} {...props}>
+        {children}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-subtle" aria-hidden />
+    </span>
   );
 }
 

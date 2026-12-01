@@ -25,7 +25,7 @@ export function PreviewVisualView({ visual }: PreviewVisualViewProps) {
           {WEEKDAY_INITIALS.map((day, index) => (
             <div key={index} className="flex flex-1 flex-col items-center gap-1.5">
               <span className={cn('size-2 rounded-full', visual.activeDays[index] ? 'bg-accent' : 'bg-white/[0.08]')} />
-              <span className="text-[10px] font-medium text-subtle">{day}</span>
+              <span className="text-[11px] font-medium text-subtle">{day}</span>
             </div>
           ))}
         </div>

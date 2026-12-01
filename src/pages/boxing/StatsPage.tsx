@@ -39,7 +39,7 @@ export function StatsPage() {
   const withSessions = points.filter((p) => p.count > 0);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <PeriodPicker value={period} onChange={setPeriod} modes={MODES} />
 
       <section>

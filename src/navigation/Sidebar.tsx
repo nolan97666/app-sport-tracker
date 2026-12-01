@@ -8,7 +8,7 @@ import { SidebarLink } from './SidebarLink';
  */
 export function Sidebar() {
   return (
-    <aside className="glass fixed bottom-3 left-3 top-3 z-30 hidden w-[76px] flex-col rounded-[28px] px-3 py-6 md:flex lg:w-64 lg:px-4">
+    <aside className="glass fixed bottom-3 left-[calc(0.75rem+var(--safe-left))] top-3 z-30 hidden w-[76px] flex-col rounded-[28px] px-3 py-6 md:flex lg:w-64 lg:px-4">
       <div className="mb-8 flex justify-center px-1 lg:justify-start lg:px-2">
         <BrandMark showName="lg" />
       </div>

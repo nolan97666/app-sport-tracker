@@ -44,7 +44,7 @@ export function OverviewPage() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-7 md:gap-10">
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicateurs">
         <StatTile label="Séances cette semaine" value={String(week.count)} />
         <StatTile label="Séances ce mois-ci" value={String(monthTotals.count)} />
@@ -106,7 +106,7 @@ export function OverviewPage() {
       <section>
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Dernières séances</h2>
-          <Link to="/boxe/historique" className="text-[14px] font-medium text-muted hover:text-fg">
+          <Link to="/boxe/historique" className="hit shrink-0 text-[15px] font-medium text-muted hover:text-fg desk:text-[14px]">
             Tout l’historique
           </Link>
         </div>

@@ -106,7 +106,7 @@ export function SessionDetailPage() {
           setConfirmDelete(false);
           try {
             await deleteBoxingSession(session.id);
-            navigate('/boxe/historique');
+            navigate('/boxe/historique', { replace: true });
           } catch {
             setError('La suppression a échoué. Réessayez.');
           }

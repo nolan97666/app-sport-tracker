@@ -33,7 +33,8 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Rechercher un aliment (riz, poulet, skyr…)"
           aria-label="Rechercher un aliment"
-          autoFocus
+          enterKeyHint="search"
+          autoFocus={window.matchMedia('(pointer: fine)').matches}
           className="h-13 w-full rounded-2xl glass pl-11 pr-11 text-[16px] text-fg shadow-sm outline-none transition-colors placeholder:text-subtle focus:border-accent [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
@@ -41,7 +42,7 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
             type="button"
             onClick={() => setQuery('')}
             aria-label="Effacer la recherche"
-            className="absolute right-3 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.06] text-muted hover:text-fg"
+            className="hit absolute! right-3 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.06] text-muted hover:text-fg"
           >
             <X className="size-3.5" />
           </button>
@@ -58,11 +59,11 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
         </span>
         <span className="min-w-0">
           <span className="block text-[15px] font-semibold text-accent">Créer un aliment personnalisé</span>
-          <span className="block text-[12px] text-muted">Enregistrez un aliment absent du catalogue pour le retrouver ensuite.</span>
+          <span className="hidden text-[12px] text-muted md:block">Enregistrez un aliment absent du catalogue pour le retrouver ensuite.</span>
         </span>
       </button>
 
-      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label="Filtres">
+      <div className="rail -mx-4 gap-2 px-4 py-0.5 md:-mx-1 md:gap-1.5 md:px-1" role="group" aria-label="Filtres">
         <Chip active={personalOnly} onClick={() => setPersonalOnly((v) => !v)}>
           <UserRound className="size-3.5" aria-hidden />
           Mes aliments
@@ -137,7 +138,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200',
+        'hit inline-flex h-10 shrink-0 snap-start items-center gap-1.5 rounded-full border px-4 text-[15px] desk:h-8 desk:px-3.5 desk:text-[13px] font-medium whitespace-nowrap transition-colors duration-200',
         active ? 'border-accent bg-accent text-canvas' : 'border-hairline bg-surface text-muted hover:text-fg',
       )}
     >

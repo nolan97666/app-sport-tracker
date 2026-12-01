@@ -50,11 +50,19 @@ supabase/
 - **Suppressions** : chaque module permet de supprimer ses enregistrements (séances, activités, repas, aliments et exercices personnels, objectifs nutritionnels). En Progression, une valeur précise (ex. tour de bras d'une date) se supprime seule depuis l'historique ou le tableau des graphiques ; une entrée sans aucune valeur ni photo est supprimée.
 - **GPS (prévu)** : types `GpsTrack` / `source` dans `src/types/cardio.ts` et calculs de distance dans `src/domain/cardio/geo.ts`. Aucun parcours n'est enregistré pour l'instant.
 
+## iPhone (référence : iPhone 16 Plus, 430 × 932)
+
+- **Navigation** : `src/navigation/mobileTabs.ts` (onglets), `QuickAddSheet.tsx` (bouton ＋), `MobileNavBar.tsx` (titre compact et retour). Les pages ne dessinent pas ces barres : elles les déclarent avec `useDocumentTitle`, `BackLink` / `useRegisterBack` et `ActionBar` / `FormActions` (voir `pageChrome.ts`).
+- **Tailles** : tactiles par défaut (44 pt, champs à 16 px pour éviter le zoom de Safari). `desk:` = tailles compactes, écran large avec souris ; `md:` = mise en page. `hit` agrandit une zone tactile sans changer le rendu.
+- **Zones de sécurité et clavier** : variables `--safe-*`, `--tabbar-*` et `--keyboard-inset` (mise à jour par `useKeyboardInset`).
+- **Installation** : `public/manifest.webmanifest`, `public/icons/`, balises Apple dans `index.html`. Le service worker (`sw.js`) est généré à chaque build par `vite.config.ts` ; une nouvelle version s'applique après fermeture complète de l'application. HTTPS obligatoire sur l'iPhone.
+
 ## Design system « Liquid Glass »
 
 Tout est défini dans `src/styles/index.css` :
 - **Variables** : couleurs (`--color-*`, utilitaires Tailwind `bg-surface`, `text-muted`…) et verre (`--glass-fill`, `--glass-blur`, `--glass-border*`, `--glass-highlight`, `--glass-shadow*`).
-- **Utilitaires** : `glass` (cartes, panneaux), `glass-strong` (fenêtres, feuilles, menus, infobulles), `glass-subtle` (éléments imbriqués).
+- **Flou** : écrire uniquement `backdrop-filter` (une version `-webkit-` écrite à la main la fait supprimer par le minificateur). Sur téléphone, seules les couches flottantes sont floutées.
+- **Utilitaires** : `glass-bar` (barres flottantes), `glass` (cartes, panneaux), `glass-strong` (fenêtres, feuilles, menus, infobulles), `glass-subtle` (éléments imbriqués).
 - **Arrière-plan** : dégradés discrets + grain, fixés derrière le contenu.
 - **Thèmes scopés** : la Nutrition (classe `nutrition-theme`, sombre par défaut, variante claire) redéfinit les mêmes variables.
 - Ne pas mettre de `backdrop-filter` sur un conteneur de page : il décalerait les éléments `position: fixed` qu'il contient (toasts, minuteur).

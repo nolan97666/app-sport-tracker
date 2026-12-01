@@ -15,10 +15,10 @@ export function LibraryPage() {
 
   return (
     <div>
-      <div className="mb-5 flex items-end justify-between gap-4">
+      <div className="mb-5 flex items-center justify-between gap-4 md:items-end">
         <div>
           <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Bibliothèque</h2>
-          <p className="text-[14px] text-muted">Recherchez un exercice ou créez le vôtre s’il n’existe pas.</p>
+          <p className="text-[14px] text-muted max-md:hidden">Recherchez un exercice ou créez le vôtre s’il n’existe pas.</p>
         </div>
         <Button onClick={() => setIsCreating(true)}>
           <Plus className="size-4" aria-hidden />

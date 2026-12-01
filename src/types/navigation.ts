@@ -18,6 +18,4 @@ export interface NavItem {
   icon: LucideIcon;
   /** Short description, reused by page headers and dashboard cards. */
   description: string;
-  /** Shown directly in the mobile tab bar (others go into the "Plus" sheet). */
-  mobilePrimary: boolean;
 }

@@ -44,15 +44,15 @@ export function RestTimer({ rest, onChange }: RestTimerProps) {
   const progress = Math.min(1, Math.max(0, remaining / rest.total));
 
   return (
-    <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex justify-center px-4 md:bottom-6 md:pl-[88px] lg:pl-[268px]">
+    <div className="fixed inset-x-0 bottom-[max(calc(var(--tabbar-offset)+4.5rem),calc(var(--keyboard-inset)+4.75rem))] z-30 flex justify-center px-4 md:bottom-6 md:pl-[calc(88px+var(--safe-left))] lg:pl-[calc(268px+var(--safe-left))]">
       <div
         role="timer"
         aria-live="polite"
-        className="flex animate-page-in items-center gap-3 glass-strong rounded-full py-2 pl-4 pr-2"
+        className="flex animate-page-in items-center gap-3 glass-bar rounded-full py-1.5 pl-5 pr-1.5 max-md:gap-1"
       >
-        <Timer className="size-4 text-accent" aria-hidden />
-        <div className="w-24">
-          <p className="text-[17px] font-semibold tabular-nums">{remaining > 0 ? format(remaining) : 'Repos terminé'}</p>
+        <Timer className="size-4 text-accent max-md:hidden" aria-hidden />
+        <div className="w-[5.5rem]">
+          <p className="text-[17px] font-semibold tabular-nums">{remaining > 0 ? format(remaining) : 'Terminé'}</p>
           <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
           </div>

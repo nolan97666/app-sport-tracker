@@ -58,7 +58,7 @@ export function JournalPage() {
 
   return (
     <>
-      <div className="mb-4 flex items-baseline justify-between gap-3">
+      <div className="mb-4 hidden items-baseline justify-between gap-3 md:flex">
         <div>
           <h2 className="text-[24px] font-semibold tracking-[-0.02em]">{dayTitle(selected)}</h2>
           <p className="text-[14px] text-muted">{formatFullDate(selected)}</p>
@@ -68,7 +68,7 @@ export function JournalPage() {
       <DayStrip selected={selected} onSelect={select} activeDays={loggedDates ?? new Set()} activeLabel="repas enregistrés" />
 
       {day && (
-        <div className="mt-6 flex flex-col gap-6">
+        <div className="mt-4 flex flex-col gap-5 md:mt-6 md:gap-6">
           <section aria-label={`Bilan du ${formatFullDate(selected)}`}>
             <CalorieSummaryCard summary={day.summary} onEditBurned={() => setBurnedOpen(true)} />
           </section>

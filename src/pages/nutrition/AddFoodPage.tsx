@@ -39,12 +39,12 @@ export function AddFoodPage() {
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Ajouter un aliment</h2>
+          <h2 className="text-[30px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[22px] md:font-semibold md:tracking-[-0.02em]">Ajouter un aliment</h2>
           <p className="text-[14px] text-muted">
             {getMeal(meal).label} · {isSameDay(day, new Date()) ? 'Aujourd’hui' : formatLongDate(day)}
           </p>
         </div>
-        <Link to="/nutrition" className={buttonClass('secondary', 'sm')}>
+        <Link to="/nutrition" className={buttonClass('secondary', 'sm', 'max-md:hidden')}>
           <ArrowLeft className="size-3.5" aria-hidden />
           Retour au journal
         </Link>

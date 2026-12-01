@@ -63,7 +63,7 @@ export function ActivityDetailPage() {
               {sport.label} · {formatFullDate(parseISODate(activity.date))}
               {activity.startTime ? ` · ${activity.startTime}` : ''}
             </p>
-            <h1 className="truncate text-[30px] font-semibold leading-tight tracking-[-0.025em] sm:text-[38px]">{activityTitle(activity)}</h1>
+            <h1 className="text-[30px] font-semibold md:truncate leading-tight tracking-[-0.025em] sm:text-[38px]">{activityTitle(activity)}</h1>
           </div>
         </div>
         <div className="flex gap-2">
@@ -101,7 +101,7 @@ export function ActivityDetailPage() {
         </Card>
       </div>
 
-      <section className="mt-10">
+      <section className="mt-7 md:mt-10">
         <h2 className="mb-1 text-[20px] font-semibold tracking-[-0.02em]">Comparaison</h2>
         <p className="mb-4 text-[13px] text-subtle">Uniquement avec vos autres activités « {sport.label} », pour comparer des données comparables.</p>
         {sameSport.length < 2 ? (
@@ -125,7 +125,7 @@ export function ActivityDetailPage() {
         )}
       </section>
 
-      <section className="mt-10 grid gap-4 lg:grid-cols-2">
+      <section className="mt-7 md:mt-10 grid gap-4 lg:grid-cols-2">
         <Card>
           <h2 className="mb-2 text-[15px] font-semibold">Notes</h2>
           <p className="whitespace-pre-line text-[14px] text-muted">{activity.notes || 'Aucune note.'}</p>
@@ -148,7 +148,7 @@ export function ActivityDetailPage() {
         onCancel={() => setConfirmDelete(false)}
         onConfirm={async () => {
           await deleteCardioActivity(activity.id);
-          navigate('/cardio/historique');
+          navigate('/cardio/historique', { replace: true });
         }}
       />
     </div>
@@ -173,7 +173,7 @@ function CompareBars({ label, rows, hint }: { label: string; rows: CompareRow[];
       </div>
       <div className="flex flex-col gap-1.5">
         {rows.map((row) => (
-          <div key={row.label} className="grid grid-cols-[7.5rem_1fr_auto] items-center gap-3 text-[13px]">
+          <div key={row.label} className="grid grid-cols-[6.5rem_1fr_auto] items-center gap-2.5 text-[13px] md:grid-cols-[7.5rem_1fr_auto] md:gap-3">
             <span className={cn(row.current ? 'font-medium text-fg' : 'text-muted')}>{row.label}</span>
             <div className="h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
               <div
@@ -181,7 +181,7 @@ function CompareBars({ label, rows, hint }: { label: string; rows: CompareRow[];
                 style={{ width: `${(row.value / max) * 100}%` }}
               />
             </div>
-            <span className="w-24 text-right tabular-nums">{row.text}</span>
+            <span className="min-w-16 text-right tabular-nums md:w-24">{row.text}</span>
           </div>
         ))}
       </div>

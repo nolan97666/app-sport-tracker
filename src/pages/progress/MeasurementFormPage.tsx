@@ -1,3 +1,5 @@
+import { FormActions } from '../../components/ui/ActionBar';
+import { useGoBack } from '../../hooks/useGoBack';
 import { ImagePlus, SearchX, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -28,6 +30,7 @@ export function MeasurementFormPage() {
   const entry = useMeasurement(entryId);
   const storedPhotos = useEntryPhotos(entryId);
   const navigate = useNavigate();
+  const goBack = useGoBack();
   const fileInput = useRef<HTMLInputElement>(null);
 
   const [loaded, setLoaded] = useState(!isEdit);
@@ -80,7 +83,7 @@ export function MeasurementFormPage() {
     setIsSaving(true);
     try {
       await saveMeasurement(entryId ?? null, { date, weightKg, bodyFatPercent, measurements }, newPhotos.map((p) => p.blob), removedIds);
-      navigate('/progression/historique');
+      navigate('/progression/historique', { replace: true });
     } catch {
       setError('L’enregistrement a échoué. Vérifiez l’espace disponible sur l’appareil.');
       setIsSaving(false);
@@ -99,27 +102,28 @@ export function MeasurementFormPage() {
   return (
     <div className="pb-10">
       <BackLink to={isEdit ? '/progression/historique' : '/progression'} label="Progression" />
-      <h1 className="mb-8 text-[32px] font-semibold tracking-[-0.025em] sm:text-[40px]">
+      <h1 className="mb-4 md:mb-8 text-[34px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[36px] md:font-semibold md:tracking-[-0.025em]">
         {isEdit ? 'Modifier l’entrée' : 'Nouvelle entrée'}
       </h1>
 
       <form
+        id="measurement-form"
         onSubmit={(e) => {
           e.preventDefault();
           void save();
         }}
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-4 md:gap-6"
       >
         <Card>
           <h2 className="mb-4 text-[17px] font-semibold">Informations générales</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Field label="Date">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+            <Field label="Date" className="max-sm:col-span-2">
               <TextInput type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="[color-scheme:dark]" required />
             </Field>
             <Field label="Poids">
               <NumberInput value={weight} onChange={setWeight} suffix="kg" placeholder="—" />
             </Field>
-            <Field label="Masse grasse" hint="Facultatif">
+            <Field label="Masse grasse">
               <NumberInput value={bodyFat} onChange={setBodyFat} suffix="%" placeholder="—" />
             </Field>
           </div>
@@ -128,7 +132,7 @@ export function MeasurementFormPage() {
         <Card>
           <h2 className="text-[17px] font-semibold">Mensurations</h2>
           <p className="mb-4 text-[13px] text-subtle">En centimètres. Tous les champs sont facultatifs.</p>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {MEASUREMENT_FIELDS.map((field) => (
               <Field key={field.key} label={field.label}>
                 <NumberInput
@@ -179,16 +183,14 @@ export function MeasurementFormPage() {
           />
         </Card>
 
-        {error && <p className="rounded-2xl bg-red-500/10 px-4 py-3 text-[14px] text-red-300" role="alert">{error}</p>}
+        {error && <p className="rounded-2xl bg-danger/10 px-4 py-3 text-[14px] text-danger" role="alert">{error}</p>}
 
-        <div className="flex justify-end gap-2">
-          <Button variant="ghost" onClick={() => navigate(-1)}>
-            Annuler
-          </Button>
-          <Button type="submit" variant="accent" disabled={isSaving}>
-            {isSaving ? 'Enregistrement…' : 'Enregistrer'}
-          </Button>
-        </div>
+        <FormActions
+          formId="measurement-form"
+          submitLabel={isSaving ? 'Enregistrement…' : 'Enregistrer'}
+          onCancel={() => goBack('/progression')}
+          disabled={isSaving}
+        />
       </form>
     </div>
   );
@@ -202,9 +204,11 @@ function PhotoSlot({ blob, onRemove }: { blob: Blob; onRemove: () => void }) {
         type="button"
         onClick={onRemove}
         aria-label="Retirer la photo"
-        className="absolute right-1.5 top-1.5 flex size-7 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur-md"
+        className="absolute right-0 top-0 flex size-11 items-center justify-center"
       >
-        <X className="size-3.5" />
+        <span className="flex size-7 items-center justify-center rounded-full bg-[rgb(0_0_0/0.7)] text-[#fff]">
+          <X className="size-3.5" />
+        </span>
       </button>
     </div>
   );

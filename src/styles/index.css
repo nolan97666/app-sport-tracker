@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+/*
+ * Touch first: controls are sized for fingers by default (44pt targets, 16px fields).
+ * `desk:` opts into the compact sizes, only on wide screens driven by a mouse.
+ * Use `md:` for layout, `desk:` for control sizes.
+ */
+@custom-variant desk (@media (min-width: 768px) and (pointer: fine));
+
 /* =====================================================================
  * Pulse design system — "Liquid Glass"
  *
@@ -48,15 +55,32 @@
   --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.05);
 
-  --animate-page-in: page-in 460ms var(--ease-apple) both;
+  /*
+   * Transform animations use `backwards`, never `both`: a transform that stays applied turns
+   * the element into the reference of its `position: fixed` children (timer, toasts).
+   */
+  --animate-page-in: page-in 460ms var(--ease-apple) backwards;
   --animate-fade-in: fade-in 220ms var(--ease-apple) both;
-  --animate-sheet-in: sheet-in 380ms var(--ease-spring) both;
-  --animate-pop-in: pop-in 320ms var(--ease-spring) both;
+  --animate-sheet-in: sheet-in 380ms cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
+  --animate-pop-in: pop-in 320ms var(--ease-spring) backwards;
+  --animate-push-in: push-in 340ms cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
 
   @keyframes page-in {
     from {
       opacity: 0;
       transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Going deeper: the screen comes from the right, like an iOS push */
+  @keyframes push-in {
+    from {
+      opacity: 0;
+      transform: translate3d(28px, 0, 0);
     }
     to {
       opacity: 1;
@@ -103,7 +127,9 @@
   /* Denser glass for overlays (dialogs, sheets, tooltips): text sits on it directly */
   --glass-fill-strong: linear-gradient(180deg, rgb(32 35 43 / 0.82) 0%, rgb(20 22 28 / 0.86) 100%);
   --glass-fill-subtle: rgb(255 255 255 / 0.03);
+  --glass-fill-bar: linear-gradient(180deg, rgb(34 37 46 / 0.88) 0%, rgb(18 20 26 / 0.92) 100%);
   --glass-blur: 24px;
+  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   --glass-blur-strong: 40px;
   --glass-saturate: 165%;
   /* Thin luminous edge: brighter on top (light catching the edge), dimmer at the bottom */
@@ -118,6 +144,35 @@
   --glass-shadow-strong: 0 30px 80px -20px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3);
 }
 
+/*
+ * Device geometry (phones). Every fixed layer and page padding derives from these,
+ * so safe areas are handled in one place.
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* Height covered by the on-screen keyboard (set by useKeyboardInset) */
+  --keyboard-inset: 0px;
+  --navbar-height: 44px;
+  --tabbar-height: 64px;
+  --page-gutter: 1rem;
+  /* Distance from the screen bottom: sits just above the home indicator */
+  --tabbar-offset: max(0.625rem, calc(var(--safe-bottom) - 0.5rem));
+}
+
+/*
+ * Phones: cards sit on a smooth gradient, so blurring behind them is invisible but costly.
+ * Only floating layers that really cover content (bars, sheets) keep their blur.
+ */
+@media (max-width: 767px) {
+  :root {
+    --glass-filter: none;
+    --glass-blur-strong: 28px;
+  }
+}
+
 /* ---------- 3. Glass utilities ---------- */
 
 /* Standard frosted surface: cards, widgets, panels */
@@ -127,8 +182,8 @@
   border-top-color: var(--glass-border-top);
   border-bottom-color: var(--glass-border-bottom);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  /* Standard property only: the minifier merges a hand-written -webkit- pair and drops this one */
+  backdrop-filter: var(--glass-filter);
 }
 
 /* Dense glass for floating layers that cover content (dialogs, sheets, menus, tooltips) */
@@ -138,7 +193,42 @@
   border-top-color: var(--glass-border-top);
   box-shadow: var(--glass-highlight), var(--glass-shadow-strong);
   backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
+}
+
+/* Floating bars (tab bar, action bar, rest timer): lighter than a sheet, always legible */
+@utility glass-bar {
+  background: var(--glass-fill-bar);
+  border: 1px solid var(--glass-border-hover);
+  border-top-color: var(--glass-border-top);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-strong);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
+}
+
+/*
+ * Extends the tap area of a visually small control to 44x44pt without moving the layout.
+ * Keep at least 8px between two neighbours.
+ */
+@utility hit {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Horizontal rail: bleeds to the screen edges, snaps, no visible scrollbar */
+@utility rail {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1rem;
 }
 
 /* Light tint without blur, for elements nested inside a glass surface */
@@ -156,6 +246,62 @@
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
     background-color: var(--color-canvas);
+    /* Safari must not inflate text in landscape */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Focused fields never end up under the bars */
+    scroll-padding-top: calc(var(--safe-top) + var(--navbar-height) + 1rem);
+    scroll-padding-bottom: calc(var(--safe-bottom) + 7rem);
+  }
+
+  /* No double-tap zoom delay on controls; no text selection when tapping them */
+  a,
+  button,
+  select,
+  label,
+  [role='radio'] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role='radio'],
+  nav a {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Touch feedback: there is no hover on a phone */
+  @media (hover: none) {
+    :where(a, button, [role='radio']) {
+      transition: opacity 160ms var(--ease-apple);
+    }
+    :where(a, button, [role='radio']):active:not(:disabled) {
+      opacity: 0.62;
+    }
+  }
+
+  /* iOS date/time fields: keep our field shape, left-aligned, never wider than the column */
+  input[type='date'],
+  input[type='time'] {
+    min-width: 0;
+    max-width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input::-webkit-date-and-time-value {
+    text-align: left;
+    min-height: 1.4em;
+  }
+
+  /* Charts: a vertical swipe scrolls the page, a horizontal one explores the values */
+  .recharts-wrapper {
+    touch-action: pan-y;
+  }
+
+  .recharts-wrapper *:focus {
+    outline: none;
   }
 
   body {
@@ -170,7 +316,9 @@
   body::before {
     content: '';
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto;
+    /* Largest viewport: the background must not resize when Safari's bars collapse */
+    height: 100lvh;
     z-index: -1;
     pointer-events: none;
     background:
@@ -265,6 +413,7 @@
   --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.86));
   --glass-fill-strong: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(248 249 251 / 0.95));
   --glass-fill-subtle: rgb(0 0 0 / 0.025);
+  --glass-fill-bar: linear-gradient(180deg, rgb(255 255 255 / 0.82), rgb(248 249 251 / 0.88));
   --glass-border: rgb(0 0 0 / 0.07);
   --glass-border-top: rgb(255 255 255 / 0.9);
   --glass-border-bottom: rgb(0 0 0 / 0.08);
@@ -302,9 +451,41 @@
     linear-gradient(180deg, rgb(200 255 230 / 0.07), rgb(255 255 255 / 0.03));
   --glass-fill-strong: linear-gradient(180deg, rgb(26 34 32 / 0.84), rgb(18 23 22 / 0.88));
   --glass-fill-subtle: rgb(255 255 255 / 0.03);
+  --glass-fill-bar: linear-gradient(180deg, rgb(28 38 36 / 0.72), rgb(16 21 20 / 0.8));
   --glass-border: rgb(255 255 255 / 0.09);
+  --glass-border-top: rgb(255 255 255 / 0.17);
+  --glass-border-bottom: rgb(255 255 255 / 0.05);
   --glass-border-hover: rgb(255 255 255 / 0.16);
   --glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.09);
   --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 16px 40px -18px rgb(0 0 0 / 0.65);
   --glass-shadow-strong: 0 30px 80px -20px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+/*
+ * Nutrition surface. Desktop: a rounded panel. Phone: no box around the content —
+ * dark blends into the app, light becomes a full-bleed sheet that starts below the
+ * status bar (iOS draws white status icons, they need the dark background).
+ */
+.nutrition-shell {
+  background-color: var(--color-page);
+  border-radius: 28px;
+  padding: 2rem 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .nutrition-shell {
+    margin-inline: calc(-1 * var(--page-gutter));
+    border-radius: 0;
+    padding: 0 var(--page-gutter);
+    background-color: transparent;
+  }
+  .nutrition-theme:not(.nutrition-theme--dark).nutrition-shell {
+    min-height: calc(100dvh - var(--safe-top));
+    margin-top: -0.5rem;
+    margin-bottom: calc(-1 * (var(--tabbar-offset) + var(--tabbar-height) + 1.5rem));
+    padding-top: 1.25rem;
+    padding-bottom: calc(var(--tabbar-offset) + var(--tabbar-height) + 1.5rem);
+    border-radius: 28px 28px 0 0;
+    background-color: #f2f3f5;
+  }
 }

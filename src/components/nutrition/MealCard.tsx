@@ -62,7 +62,7 @@ export function MealCard({ meal, entries, calorieGoal, expanded, onToggle, onAdd
           type="button"
           onClick={onAdd}
           aria-label={`Ajouter un aliment : ${label}`}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-canvas shadow-sm transition-transform duration-200 hover:opacity-90 active:scale-90"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent desk:size-10 text-canvas shadow-sm transition-transform duration-200 hover:opacity-90 active:scale-90"
         >
           <Plus className="size-5" strokeWidth={2.5} />
         </button>
@@ -102,7 +102,7 @@ export function MealCard({ meal, entries, calorieGoal, expanded, onToggle, onAdd
                       type="button"
                       onClick={() => onEdit(entry)}
                       aria-label={`Modifier ${entry.label}`}
-                      className="flex size-8 shrink-0 items-center justify-center rounded-full text-subtle transition-colors hover:bg-white/[0.05] hover:text-fg"
+                      className="flex size-11 shrink-0 items-center justify-center rounded-full text-subtle desk:size-8 transition-colors hover:bg-white/[0.05] hover:text-fg"
                     >
                       <Pencil className="size-3.5" aria-hidden />
                     </button>
@@ -110,7 +110,7 @@ export function MealCard({ meal, entries, calorieGoal, expanded, onToggle, onAdd
                       type="button"
                       onClick={() => onDelete(entry)}
                       aria-label={`Supprimer ${entry.label}`}
-                      className="flex size-8 shrink-0 items-center justify-center rounded-full text-subtle transition-colors hover:bg-danger/10 hover:text-danger"
+                      className="flex size-11 shrink-0 items-center justify-center rounded-full text-subtle desk:size-8 transition-colors hover:bg-danger/10 hover:text-danger"
                     >
                       <Trash2 className="size-3.5" aria-hidden />
                     </button>

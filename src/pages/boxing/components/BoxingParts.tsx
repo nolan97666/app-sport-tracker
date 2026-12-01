@@ -51,7 +51,7 @@ export function SessionRow({ session, showDate = true }: { session: BoxingSessio
 /** Quick 1–5 picker with labels. */
 export function IntensityPicker({ value, onChange }: { value: BoxingIntensity; onChange: (v: BoxingIntensity) => void }) {
   return (
-    <div role="radiogroup" aria-label="Intensité ressentie" className="grid grid-cols-5 gap-2">
+    <div role="radiogroup" aria-label="Intensité ressentie" className="grid grid-cols-5 gap-1.5 sm:gap-2">
       {INTENSITY_LEVELS.map((level) => {
         const active = level.value === value;
         return (
@@ -62,12 +62,12 @@ export function IntensityPicker({ value, onChange }: { value: BoxingIntensity; o
             aria-checked={active}
             onClick={() => onChange(level.value)}
             className={cn(
-              'flex flex-col items-center gap-1 rounded-2xl border px-1 py-2.5 transition-[background-color,border-color,color,transform] duration-200 ease-apple active:scale-95',
+              'flex min-h-[72px] flex-col items-center justify-center gap-0.5 rounded-2xl border px-0.5 py-2 transition-[background-color,border-color,color,transform] duration-200 ease-apple active:scale-95',
               active ? 'border-accent/50 bg-accent-soft text-fg' : 'border-hairline bg-surface text-muted hover:text-fg',
             )}
           >
             <span className={cn('text-[18px] font-semibold tabular-nums', active && 'text-accent')}>{level.value}</span>
-            <span className="text-center text-[10px] font-medium leading-tight sm:text-[11px]">{level.label}</span>
+            <span className="text-center text-[11px] font-medium leading-tight tracking-[-0.02em]">{level.label}</span>
           </button>
         );
       })}

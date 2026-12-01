@@ -21,15 +21,16 @@ export function MeasurementsPage() {
   const newEntry = (
     <Link to="/progression/nouvelle" className={buttonClass('accent')}>
       <Plus className="size-4" aria-hidden />
-      Nouvelle entrée
+      <span className="max-md:hidden">Nouvelle entrée</span>
+      <span className="md:hidden">Ajouter</span>
     </Link>
   );
 
   return (
     <div>
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-5 flex items-center justify-between gap-3 md:items-end">
         <div>
-          <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Mesures et évolution physique</h2>
+          <h2 className="text-[20px] font-semibold tracking-[-0.02em] max-md:sr-only">Mesures et évolution physique</h2>
           <p className="text-[14px] text-muted">
             {entries.length
               ? `${entries.length} entrée${entries.length > 1 ? 's' : ''} · dernière le ${formatShortDate(parseISODate(entries[0]!.date))}`

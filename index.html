@@ -2,11 +2,35 @@
 <html lang="fr" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
+    <!-- viewport-fit=cover: the app draws behind the Dynamic Island and the home indicator -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#06070a" />
     <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Suivi sportif personnel : entraînements, nutrition et progression." />
+
+    <!-- Installed on the iPhone home screen -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pulse" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <!-- Launch screen: iPhone 16 Plus (430x932 @3x) -->
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="/icons/launch-1290x2796.png"
+    />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Pulse — Suivi sportif</title>
+    <!-- First paint: no white flash before the styles load -->
+    <style>
+      html {
+        background-color: #06070a;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

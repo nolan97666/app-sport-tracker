@@ -33,6 +33,7 @@ export function DecimalCell({ value, onChange, placeholder, label, allowDecimals
       type="text"
       inputMode={allowDecimals ? 'decimal' : 'numeric'}
       autoComplete="off"
+      enterKeyHint="done"
       aria-label={label}
       value={text}
       placeholder={placeholder}
@@ -46,7 +47,7 @@ export function DecimalCell({ value, onChange, placeholder, label, allowDecimals
       }}
       className={cn(
         width,
-        'h-9 min-w-0 rounded-lg bg-white/[0.06] px-1 text-center text-[15px] font-medium tabular-nums text-fg outline-none transition-colors placeholder:text-subtle/80 focus:bg-white/[0.1]',
+        'h-12 min-w-0 rounded-xl bg-white/[0.07] px-1 text-center text-[18px] font-medium tabular-nums text-fg outline-none transition-colors placeholder:text-subtle/80 focus:bg-white/[0.12] desk:h-9 desk:rounded-lg desk:text-[15px]',
         className,
       )}
     />
