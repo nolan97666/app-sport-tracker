@@ -88,7 +88,7 @@ export function ProfilePage() {
         </ListGroup>
 
         <ListGroup title="Application">
-          <ListRow icon={Settings} label="Paramètres et données" to="/parametres" />
+          <ListRow icon={Settings} label="Compte et paramètres" to="/parametres" />
         </ListGroup>
       </div>
 

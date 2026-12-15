@@ -150,7 +150,7 @@ export function MeasurementFormPage() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-[17px] font-semibold">Photos</h2>
-              <p className="text-[13px] text-subtle">Conservées uniquement sur cet appareil.</p>
+              <p className="text-[13px] text-subtle">Privées : visibles par vous seul.</p>
             </div>
             <PhotoPrivacyToggle />
           </div>

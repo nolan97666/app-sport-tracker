@@ -31,11 +31,12 @@ src/
 ├── layouts/      # Coquille de l'application (AppLayout)
 ├── navigation/   # Sections (navItems.ts), routes, sidebar, tab bar mobile
 ├── pages/        # Une page / un dossier par module
+├── sync/         # Compte et synchronisation avec Supabase
 ├── styles/       # CSS global + tokens de design (@theme Tailwind)
 ├── types/        # Types TypeScript partagés
 └── utils/        # Fonctions utilitaires (dates, formats, images)
 supabase/
-└── migrations/   # Schéma Supabase proposé (non appliqué)
+└── migrations/   # Schéma Supabase
 ```
 
 - **Ajouter une section** : la déclarer dans `src/navigation/navItems.ts`, créer sa page dans `src/pages/`, puis ses routes dans `src/navigation/router.tsx`.
@@ -69,17 +70,28 @@ Tout est défini dans `src/styles/index.css` :
 
 ## Données et persistance
 
-Les données (séances, séries, exercices personnalisés, activités, activités Cardio, séances de boxe, journal alimentaire, aliments personnels, objectifs nutritionnels, mesures, photos) sont enregistrées
-**dans IndexedDB, sur l'appareil et le navigateur utilisés**. Elles survivent à la fermeture et à
-l'actualisation, mais ne sont ni synchronisées entre appareils ni sauvegardées en ligne.
+L'application lit et écrit toujours dans **IndexedDB, sur l'appareil** : elle fonctionne hors ligne et sans compte.
+Avec un compte (Paramètres), les données sont aussi copiées dans **Supabase** et partagées entre les appareils.
 Les statistiques ne sont pas stockées : elles sont recalculées à partir des données enregistrées.
 
-Pour changer le schéma local : ajouter une nouvelle `version(n + 1)` dans `src/db/database.ts`.
+### Synchronisation
 
-### Supabase (proposé, non connecté)
+- `src/db/changeTracking.ts` : chaque écriture dans une table synchronisée est notée dans la table locale `outbox`, dans la même transaction. Les services n'ont rien à faire.
+- `src/sync/engine.ts` : envoi de l'`outbox` (`push`) et lecture des nouveautés (`pull`). En cas de modification des deux côtés, la plus récente gagne.
+- `src/sync/syncManager.ts` : compte et déclenchement (après une modification, à l'ouverture, au retour au premier plan ou du réseau, toutes les 5 minutes).
+- `src/sync/tables.ts` : correspondance entre tables locales et tables Supabase.
+- Une suppression vide la ligne en ligne et la marque `deleted_at`, pour que les autres appareils la suppriment aussi.
+- Se déconnecter efface les données de l'appareil (pas celles du compte).
 
-`supabase/migrations/20261125000000_initial_schema.sql` contient le schéma relationnel prévu :
-tables par utilisateur (séances → exercices → séries, mesures, photos, activités, nutrition),
-politiques RLS (chaque utilisateur n'accède qu'à ses lignes) et bucket privé `progress-photos`.
-La migration demande : un projet Supabase, l'authentification, les variables
-`VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`, puis une implémentation Supabase de `src/services/`.
+**Ajouter un champ** : type dans `src/types/`, colonne dans une nouvelle migration, nom dans `src/sync/tables.ts`.
+**Ajouter une table** : idem, plus une `version(n + 1)` dans `src/db/database.ts` et son nom dans `SYNCED_TABLES`.
+Appliquer la migration **avant** de publier l'application.
+
+### Configurer Supabase
+
+1. Copier `.env.example` vers `.env` et le remplir. Définir les deux mêmes variables chez l'hébergeur.
+2. Exécuter `supabase/migrations/20261125000000_initial_schema.sql` dans l'éditeur SQL du dashboard.
+3. Authentication → URL Configuration : « Site URL » = adresse de l'application ; ajouter `/parametres` de cette adresse (et `http://localhost:5173/parametres`) aux « Redirect URLs ».
+4. Authentication → SMTP : configurer un service d'envoi. Celui fourni par défaut n'écrit qu'aux membres du projet Supabase.
+
+Sans ces variables, l'application reste entièrement locale.

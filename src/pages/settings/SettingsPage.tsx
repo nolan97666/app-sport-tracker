@@ -9,6 +9,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 import { useRegisterBack } from '../../navigation/pageChrome';
 import { getNavItem } from '../../navigation/navItems';
 import { formatNumber } from '../../utils/format';
+import { AccountCard } from './AccountCard';
 
 interface StorageInfo {
   persisted: boolean;
@@ -35,6 +36,8 @@ export function SettingsPage() {
     <>
       <PageHeader title={section.label} description={section.description} />
 
+      <AccountCard />
+
       <Card className="mb-6">
         <div className="flex items-start gap-4">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-raised">
@@ -43,10 +46,9 @@ export function SettingsPage() {
           <div className="min-w-0 flex-1">
             <h2 className="text-[17px] font-semibold">Stockage des données</h2>
             <p className="mt-1 text-[14px] leading-relaxed text-muted">
-              Vos séances, exercices personnalisés, activités, mesures et photos sont enregistrés dans la base de données
-              locale de ce navigateur (IndexedDB), sur cet appareil uniquement. Ils sont conservés après fermeture ou
-              actualisation, mais ne sont ni synchronisés entre appareils ni sauvegardés en ligne. Effacer les données du
-              site dans le navigateur les supprime.
+              Toutes vos données sont enregistrées sur cet appareil : l’application fonctionne donc sans connexion. Avec un
+              compte, une copie est aussi conservée en ligne. Sans compte, effacer les données du site dans le navigateur
+              les supprime définitivement.
             </p>
 
             {info && (
