@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { NutritionConfirmDialog } from '../../components/nutrition/NutritionDialog';
+import { BarcodePanel } from '../../components/nutrition/off/BarcodePanel';
 import { CustomFoodDialog } from '../../components/nutrition/search/CustomFoodDialog';
 import { FoodDetailDialog } from '../../components/nutrition/search/FoodDetailDialog';
 import { FoodSearchPanel } from '../../components/nutrition/search/FoodSearchPanel';
@@ -17,7 +18,7 @@ import type { MealType } from '../../types/nutrition';
 import { formatLongDate, isSameDay, parseISODate } from '../../utils/date';
 import { useNutritionContext } from './NutritionLayout';
 
-/** Search the catalog (or enter a food by hand) and add it to a meal of the selected day. */
+/** Search the catalog / Open Food Facts, type a barcode or enter a food by hand, and add it to a meal of the selected day. */
 export function AddFoodPage() {
   const { date } = useNutritionContext();
   const [params] = useSearchParams();
@@ -54,8 +55,9 @@ export function AddFoodPage() {
 
       <div className="mt-5">
         {mode === 'search' && <FoodSearchPanel onSelect={setSelected} onCreate={() => setCustomForm('new')} />}
+        {mode === 'barcode' && <BarcodePanel onFound={setSelected} />}
         {mode === 'manual' && <ManualFoodForm date={date} initialMeal={meal} onAdded={confirm} />}
-        {mode !== 'search' && mode !== 'manual' && <UnavailableModePanel mode={mode} onUseSearch={() => setMode('search')} />}
+        {mode !== 'search' && mode !== 'manual' && mode !== 'barcode' && <UnavailableModePanel mode={mode} onUseSearch={() => setMode('search')} />}
       </div>
 
       <FoodDetailDialog

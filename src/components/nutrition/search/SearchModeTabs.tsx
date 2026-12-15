@@ -6,7 +6,7 @@ export type SearchMode = 'search' | 'camera' | 'barcode' | 'voice' | 'manual';
 export const SEARCH_MODES: ReadonlyArray<{ id: SearchMode; label: string; icon: LucideIcon; available: boolean }> = [
   { id: 'search', label: 'Recherche', icon: Search, available: true },
   { id: 'camera', label: 'Caméra', icon: Camera, available: false },
-  { id: 'barcode', label: 'Scan', icon: Barcode, available: false },
+  { id: 'barcode', label: 'Code-barres', icon: Barcode, available: true },
   { id: 'voice', label: 'Vocal', icon: Mic, available: false },
   { id: 'manual', label: 'Manuel', icon: PenLine, available: true },
 ];

@@ -87,10 +87,24 @@ Les statistiques ne sont pas stockées : elles sont recalculées à partir des d
 **Ajouter une table** : idem, plus une `version(n + 1)` dans `src/db/database.ts` et son nom dans `SYNCED_TABLES`.
 Appliquer la migration **avant** de publier l'application.
 
+### Open Food Facts (Nutrition)
+
+La recherche d'aliments trouve aussi des produits du commerce (Nutri-Score, NOVA, image) dans [Open Food Facts](https://openfoodfacts.org) (OFF, données sous licence ODbL : la mention « Données : Open Food Facts » accompagne chaque affichage).
+
+- **Jamais d'appel direct depuis le navigateur** : OFF exige un User-Agent qui identifie l'appli. Tout passe par l'Edge Function `supabase/functions/off-lookup`, réservée aux utilisateurs connectés.
+  - `{ barcode }` : un produit, lu dans le cache s'il a moins de 30 jours, sinon demandé à l'API v2 d'OFF (`/api/v2/product/<code>`). Si OFF est saturé (429/5xx), l'ancienne version en cache est renvoyée.
+  - `{ query }` : recherche par nom, 20 résultats au plus, produits vendus en France d'abord. Passe par **Search-a-licious** (`search.openfoodfacts.org`) : l'ancienne recherche v1 `/cgi/search.pl` est réservée aux comptes OFF connectés, et les API v2/v3 n'ont pas de recherche plein texte. Les produits sans calories sont ignorés. Une limite de débit renvoie une erreur, jamais une liste vide.
+- **`off_products`** (migration `20261215000000_off_products.sql`) : cache partagé entre tous les utilisateurs, rempli au fil des recherches (jamais d'import de toute la base). Lecture seule pour les utilisateurs connectés, écriture par la fonction seule (clé `service_role`, fournie par Supabase à la fonction et absente de l'appli). Pas de `rev` ni `deleted_at` : hors synchronisation.
+- **Côté appli**, `src/services/offService.ts` est le seul point d'accès. Les résultats locaux (aliments personnels, catalogue, produits OFF déjà en cache) s'affichent pendant la frappe. La recherche OFF ne part que sur **Entrée**, car OFF limite fortement le débit des recherches. Une recherche déjà faite n'est pas renvoyée pendant la session.
+- **Un aliment mangé garde sa copie des valeurs** dans `nutrition_entries` (`source = 'off'`, `food_id` = code-barres). Une correction ultérieure dans OFF ne change pas l'historique. Une valeur absente d'OFF (protéines, glucides, lipides, calories) doit être complétée à la main avant l'ajout : elle n'est jamais devinée.
+- Hors connexion ou sans compte, la recherche locale fonctionne. La section OFF l'indique.
+- Mode « Code-barres » : saisie manuelle. Le scan caméra se branchera sur `lookup()` dans `src/components/nutrition/off/BarcodePanel.tsx`.
+
 ### Configurer Supabase
 
 1. Copier `.env.example` vers `.env` et le remplir. Définir les deux mêmes variables chez l'hébergeur.
-2. Exécuter `supabase/migrations/20261125000000_initial_schema.sql` dans l'éditeur SQL du dashboard.
+2. Appliquer les migrations : `npx supabase link --project-ref <ref>` puis `npx supabase db push` (ou exécuter chaque fichier de `supabase/migrations/` dans l'éditeur SQL, dans l'ordre).
+   Open Food Facts : `npx supabase secrets set OFF_CONTACT=<adresse de contact>` (ajoutée au User-Agent), puis `npx supabase functions deploy off-lookup`.
 3. Authentication → URL Configuration : « Site URL » = adresse de l'application ; ajouter `/parametres` de cette adresse (et `http://localhost:5173/parametres`) aux « Redirect URLs ».
 4. Authentication → SMTP : configurer un service d'envoi. Celui fourni par défaut n'écrit qu'aux membres du projet Supabase.
 

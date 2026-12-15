@@ -7,11 +7,6 @@ const COPY: Partial<Record<SearchMode, { title: string; text: string; frame: 'ph
     text: 'Prendre en photo une assiette pour en estimer le contenu. Cette fonction n’est pas encore branchée : aucune photo n’est prise ni analysée.',
     frame: 'photo',
   },
-  barcode: {
-    title: 'Scan de code-barres',
-    text: 'Scanner l’emballage d’un produit pour retrouver ses valeurs. Le scan n’est pas encore disponible dans cette version.',
-    frame: 'barcode',
-  },
   voice: {
     title: 'Saisie vocale ou textuelle',
     text: 'Décrire son repas en une phrase (« un bol de riz et un filet de poulet »). L’analyse vocale et textuelle n’est pas encore disponible.',

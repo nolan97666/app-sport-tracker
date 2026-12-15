@@ -1,4 +1,4 @@
-import { Database, HardDrive, ShieldCheck, TriangleAlert } from 'lucide-react';
+import { Apple, Database, HardDrive, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -83,6 +83,30 @@ export function SettingsPage() {
                 )}
               </div>
             )}
+          </div>
+        </div>
+      </Card>
+
+      <Card className="mb-6">
+        <div className="flex items-start gap-4">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-raised">
+            <Apple className="size-[18px]" strokeWidth={1.75} aria-hidden />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-[17px] font-semibold">Données des produits alimentaires</h2>
+            <p className="mt-1 text-[14px] leading-relaxed text-muted">
+              La recherche par nom et par code-barres du module Nutrition utilise{' '}
+              <a href="https://openfoodfacts.org" target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
+                Open Food Facts
+              </a>
+              , base collaborative et ouverte, sous licence{' '}
+              <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer" className="font-medium text-accent hover:underline">
+                ODbL
+              </a>
+              . Elle nécessite une connexion et un compte. Les valeurs d’un repas sont copiées dans votre journal au moment de
+              l’ajout.
+            </p>
+            <p className="mt-2 text-[12px] text-subtle">Données : Open Food Facts — openfoodfacts.org</p>
           </div>
         </div>
       </Card>

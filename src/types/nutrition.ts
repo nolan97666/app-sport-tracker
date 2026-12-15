@@ -7,8 +7,8 @@ export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 /** Unit a quantity is typed in. `g` and `ml` are 1:1 with grams (density ≈ 1). */
 export type FoodUnit = 'g' | 'ml' | 'portion' | 'unit';
 
-/** Where an entry comes from. */
-export type EntrySource = 'catalog' | 'manual' | 'recipe';
+/** Where an entry comes from. `off`: Open Food Facts product, `foodId` = barcode. */
+export type EntrySource = 'catalog' | 'manual' | 'recipe' | 'off';
 
 /** Daily targets, edited from the Nutrition module. */
 export interface NutritionGoals extends NutritionTotals {

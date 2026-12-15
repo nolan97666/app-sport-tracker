@@ -1,4 +1,4 @@
-import type { NutritionTotals } from './nutrition';
+import type { MacroKey, NutritionTotals } from './nutrition';
 
 export type FoodCategory =
   | 'cereals'
@@ -27,6 +27,26 @@ export interface Food {
   liquid?: boolean;
   /** true for foods created by the user (personal catalog). */
   isCustom?: boolean;
+  /** Open Food Facts product (`id` is then the barcode). */
+  off?: OffInfo;
+}
+
+export type NutriScoreGrade = 'a' | 'b' | 'c' | 'd' | 'e' | 'unknown' | 'not-applicable';
+
+/** What Open Food Facts adds to a food, for display. */
+export interface OffInfo {
+  barcode: string;
+  nutriscore: NutriScoreGrade | null;
+  /** NOVA group 1–4 (degree of processing). */
+  nova: 1 | 2 | 3 | 4 | null;
+  imageUrl: string | null;
+  /** Pack size as printed ("400 g"). */
+  quantityLabel: string | null;
+  /**
+   * Values Open Food Facts does not give. They are 0 in `per100g` and must be
+   * entered by the user before the food is logged: never guessed.
+   */
+  missing: MacroKey[];
 }
 
 /**

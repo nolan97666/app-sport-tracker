@@ -1,9 +1,11 @@
 import { Info, Plus, Search, UserRound, X } from 'lucide-react';
-import { useDeferredValue, useState, type ReactNode } from 'react';
+import { useDeferredValue, useEffect, useState, type ReactNode } from 'react';
 import { FOOD_CATEGORIES } from '../../../data/foods';
 import { useFoodSearch } from '../../../hooks/data/useFoodCatalog';
+import { useOffAvailability, useOffCacheSearch, useOffSearch } from '../../../hooks/data/useOffSearch';
 import type { Food, FoodCategory } from '../../../types/food';
 import { cn } from '../../../utils/cn';
+import { OffSearchSection } from '../off/OffSearchSection';
 import { FoodResultCard } from './FoodResultCard';
 
 interface FoodSearchPanelProps {
@@ -12,7 +14,10 @@ interface FoodSearchPanelProps {
   onCreate: () => void;
 }
 
-/** Search bar + filters + instant results on the demo catalog. */
+/**
+ * Search bar + filters + instant results (personal foods, demo catalog, Open Food Facts products
+ * already cached). Enter also searches Open Food Facts, shown in a separate section.
+ */
 export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FoodCategory | null>(null);
@@ -20,12 +25,43 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
   const [lowCalorie, setLowCalorie] = useState(false);
   const [personalOnly, setPersonalOnly] = useState(false);
   const deferredQuery = useDeferredValue(query);
-  const results = useFoodSearch({ query: deferredQuery, category, highProtein, lowCalorie, personalOnly });
+  const local = useFoodSearch({ query: deferredQuery, category, highProtein, lowCalorie, personalOnly });
   const filtered = category !== null || highProtein || lowCalorie || personalOnly;
+
+  // Open Food Facts: hidden for "my foods" and categories (OFF products have none)
+  const offAvailability = useOffAvailability();
+  const offShown = offAvailability !== 'hidden' && !personalOnly && category === null;
+  const off = useOffSearch();
+  const cached = useOffCacheSearch(deferredQuery, offShown && offAvailability === null);
+  const typed = query.trim().replace(/\s+/g, ' ');
+  const offQuery = off.state.status === 'idle' ? null : off.state.query;
+  const { cancel } = off;
+  // Typing again makes the running OFF search useless: drop it
+  useEffect(() => {
+    if (offQuery !== null && offQuery.toLowerCase() !== typed.toLowerCase()) cancel();
+  }, [typed, offQuery, cancel]);
+  const offBarcodes = new Set(off.state.status === 'done' ? off.state.foods.map((f) => f.id) : []);
+  const cachedShown = offShown
+    ? cached.filter(
+        (f) =>
+          !offBarcodes.has(f.id) &&
+          !f.off?.missing.includes('calories') &&
+          (!highProtein || f.per100g.protein >= 15) &&
+          (!lowCalorie || f.per100g.calories <= 100),
+      )
+    : [];
+  const results = local === null ? null : [...local, ...cachedShown];
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative">
+      <form
+        role="search"
+        className="relative"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (offShown && offAvailability === null) void off.run(query);
+        }}
+      >
         <Search className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-subtle" aria-hidden />
         <input
           type="search"
@@ -47,7 +83,7 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
             <X className="size-3.5" />
           </button>
         )}
-      </div>
+      </form>
 
       <button
         type="button"
@@ -103,7 +139,7 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
         </p>
         <p className="flex items-center gap-1 text-subtle">
           <Info className="size-3.5" aria-hidden />
-          Catalogue de démonstration + vos aliments
+          {offShown ? 'Vos aliments, catalogue de démonstration, Open Food Facts' : 'Catalogue de démonstration + vos aliments'}
         </p>
       </div>
 
@@ -114,7 +150,7 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
           ))}
         </ul>
       )}
-      {results && results.length === 0 && (
+      {results && results.length === 0 && !(offShown && typed.length >= 2) && (
         <div className="rounded-2xl border border-dashed border-hairline-strong px-6 py-10 text-center">
           <p className="text-[15px] font-medium">{personalOnly && !query ? 'Aucun aliment personnel' : 'Aucun aliment trouvé'}</p>
           <p className="mt-1 text-[13px] text-muted">
@@ -126,6 +162,17 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
             Créer un aliment personnalisé
           </button>
         </div>
+      )}
+
+      {offShown && (
+        <OffSearchSection
+          availability={offAvailability}
+          state={off.state}
+          typed={typed}
+          localCount={results?.length ?? 0}
+          onSearch={() => void off.run(query)}
+          onSelect={onSelect}
+        />
       )}
     </div>
   );
