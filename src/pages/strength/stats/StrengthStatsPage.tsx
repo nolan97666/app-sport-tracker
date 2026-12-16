@@ -261,7 +261,7 @@ function MuscleDistribution({
                   <td className="px-4 py-2.5 md:px-5">
                     <div className="flex items-center justify-end gap-2 md:gap-3">
                       <div className="h-1.5 w-10 flex-1 max-md:max-w-14 overflow-hidden rounded-full bg-white/[0.06]">
-                        <div className="h-full rounded-full bg-accent" style={{ width: `${share * 100}%` }} />
+                        <div className="bar-fill h-full rounded-full" style={{ width: `${share * 100}%` }} />
                       </div>
                       <span className="w-12 text-right text-[13px] tabular-nums text-muted">{formatNumber(share * 100, 1)} %</span>
                     </div>

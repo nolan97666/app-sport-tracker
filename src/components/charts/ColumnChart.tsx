@@ -31,6 +31,12 @@ export function ColumnChart<T extends object>({
     <div style={{ height }} className="w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data as Record<string, unknown>[]} margin={{ top: 8, right: 8, left: -4, bottom: 0 }} barCategoryGap="20%">
+          <defs>
+            <linearGradient id="column-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={CHART.to} />
+              <stop offset="100%" stopColor={CHART.from} />
+            </linearGradient>
+          </defs>
           <CartesianGrid vertical={false} stroke={CHART.grid} />
           <XAxis dataKey={xKey} tickLine={false} axisLine={false} tick={AXIS_TICK} minTickGap={16} tickMargin={8} />
           <YAxis
@@ -39,7 +45,7 @@ export function ColumnChart<T extends object>({
             allowDecimals={!integer}
           />
           <Tooltip
-            cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+            cursor={{ fill: 'rgba(255,255,255,0.05)', radius: 6 }}
             content={(props) => (
               <ChartTooltip
                 active={props.active}
@@ -50,7 +56,7 @@ export function ColumnChart<T extends object>({
               />
             )}
           />
-          <Bar dataKey={yKey} fill={CHART.accent} radius={[4, 4, 0, 0]} maxBarSize={24} isAnimationActive={false} />
+          <Bar dataKey={yKey} fill="url(#column-fill)" radius={[6, 6, 2, 2]} maxBarSize={24} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>

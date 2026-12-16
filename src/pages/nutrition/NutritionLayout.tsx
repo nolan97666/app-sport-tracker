@@ -52,7 +52,7 @@ export function NutritionLayout() {
       <div className={focused ? 'max-md:hidden' : undefined}>
       <header className="mb-4 flex items-center justify-between gap-4 md:mb-6 md:items-end">
         <div>
-          <h1 className="text-[34px] font-bold leading-[1.15] tracking-[-0.03em] md:text-[36px] md:font-semibold md:tracking-[-0.025em]">{section.label}</h1>
+          <h1 className="text-[34px] font-bold leading-[1.12] tracking-[-0.035em] md:text-[44px] md:font-semibold md:tracking-[-0.03em]">{section.label}</h1>
           <p className="mt-1 hidden text-[14px] text-muted md:block">{section.description}</p>
         </div>
         <button

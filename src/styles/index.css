@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './themes.css';
 
 /*
  * Touch first: controls are sized for fingers by default (44pt targets, 16px fields).
@@ -10,14 +11,15 @@
 /* =====================================================================
  * Pulse design system — "Liquid Glass"
  *
- * 1. Colour tokens (@theme)  → Tailwind utilities: bg-surface, text-muted, border-hairline…
- * 2. Glass tokens (:root)    → tint, blur, edge, highlight and shadow of glass surfaces.
- * 3. Glass utilities         → `glass`, `glass-strong`, `glass-subtle`.
- * 4. Ambient background      → dark gradients + grain the glass refracts.
- * 5. Scoped themes           → Nutrition (dark glass by default, light variant).
+ * 0. Themes (themes.css)      → `--tone-*` palette of the active theme (data-theme on <html>).
+ * 1. Colour tokens (@theme)   → Tailwind utilities derived from the tones: bg-surface, text-accent…
+ * 2. Glass tokens             → sheen, body, iridescent edge and shadows of glass surfaces.
+ * 3. Utilities                → glass, glass-hero, glass-strong, glass-bar, glass-subtle,
+ *                               accent-fill, text-gradient, hit, rail.
+ * 4. Ambient background       → deep ink + diffuse light pools in the theme's hues + grain.
+ * 5. Scoped themes            → Nutrition light mode.
  *
- * Surfaces are translucent tints over a dark ambient background, so white text
- * keeps a high contrast everywhere.
+ * Components never name a colour: a new theme, or a change of palette, happens in themes.css only.
  * ===================================================================== */
 
 @theme {
@@ -25,8 +27,8 @@
     -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI Variable',
     'Segoe UI', system-ui, sans-serif;
 
-  /* Base (opaque) — page background, and text placed on accent fills */
-  --color-canvas: #06070a;
+  /* Base (opaque): page background */
+  --color-canvas: var(--tone-ink);
 
   /* Glass tints (translucent, lightest on top of the stack) */
   --color-surface: rgb(255 255 255 / 0.045);
@@ -38,19 +40,32 @@
   --color-hairline-strong: rgb(255 255 255 / 0.15);
 
   /* Text */
-  --color-fg: #f6f7f9;
-  --color-muted: #a9adb6;
-  --color-subtle: #757a84;
+  --color-fg: var(--tone-fg);
+  --color-muted: var(--tone-muted);
+  --color-subtle: var(--tone-subtle);
 
-  /* Accent — sport data only, used sparingly */
-  --color-accent: #c6f36b;
-  --color-accent-soft: rgb(198 243 107 / 0.13);
+  /* Accent: readable tone for text and icons; strong / 2 / 3 for fills and gradients */
+  --color-accent: var(--tone-accent);
+  --color-accent-soft: color-mix(in srgb, var(--tone-primary) 22%, transparent);
+  --color-accent-strong: var(--tone-primary);
+  --color-accent-2: var(--tone-secondary);
+  --color-accent-3: var(--tone-tertiary);
+  --color-on-accent: var(--tone-on-accent);
+  --color-glint: var(--tone-glint-cool);
+  --color-glint-warm: var(--tone-glint-warm);
+
+  /* Data series (macros, charts) */
+  --color-data-1: var(--tone-data-1);
+  --color-data-2: var(--tone-data-2);
+  --color-data-3: var(--tone-data-3);
+  --color-data-4: var(--tone-data-4);
 
   /* Semantic states (re-tuned by scoped themes for contrast) */
-  --color-danger: #f87171;
-  --color-warning: #fbbf24;
+  --color-danger: #ff6b8b;
+  --color-warning: #ffb45c;
+  --color-success: #5ee6b0;
 
-  --radius-card: 1.375rem;
+  --radius-card: 1.5rem;
 
   --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.05);
@@ -64,6 +79,7 @@
   --animate-sheet-in: sheet-in 380ms cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
   --animate-pop-in: pop-in 320ms var(--ease-spring) backwards;
   --animate-push-in: push-in 340ms cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
 
   @keyframes page-in {
     from {
@@ -116,32 +132,98 @@
       transform: none;
     }
   }
+
+  /* Liquid artwork: a slow breathing, never noticed as "animation" */
+  @keyframes drift {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    to {
+      transform: translate3d(-3%, 2%, 0) rotate(-4deg) scale(1.04);
+    }
+  }
+}
+
+/*
+ * Semantic colours again, for elements that carry their own `data-theme` (theme previews):
+ * Tailwind declares them on :root only, where they resolve with the page's theme.
+ */
+[data-theme] {
+  --color-canvas: var(--tone-ink);
+  --color-fg: var(--tone-fg);
+  --color-muted: var(--tone-muted);
+  --color-subtle: var(--tone-subtle);
+  --color-accent: var(--tone-accent);
+  --color-accent-soft: color-mix(in srgb, var(--tone-primary) 22%, transparent);
+  --color-accent-strong: var(--tone-primary);
+  --color-accent-2: var(--tone-secondary);
+  --color-accent-3: var(--tone-tertiary);
+  --color-on-accent: var(--tone-on-accent);
+  --color-glint: var(--tone-glint-cool);
+  --color-glint-warm: var(--tone-glint-warm);
+  --color-data-1: var(--tone-data-1);
+  --color-data-2: var(--tone-data-2);
+  --color-data-3: var(--tone-data-3);
+  --color-data-4: var(--tone-data-4);
 }
 
 /* ---------- 2. Glass tokens ---------- */
-:root {
-  /* Body of the glass: a faint vertical sheen (lighter at the top, like a reflection) */
-  --glass-fill:
-    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.07), transparent 46%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.075) 0%, rgb(255 255 255 / 0.03) 100%);
-  /* Denser glass for overlays (dialogs, sheets, tooltips): text sits on it directly */
-  --glass-fill-strong: linear-gradient(180deg, rgb(32 35 43 / 0.82) 0%, rgb(20 22 28 / 0.86) 100%);
-  --glass-fill-subtle: rgb(255 255 255 / 0.03);
-  --glass-fill-bar: linear-gradient(180deg, rgb(34 37 46 / 0.88) 0%, rgb(18 20 26 / 0.92) 100%);
+:root,
+[data-theme] {
+  /* Faint coloured light caught in the top-left corner of the glass */
+  --glass-sheen: radial-gradient(120% 110% at 0% 0%, color-mix(in srgb, var(--tone-primary) 8%, transparent) 0%, transparent 56%);
+  /* Body: lighter at the top, like a reflection */
+  --glass-body: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.018) 100%);
+  /*
+   * Glass fill = exactly two image layers (sheen + body). Overrides must keep two layers:
+   * the utilities clip them to the padding box and draw the edge in the border box.
+   */
+  --glass-fill: var(--glass-sheen), var(--glass-body);
+  /* Iridescent edge: light on the top-left, the theme's hues around the bottom-right */
+  --glass-edge: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.26) 0%,
+    color-mix(in srgb, var(--tone-tertiary) 16%, transparent) 26%,
+    rgb(255 255 255 / 0.05) 50%,
+    rgb(255 255 255 / 0.04) 70%,
+    color-mix(in srgb, var(--tone-primary) 34%, transparent) 100%
+  );
+  --glass-edge-strong: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.34) 0%,
+    color-mix(in srgb, var(--tone-tertiary) 30%, transparent) 30%,
+    rgb(255 255 255 / 0.06) 55%,
+    color-mix(in srgb, var(--tone-secondary) 40%, transparent) 100%
+  );
+  /* Denser glass for overlays (dialogs, sheets, menus): text sits on it directly */
+  --glass-fill-strong:
+    radial-gradient(90% 60% at 100% 0%, color-mix(in srgb, var(--tone-secondary) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tone-deep) 82%, transparent) 0%, color-mix(in srgb, var(--tone-ink-2) 92%, transparent) 100%);
+  --glass-fill-subtle: rgb(255 255 255 / 0.035);
+  --glass-fill-bar:
+    radial-gradient(70% 120% at 50% 0%, color-mix(in srgb, var(--tone-primary) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tone-deep) 58%, rgb(255 255 255 / 0.05)) 0%, color-mix(in srgb, var(--tone-ink-2) 72%, transparent) 100%);
   --glass-blur: 24px;
+  --glass-saturate: 170%;
   --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   --glass-blur-strong: 40px;
-  --glass-saturate: 165%;
-  /* Thin luminous edge: brighter on top (light catching the edge), dimmer at the bottom */
-  --glass-border: rgb(255 255 255 / 0.09);
-  --glass-border-top: rgb(255 255 255 / 0.17);
-  --glass-border-bottom: rgb(255 255 255 / 0.05);
-  --glass-border-hover: rgb(255 255 255 / 0.18);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-border-hover: rgb(255 255 255 / 0.16);
   /* Light catching the top edge */
-  --glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.09);
-  /* Soft depth */
-  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 16px 40px -18px rgb(0 0 0 / 0.65);
-  --glass-shadow-strong: 0 30px 80px -20px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3);
+  --glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+  /* Soft depth, with the theme's light bleeding under the surface */
+  --glass-shadow:
+    0 1px 1px rgb(0 0 0 / 0.3), 0 22px 50px -28px rgb(0 0 0 / 0.85),
+    0 30px 70px -44px color-mix(in srgb, var(--tone-primary) 55%, transparent);
+  --glass-shadow-strong:
+    0 40px 90px -30px rgb(0 0 0 / 0.85), 0 2px 6px rgb(0 0 0 / 0.35),
+    0 30px 90px -40px color-mix(in srgb, var(--tone-primary) 55%, transparent);
+  /* Halo under accent fills */
+  --glow-accent:
+    0 10px 30px -12px color-mix(in srgb, var(--tone-secondary) 70%, transparent),
+    0 4px 14px -6px color-mix(in srgb, var(--tone-primary) 70%, transparent);
+  /* Nutrition module panel (desktop) */
+  --color-page: rgb(255 255 255 / 0.018);
 }
 
 /*
@@ -173,35 +255,140 @@
   }
 }
 
-/* ---------- 3. Glass utilities ---------- */
+/* ---------- 3. Utilities ---------- */
 
 /* Standard frosted surface: cards, widgets, panels */
 @utility glass {
-  background: var(--glass-fill);
-  border: 1px solid var(--glass-border);
-  border-top-color: var(--glass-border-top);
-  border-bottom-color: var(--glass-border-bottom);
+  border: 1px solid transparent;
+  background: var(--glass-fill), var(--glass-edge);
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, border-box;
   box-shadow: var(--glass-highlight), var(--glass-shadow);
   /* Standard property only: the minifier merges a hand-written -webkit- pair and drops this one */
   backdrop-filter: var(--glass-filter);
 }
 
+/* Feature surface (hero cards): the theme's light glows inside the glass */
+@utility glass-hero {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(85% 75% at 100% 0%, color-mix(in srgb, var(--tone-secondary) 15%, transparent), transparent 62%),
+    radial-gradient(80% 90% at 0% 100%, color-mix(in srgb, var(--tone-primary) 20%, transparent), transparent 64%),
+    var(--glass-body),
+    var(--glass-edge-strong);
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, padding-box, border-box;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: var(--glass-filter);
+}
+
 /* Dense glass for floating layers that cover content (dialogs, sheets, menus, tooltips) */
 @utility glass-strong {
-  background: var(--glass-fill-strong);
-  border: 1px solid var(--glass-border-hover);
-  border-top-color: var(--glass-border-top);
+  border: 1px solid transparent;
+  background: var(--glass-fill-strong), var(--glass-edge-strong);
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, border-box;
   box-shadow: var(--glass-highlight), var(--glass-shadow-strong);
   backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
 }
 
 /* Floating bars (tab bar, action bar, rest timer): lighter than a sheet, always legible */
 @utility glass-bar {
-  background: var(--glass-fill-bar);
-  border: 1px solid var(--glass-border-hover);
-  border-top-color: var(--glass-border-top);
+  border: 1px solid transparent;
+  background: var(--glass-fill-bar), var(--glass-edge-strong);
+  background-origin: border-box;
+  background-clip: padding-box, padding-box, border-box;
   box-shadow: var(--glass-highlight), var(--glass-shadow-strong);
   backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-saturate));
+}
+
+/* Light tint without blur, for elements nested inside a glass surface */
+@utility glass-subtle {
+  background: var(--glass-fill-subtle);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+/* Primary fill: the theme's gradient, its readable text colour and a soft glow */
+@utility accent-fill {
+  background-image: var(--gradient-accent);
+  color: var(--color-on-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), var(--glow-accent);
+}
+
+/* Headline text in the theme's light (use on short, large text only) */
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin iridescent line (dividers, active indicators) */
+@utility iridescent {
+  background-image: var(--gradient-iridescent);
+}
+
+/* Icon tile: a small piece of tinted glass holding an icon */
+@utility tile {
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--tone-primary) 36%, transparent), color-mix(in srgb, var(--tone-secondary) 10%, transparent) 72%),
+    rgb(255 255 255 / 0.03);
+  border: 1px solid color-mix(in srgb, var(--tone-tertiary) 18%, rgb(255 255 255 / 0.08));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 8px 20px -12px color-mix(in srgb, var(--tone-primary) 75%, transparent);
+  color: var(--color-fg);
+}
+
+/* Text fields: quiet glass, the theme's light around the focused one */
+@utility field {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-hairline);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  transition:
+    border-color 200ms var(--ease-apple),
+    box-shadow 200ms var(--ease-apple),
+    background-color 200ms var(--ease-apple);
+  &:focus {
+    outline: none;
+    background: var(--color-surface-hover);
+    border-color: color-mix(in srgb, var(--color-accent) 65%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.04),
+      0 0 0 4px color-mix(in srgb, var(--tone-primary) 24%, transparent);
+  }
+}
+
+/* Progress fill: the theme's gradient with a faint glow */
+@utility bar-fill {
+  background-image: linear-gradient(90deg, var(--tone-primary), var(--tone-secondary) 62%, var(--tone-tertiary));
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--tone-secondary) 65%, transparent);
+}
+
+/* Progress track */
+@utility track {
+  background: rgb(255 255 255 / 0.075);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+/* Clickable glass: rises and catches the light on hover (mouse only) */
+@utility lift {
+  transition:
+    transform 300ms var(--ease-apple),
+    box-shadow 300ms var(--ease-apple);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        var(--glass-highlight),
+        var(--glass-shadow),
+        0 26px 60px -30px color-mix(in srgb, var(--tone-secondary) 60%, transparent);
+    }
+  }
+  &:active {
+    transform: scale(0.99);
+  }
 }
 
 /*
@@ -229,13 +416,6 @@
   scrollbar-width: none;
   scroll-snap-type: x proximity;
   scroll-padding-inline: 1rem;
-}
-
-/* Light tint without blur, for elements nested inside a glass surface */
-@utility glass-subtle {
-  background: var(--glass-fill-subtle);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight);
 }
 
 @layer base {
@@ -311,8 +491,18 @@
     letter-spacing: -0.011em;
   }
 
+  /* Large titles: SF-like optical tightening */
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
   /* ---------- 4. Ambient background ---------- */
-  /* Discreet light pools behind the glass (fixed: they do not scroll) */
+  /*
+   * The interface is lit by the theme's light from several sources: a main pool top-left,
+   * a secondary one top-right, a deep one in the middle, small coloured glints at the bottom.
+   * Fixed: they do not scroll. Pre-blurred gradients, no filter (cheap on phones).
+   */
   body::before {
     content: '';
     position: fixed;
@@ -322,11 +512,12 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(48rem 34rem at 14% -6%, rgb(96 116 255 / 0.26), transparent 64%),
-      radial-gradient(36rem 28rem at 96% 12%, rgb(198 243 107 / 0.09), transparent 62%),
-      radial-gradient(52rem 40rem at 82% 104%, rgb(40 190 190 / 0.18), transparent 64%),
-      radial-gradient(38rem 30rem at 30% 78%, rgb(150 92 255 / 0.12), transparent 62%),
-      linear-gradient(180deg, #080910 0%, #06070a 55%, #050608 100%);
+      radial-gradient(44rem 34rem at 6% -10%, var(--halo-1), transparent 62%),
+      radial-gradient(34rem 28rem at 102% 4%, var(--halo-2), transparent 60%),
+      radial-gradient(50rem 36rem at 64% 54%, var(--halo-3), transparent 66%),
+      radial-gradient(30rem 24rem at -6% 84%, var(--halo-4), transparent 62%),
+      radial-gradient(36rem 26rem at 98% 106%, var(--halo-5), transparent 64%),
+      linear-gradient(180deg, var(--tone-ink-2) 0%, var(--tone-ink) 46%, var(--tone-ink) 100%);
   }
 
   /* Very fine grain: avoids gradient banding, gives the glass something to refract */
@@ -336,12 +527,12 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
-    background: var(--color-accent-soft);
+    background: color-mix(in srgb, var(--tone-secondary) 35%, transparent);
     color: var(--color-fg);
   }
 
@@ -359,8 +550,8 @@
 
   /* Native dropdown lists stay dark and legible */
   option {
-    background-color: #16181e;
-    color: #f6f7f9;
+    background-color: var(--tone-deep);
+    color: var(--tone-fg);
   }
 }
 
@@ -370,95 +561,62 @@
   *::before,
   *::after {
     animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
 }
 
 /* Browsers without backdrop-filter: denser fills keep text legible */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root {
-    --glass-fill: linear-gradient(180deg, rgb(28 30 37 / 0.96), rgb(20 22 28 / 0.96));
-    --glass-fill-strong: rgb(22 24 30 / 0.98);
+  :root,
+  [data-theme] {
+    --glass-fill: linear-gradient(180deg, color-mix(in srgb, var(--tone-deep) 90%, transparent), color-mix(in srgb, var(--tone-ink-2) 96%, transparent)), linear-gradient(transparent, transparent);
+    --glass-fill-strong: linear-gradient(var(--tone-deep), var(--tone-deep)), linear-gradient(var(--tone-ink-2), var(--tone-ink-2));
   }
 }
 
 /* =====================================================================
- * 5. Nutrition theme (scoped: add the classes to a wrapper; Dialog accepts
- * `className` so portals can opt in too).
+ * 5. Nutrition light mode (scoped: add the classes to a wrapper; Dialog accepts
+ * `className` so portals can opt in too). The dark mode is the app's own theme.
  * ===================================================================== */
 
 /*
- * Light "emerald" variant (optional, toggle in the module header).
+ * Light variant (optional, toggle in the module header).
  * Overriding --color-white turns every `bg-white/[x]` tint of shared components
  * into a dark tint, so they stay visible on light surfaces.
  */
-.nutrition-theme {
+.nutrition-theme:not(.nutrition-theme--dark) {
   color-scheme: light;
   --color-white: #000;
   --color-canvas: #ffffff;
-  --color-page: rgb(242 243 245 / 0.95);
+  --color-page: rgb(244 243 248 / 0.95);
   --color-surface: #ffffff;
-  --color-surface-raised: #f5f6f8;
+  --color-surface-raised: #f5f4f9;
   --color-surface-hover: #ffffff; /* active pill of segmented controls / tabs */
-  --color-hairline: #e4e6ea;
-  --color-hairline-strong: #d3d6dc;
-  --color-fg: #14171c;
-  --color-muted: #5a616c;
-  --color-subtle: #868d98;
-  --color-accent: #059669;
-  --color-accent-soft: rgb(5 150 105 / 0.1);
-  --color-danger: #b91c1c;
+  --color-hairline: #e5e3ec;
+  --color-hairline-strong: #d4d1de;
+  --color-fg: #15131c;
+  --color-muted: #5c5869;
+  --color-subtle: #8a8697;
+  --color-accent: var(--tone-accent-on-light);
+  --color-accent-soft: color-mix(in srgb, var(--tone-accent-on-light) 10%, transparent);
+  --color-data-1: var(--tone-accent-on-light);
+  --color-danger: #c0264a;
   --color-warning: #b45309;
-  /* Frosted white glass */
-  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.86));
-  --glass-fill-strong: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(248 249 251 / 0.95));
+  /* Frosted white glass (two layers, like the dark one) */
+  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.9)), linear-gradient(transparent, transparent);
+  --glass-fill-strong: linear-gradient(180deg, rgb(255 255 255 / 0.97), rgb(249 248 252 / 0.97)), linear-gradient(transparent, transparent);
   --glass-fill-subtle: rgb(0 0 0 / 0.025);
-  --glass-fill-bar: linear-gradient(180deg, rgb(255 255 255 / 0.82), rgb(248 249 251 / 0.88));
+  --glass-fill-bar: linear-gradient(180deg, rgb(255 255 255 / 0.84), rgb(249 248 252 / 0.9)), linear-gradient(transparent, transparent);
+  --glass-body: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.9));
+  --glass-edge: linear-gradient(160deg, rgb(0 0 0 / 0.05), color-mix(in srgb, var(--tone-accent-on-light) 14%, rgb(0 0 0 / 0.06)));
+  --glass-edge-strong: var(--glass-edge);
   --glass-border: rgb(0 0 0 / 0.07);
-  --glass-border-top: rgb(255 255 255 / 0.9);
-  --glass-border-bottom: rgb(0 0 0 / 0.08);
   --glass-border-hover: rgb(0 0 0 / 0.12);
   --glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.9);
-  --glass-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 12px 32px -18px rgb(16 24 40 / 0.25);
-  --glass-shadow-strong: 0 30px 70px -24px rgb(16 24 40 / 0.35);
+  --glass-shadow: 0 1px 2px rgb(16 12 40 / 0.05), 0 14px 34px -20px rgb(40 20 90 / 0.25);
+  --glass-shadow-strong: 0 30px 70px -24px rgb(30 16 70 / 0.35);
   color: var(--color-fg);
-}
-
-/*
- * Dark variant (default): the app's dark glass, slightly tinted with emerald,
- * emerald kept as the primary colour (a lighter step, readable on dark).
- * --color-white goes back to white so `bg-white/[x]` tints are light again.
- */
-.nutrition-theme.nutrition-theme--dark {
-  color-scheme: dark;
-  --color-white: #fff;
-  --color-canvas: #06070a;
-  --color-page: rgb(255 255 255 / 0.018);
-  --color-surface: rgb(255 255 255 / 0.045);
-  --color-surface-raised: rgb(255 255 255 / 0.075);
-  --color-surface-hover: rgb(255 255 255 / 0.12);
-  --color-hairline: rgb(255 255 255 / 0.08);
-  --color-hairline-strong: rgb(255 255 255 / 0.15);
-  --color-fg: #f2f5f4;
-  --color-muted: #a6b0ac;
-  --color-subtle: #76807c;
-  --color-accent: #34d399;
-  --color-accent-soft: rgb(52 211 153 / 0.14);
-  --color-danger: #fca5a5;
-  --color-warning: #fcd34d;
-  --glass-fill:
-    radial-gradient(120% 90% at 0% 0%, rgb(220 255 240 / 0.07), transparent 46%),
-    linear-gradient(180deg, rgb(200 255 230 / 0.07), rgb(255 255 255 / 0.03));
-  --glass-fill-strong: linear-gradient(180deg, rgb(26 34 32 / 0.84), rgb(18 23 22 / 0.88));
-  --glass-fill-subtle: rgb(255 255 255 / 0.03);
-  --glass-fill-bar: linear-gradient(180deg, rgb(28 38 36 / 0.72), rgb(16 21 20 / 0.8));
-  --glass-border: rgb(255 255 255 / 0.09);
-  --glass-border-top: rgb(255 255 255 / 0.17);
-  --glass-border-bottom: rgb(255 255 255 / 0.05);
-  --glass-border-hover: rgb(255 255 255 / 0.16);
-  --glass-highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.09);
-  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 16px 40px -18px rgb(0 0 0 / 0.65);
-  --glass-shadow-strong: 0 30px 80px -20px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3);
 }
 
 /*
@@ -468,7 +626,7 @@
  */
 .nutrition-shell {
   background-color: var(--color-page);
-  border-radius: 28px;
+  border-radius: 32px;
   padding: 2rem 1.75rem;
 }
 
@@ -486,6 +644,6 @@
     padding-top: 1.25rem;
     padding-bottom: calc(var(--tabbar-offset) + var(--tabbar-height) + 1.5rem);
     border-radius: 28px 28px 0 0;
-    background-color: #f2f3f5;
+    background-color: #f4f3f8;
   }
 }

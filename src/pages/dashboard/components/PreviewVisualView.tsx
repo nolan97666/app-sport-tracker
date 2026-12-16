@@ -14,8 +14,8 @@ export function PreviewVisualView({ visual }: PreviewVisualViewProps) {
 
     case 'progress':
       return (
-        <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-          <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(visual.ratio, 1) * 100}%` }} />
+        <div className="track h-1.5 overflow-hidden rounded-full">
+          <div className="bar-fill h-full rounded-full" style={{ width: `${Math.min(visual.ratio, 1) * 100}%` }} />
         </div>
       );
 
@@ -24,7 +24,12 @@ export function PreviewVisualView({ visual }: PreviewVisualViewProps) {
         <div className="flex justify-between gap-1.5">
           {WEEKDAY_INITIALS.map((day, index) => (
             <div key={index} className="flex flex-1 flex-col items-center gap-1.5">
-              <span className={cn('size-2 rounded-full', visual.activeDays[index] ? 'bg-accent' : 'bg-white/[0.08]')} />
+              <span
+                className={cn(
+                  'size-2 rounded-full',
+                  visual.activeDays[index] ? 'bg-accent shadow-[0_0_8px_var(--tone-secondary)]' : 'bg-white/[0.08]',
+                )}
+              />
               <span className="text-[11px] font-medium text-subtle">{day}</span>
             </div>
           ))}
@@ -38,8 +43,11 @@ export function PreviewVisualView({ visual }: PreviewVisualViewProps) {
           {visual.values.map((value, index) => (
             <div
               key={index}
-              className={cn('flex-1 rounded-t-[4px]', value > 0 ? 'bg-fg/80' : 'bg-white/[0.06]')}
-              style={{ height: `${Math.max((value / max) * 100, 8)}%` }}
+              className={cn('flex-1 rounded-t-[5px] rounded-b-[2px]', value > 0 ? 'opacity-90' : 'bg-white/[0.06]')}
+              style={{
+                height: `${Math.max((value / max) * 100, 8)}%`,
+                backgroundImage: value > 0 ? 'linear-gradient(180deg, var(--tone-tertiary), var(--tone-primary))' : undefined,
+              }}
             />
           ))}
         </div>

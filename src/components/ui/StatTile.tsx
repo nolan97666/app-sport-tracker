@@ -23,7 +23,7 @@ export function StatTile({ label, value, unit, delta, deltaLabel, className }: S
     <Card className={cn('flex min-w-0 flex-col gap-2 p-4 sm:gap-3 sm:p-5', className)}>
       <p className="text-[13px] text-muted">{label}</p>
       <p className="flex min-w-0 items-baseline gap-1 whitespace-nowrap">
-        <span className="text-[25px] font-semibold leading-none tracking-[-0.025em] tabular-nums sm:text-[30px]">
+        <span className="text-[25px] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-[32px]">
           {value}
         </span>
         {unit && <span className="text-[13px] font-medium text-muted">{unit}</span>}

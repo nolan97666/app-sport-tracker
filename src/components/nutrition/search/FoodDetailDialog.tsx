@@ -179,9 +179,9 @@ export function FoodDetailDialog({ food, date, initialMeal, onClose, onAdded, on
         </p>
 
         {missing.length > 0 && (
-          <div className="flex flex-col gap-3 rounded-2xl border border-amber-300/40 bg-amber-300/[0.06] p-4">
+          <div className="flex flex-col gap-3 rounded-2xl border border-warning/40 bg-warning/[0.07] p-4">
             <p className="flex items-start gap-2 text-[13px] text-fg">
-              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden />
+              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
               <span>
                 Open Food Facts n’indique pas{' '}
                 {missing.map((key) => MACRO_FIELDS[key].label.toLowerCase()).join(', ')} pour ce produit. Complète

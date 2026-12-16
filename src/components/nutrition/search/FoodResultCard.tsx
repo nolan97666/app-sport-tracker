@@ -19,7 +19,7 @@ export function FoodResultCard({ food, onSelect }: FoodResultCardProps) {
   const shown = off ? food.per100g : computeIntake(food.per100g, food.portion.grams);
   const kcalMissing = off?.missing.includes('calories');
   return (
-    <li className="flex items-center gap-3 glass rounded-2xl px-4 py-2.5 transition-colors hover:border-hairline-strong">
+    <li className="lift flex items-center gap-3 glass rounded-2xl px-4 py-2.5">
       {off && <OffThumbnail src={off.imageUrl} className="size-11" />}
       <button type="button" onClick={() => onSelect(food)} className="min-h-11 min-w-0 flex-1 text-left">
         <p className="flex items-center gap-2 text-[15px] font-medium">
@@ -51,7 +51,7 @@ export function FoodResultCard({ food, onSelect }: FoodResultCardProps) {
         type="button"
         onClick={() => onSelect(food)}
         aria-label={`Ajouter ${food.name}`}
-        className="flex size-11 shrink-0 desk:size-9 items-center justify-center rounded-full bg-accent-soft text-accent transition-[background-color,transform] duration-200 hover:bg-accent hover:text-canvas active:scale-90"
+        className="flex size-11 shrink-0 desk:size-9 items-center justify-center rounded-full bg-accent-soft text-accent transition-[background-color,transform] duration-200 hover:accent-fill active:scale-90"
       >
         <Plus className="size-4.5" strokeWidth={2.5} />
       </button>

@@ -200,7 +200,7 @@ function SignedIn() {
 
   let status: { icon: LucideIcon; text: string; className: string };
   if (syncing) status = { icon: RefreshCw, text: 'Synchronisation…', className: 'text-muted' };
-  else if (error) status = { icon: TriangleAlert, text: error, className: 'text-amber-300' };
+  else if (error) status = { icon: TriangleAlert, text: error, className: 'text-warning' };
   else if (pending > 0) status = { icon: CloudOff, text: `${changes(pending)} en attente d’envoi`, className: 'text-muted' };
   else status = { icon: CircleCheck, text: 'Données à jour', className: 'text-accent' };
   const StatusIcon = status.icon;

@@ -4,7 +4,7 @@ import { cn } from '../../utils/cn';
 
 /** 16px text on touch screens: below that, Safari zooms into the focused field. */
 export const inputClass =
-  'h-12 w-full rounded-2xl border border-hairline bg-surface-raised px-4 text-[16px] desk:h-11 desk:rounded-xl desk:px-3.5 desk:text-[15px] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] placeholder:text-subtle outline-none transition-[border-color,background-color] focus:border-accent/45 focus:bg-surface-hover';
+  'field h-12 w-full rounded-2xl px-4 text-[16px] desk:h-11 desk:rounded-xl desk:px-3.5 desk:text-[15px] text-fg placeholder:text-subtle';
 
 interface FieldProps {
   label: string;

@@ -22,12 +22,14 @@ export function UndoToast({ message, onDismiss, onUndo, durationMs = 5000 }: Und
   return (
     <div
       role="status"
-      className="fixed inset-x-4 bottom-[calc(var(--tabbar-offset)+var(--tabbar-height)+0.75rem)] z-40 mx-auto flex max-w-md animate-page-in items-center gap-3 rounded-2xl bg-[#14171c] px-4 py-3 text-[14px] text-[#fff] shadow-xl ring-1 ring-[rgb(255_255_255/0.1)] md:bottom-8"
+      className="glass-bar fixed inset-x-4 bottom-[calc(var(--tabbar-offset)+var(--tabbar-height)+0.75rem)] z-40 mx-auto flex max-w-md animate-page-in items-center gap-3 rounded-2xl px-4 py-3 text-[14px] text-fg md:bottom-8"
     >
-      <Check className="size-4 shrink-0 text-emerald-400" aria-hidden />
+      <span className="accent-fill flex size-6 shrink-0 items-center justify-center rounded-full">
+        <Check className="size-3.5" strokeWidth={3} aria-hidden />
+      </span>
       <p className="min-w-0 flex-1 truncate">{message}</p>
       {onUndo && (
-        <button type="button" onClick={onUndo} className="hit shrink-0 font-semibold text-emerald-400 hover:underline">
+        <button type="button" onClick={onUndo} className="hit shrink-0 font-semibold text-accent hover:underline">
           Annuler
         </button>
       )}

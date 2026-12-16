@@ -206,7 +206,7 @@ function PhotoSlot({ blob, onRemove }: { blob: Blob; onRemove: () => void }) {
         aria-label="Retirer la photo"
         className="absolute right-0 top-0 flex size-11 items-center justify-center"
       >
-        <span className="flex size-7 items-center justify-center rounded-full bg-[rgb(0_0_0/0.7)] text-[#fff]">
+        <span className="flex size-7 items-center justify-center rounded-full bg-black/70 text-fg">
           <X className="size-3.5" />
         </span>
       </button>

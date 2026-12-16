@@ -6,8 +6,13 @@ import { formatNumber } from '../../../utils/format';
 /** Illustration of a dish: emoji on a soft gradient (demo, no remote image). */
 export function RecipeIllustration({ recipe, className, emojiClass = 'text-5xl' }: { recipe: Pick<RecipeDetail, 'emoji' | 'gradient' | 'name'>; className?: string; emojiClass?: string }) {
   return (
-    <div className={cn('flex items-center justify-center bg-gradient-to-br', recipe.gradient, className)} role="img" aria-label={recipe.name}>
-      <span className={cn('drop-shadow-sm select-none', emojiClass)} aria-hidden>
+    <div className={cn('relative flex items-center justify-center overflow-hidden bg-gradient-to-br', recipe.gradient, className)} role="img" aria-label={recipe.name}>
+      {/* The dish's colours seen through the theme's glass */}
+      <span
+        className="absolute inset-0 bg-[linear-gradient(160deg,color-mix(in_srgb,var(--tone-primary)_30%,transparent),color-mix(in_srgb,var(--tone-ink)_58%,transparent))]"
+        aria-hidden
+      />
+      <span className={cn('relative drop-shadow-[0_8px_16px_rgb(0_0_0/0.45)] select-none', emojiClass)} aria-hidden>
         {recipe.emoji}
       </span>
     </div>
@@ -24,7 +29,7 @@ interface RecipeCardProps {
 
 export function RecipeCard({ recipe, favorite, onOpen, onToggleFavorite, className }: RecipeCardProps) {
   return (
-    <article className={cn('group relative overflow-hidden rounded-card glass transition-[border-color,transform] duration-300 ease-apple hover:border-hairline-strong active:scale-[0.99]', className)}>
+    <article className={cn('lift group relative overflow-hidden rounded-card glass', className)}>
       <button type="button" onClick={onOpen} className="block w-full text-left">
         <RecipeIllustration recipe={recipe} className="h-32" emojiClass="text-5xl transition-transform duration-300 ease-apple group-hover:scale-110" />
         <div className="p-3.5">
@@ -43,11 +48,9 @@ export function RecipeCard({ recipe, favorite, onOpen, onToggleFavorite, classNa
         onClick={onToggleFavorite}
         aria-pressed={favorite}
         aria-label={favorite ? `Retirer ${recipe.name} des favoris` : `Ajouter ${recipe.name} aux favoris`}
-        className="hit absolute! right-2.5 top-2.5 flex size-8 items-center justify-center rounded-full shadow-sm backdrop-blur transition-transform active:scale-90"
-        // Literal white: `bg-white` is remapped to a dark tint inside .nutrition-theme
-        style={{ backgroundColor: 'rgb(255 255 255 / 0.85)' }}
+        className="glass-bar hit absolute! right-2.5 top-2.5 flex size-8 items-center justify-center rounded-full transition-transform active:scale-90"
       >
-        <Heart className={cn('size-4', favorite ? 'fill-rose-500 text-rose-500' : 'text-[#5a616c]')} aria-hidden />
+        <Heart className={cn('size-4', favorite ? 'fill-accent-3 text-accent-3' : 'text-fg')} aria-hidden />
       </button>
     </article>
   );

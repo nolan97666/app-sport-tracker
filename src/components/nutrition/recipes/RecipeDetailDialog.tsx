@@ -119,7 +119,7 @@ export function RecipeDetailDialog({ recipe, favorite, onToggleFavorite, date, d
       footer={
         <>
           <Button variant="ghost" onClick={onToggleFavorite} className="mr-auto">
-            <Heart className={cn('size-4', favorite && 'fill-rose-500 text-rose-500')} aria-hidden />
+            <Heart className={cn('size-4', favorite && 'fill-accent-3 text-accent-3')} aria-hidden />
             {favorite ? 'Favori' : 'Ajouter aux favoris'}
           </Button>
           <Button variant="accent" onClick={add} disabled={!valid}>

@@ -1,0 +1,162 @@
+/* =====================================================================
+ * Pulse themes — colour identity only.
+ *
+ * A theme is a set of `--tone-*` values on an element carrying `data-theme`
+ * (normally <html>, see src/theme/). Everything else — Tailwind colours,
+ * glass, halos, gradients — is derived from these tones in index.css, so the
+ * four themes share exactly the same Liquid Glass structure.
+ *
+ * Adding a theme: copy a block, change the values, add it to src/theme/themes.ts.
+ * A component never names a colour: it uses the semantic utilities
+ * (text-accent, accent-fill, glass…) or the `--tone-*` variables.
+ * ===================================================================== */
+
+/* ---------- Liquid Purple (default) ---------- */
+:root,
+[data-theme='purple'] {
+  --tone-ink: #050509;
+  --tone-ink-2: #0a0b14;
+  --tone-deep: #170a2b;
+  --tone-dark: #3b087a;
+  --tone-primary: #791beb;
+  --tone-secondary: #d52cff;
+  --tone-tertiary: #ff65cf;
+  --tone-glint-cool: #65ddfb;
+  --tone-glint-warm: #ff8a45;
+
+  /* Readable accent (text, icons, thin strokes on dark) */
+  --tone-accent: #b47bff;
+  /* Text placed on the accent gradient */
+  --tone-on-accent: #ffffff;
+  /* Accent for light surfaces (Nutrition light mode) */
+  --tone-accent-on-light: #6420c9;
+
+  --tone-fg: #f6f3ff;
+  --tone-muted: #b1aac6;
+  --tone-subtle: #7d7693;
+
+  /* Data series (macros, charts): violet first, secondary hues for contrast */
+  --tone-data-1: #b47bff;
+  --tone-data-2: #ff65cf;
+  --tone-data-3: #65ddfb;
+  --tone-data-4: #ff8a45;
+
+  --gradient-accent: linear-gradient(135deg, #791beb 0%, #a324f2 52%, #d52cff 100%);
+  --gradient-text: linear-gradient(100deg, #ffffff 0%, #eadbff 38%, #ffa6e4 74%, #e27bff 100%);
+  --gradient-iridescent: linear-gradient(115deg, #65ddfb 0%, #791beb 30%, #d52cff 56%, #ff65cf 78%, #ff8a45 100%);
+
+  /* Light pools of the ambient background */
+  --halo-1: rgb(121 27 235 / 0.4);
+  --halo-2: rgb(213 44 255 / 0.2);
+  --halo-3: rgb(59 8 122 / 0.34);
+  --halo-4: rgb(255 101 207 / 0.12);
+  --halo-5: rgb(101 221 251 / 0.08);
+}
+
+/* ---------- Liquid Blue ---------- */
+[data-theme='blue'] {
+  --tone-ink: #03050b;
+  --tone-ink-2: #070b16;
+  --tone-deep: #08142e;
+  --tone-dark: #0b2f7a;
+  --tone-primary: #2563eb;
+  --tone-secondary: #1fa2ff;
+  --tone-tertiary: #65ddfb;
+  --tone-glint-cool: #9af3ff;
+  --tone-glint-warm: #8b7cff;
+
+  --tone-accent: #74abff;
+  --tone-on-accent: #ffffff;
+  --tone-accent-on-light: #1d4ed8;
+
+  --tone-fg: #f2f6ff;
+  --tone-muted: #a7b2c8;
+  --tone-subtle: #737e95;
+
+  --tone-data-1: #74abff;
+  --tone-data-2: #65ddfb;
+  --tone-data-3: #a99bff;
+  --tone-data-4: #ffb27a;
+
+  --gradient-accent: linear-gradient(135deg, #1d4fd8 0%, #2563eb 48%, #1689e6 100%);
+  --gradient-text: linear-gradient(100deg, #ffffff 0%, #d6e6ff 40%, #8fd8ff 76%, #65ddfb 100%);
+  --gradient-iridescent: linear-gradient(115deg, #8b7cff 0%, #2563eb 34%, #1fa2ff 60%, #65ddfb 84%, #e0fbff 100%);
+
+  --halo-1: rgb(37 99 235 / 0.4);
+  --halo-2: rgb(31 162 255 / 0.18);
+  --halo-3: rgb(11 47 122 / 0.55);
+  --halo-4: rgb(101 221 251 / 0.12);
+  --halo-5: rgb(139 124 255 / 0.1);
+}
+
+/* ---------- Liquid Emerald ---------- */
+[data-theme='emerald'] {
+  --tone-ink: #030806;
+  --tone-ink-2: #06100d;
+  --tone-deep: #062219;
+  --tone-dark: #0a4d3b;
+  --tone-primary: #059669;
+  --tone-secondary: #10b981;
+  --tone-tertiary: #5eead4;
+  --tone-glint-cool: #65ddfb;
+  --tone-glint-warm: #d9f99d;
+
+  --tone-accent: #4fe0ae;
+  --tone-on-accent: #02140e;
+  --tone-accent-on-light: #047857;
+
+  --tone-fg: #f1fbf7;
+  --tone-muted: #a3bbb2;
+  --tone-subtle: #6f877e;
+
+  --tone-data-1: #4fe0ae;
+  --tone-data-2: #65ddfb;
+  --tone-data-3: #d9f99d;
+  --tone-data-4: #a7a0ff;
+
+  --gradient-accent: linear-gradient(135deg, #10b981 0%, #2dd4bf 55%, #6ee7c8 100%);
+  --gradient-text: linear-gradient(100deg, #ffffff 0%, #d5fbea 40%, #7cf3c8 76%, #5eead4 100%);
+  --gradient-iridescent: linear-gradient(115deg, #65ddfb 0%, #059669 30%, #10b981 55%, #5eead4 78%, #d9f99d 100%);
+
+  --halo-1: rgb(5 150 105 / 0.36);
+  --halo-2: rgb(94 234 212 / 0.14);
+  --halo-3: rgb(10 77 59 / 0.55);
+  --halo-4: rgb(16 185 129 / 0.12);
+  --halo-5: rgb(101 221 251 / 0.08);
+}
+
+/* ---------- Liquid Silver ---------- */
+[data-theme='silver'] {
+  --tone-ink: #050506;
+  --tone-ink-2: #0a0a0d;
+  --tone-deep: #141418;
+  --tone-dark: #2b2b33;
+  --tone-primary: #6b6b78;
+  --tone-secondary: #a9abb6;
+  --tone-tertiary: #e7e8ee;
+  --tone-glint-cool: #a8c4ff;
+  --tone-glint-warm: #e6d3bc;
+
+  --tone-accent: #e2e3ea;
+  --tone-on-accent: #0b0b0f;
+  --tone-accent-on-light: #27272f;
+
+  --tone-fg: #f5f5f7;
+  --tone-muted: #ababb4;
+  --tone-subtle: #76767f;
+
+  --tone-data-1: #e2e3ea;
+  --tone-data-2: #a8c4ff;
+  --tone-data-3: #e6d3bc;
+  --tone-data-4: #8f919c;
+
+  --gradient-accent: linear-gradient(135deg, #f4f4f7 0%, #c9cbd4 55%, #9ea0ac 100%);
+  --gradient-text: linear-gradient(100deg, #ffffff 0%, #e4e5ea 48%, #a9abb6 100%);
+  --gradient-iridescent: linear-gradient(115deg, #a8c4ff 0%, #6b6b78 30%, #e7e8ee 55%, #a9abb6 76%, #e6d3bc 100%);
+
+  --halo-1: rgb(160 162 176 / 0.2);
+  --halo-2: rgb(231 232 238 / 0.08);
+  --halo-3: rgb(43 43 51 / 0.6);
+  --halo-4: rgb(168 196 255 / 0.06);
+  --halo-5: rgb(230 211 188 / 0.05);
+}

@@ -31,7 +31,7 @@ export function MobileNavBar() {
     <div className="pointer-events-none fixed inset-x-0 top-0 z-30 pt-[var(--safe-top)] md:hidden">
       <div
         className={cn(
-          'absolute inset-0 border-b border-hairline bg-canvas/75 backdrop-blur-xl transition-opacity duration-200',
+          'absolute inset-0 border-b border-hairline bg-[color-mix(in_srgb,var(--tone-ink)_72%,transparent)] backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-200',
           collapsed ? 'opacity-100' : 'opacity-0',
         )}
         aria-hidden
@@ -44,7 +44,7 @@ export function MobileNavBar() {
             aria-label="Retour"
             className="pointer-events-auto absolute left-2 top-0 flex size-11 items-center justify-center rounded-full text-fg"
           >
-            <span className="flex size-9 items-center justify-center rounded-full bg-white/[0.1]">
+            <span className="glass-bar flex size-9 items-center justify-center rounded-full">
               <ChevronLeft className="-ml-0.5 size-5" strokeWidth={2.25} aria-hidden />
             </span>
           </button>

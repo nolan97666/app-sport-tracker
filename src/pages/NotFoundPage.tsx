@@ -14,7 +14,7 @@ export function NotFoundPage() {
     >
       <Link
         to="/"
-        className="rounded-full bg-fg px-5 py-2.5 text-[14px] font-medium text-canvas transition-opacity hover:opacity-90"
+        className="accent-fill rounded-full px-5 py-2.5 text-[14px] font-medium transition-[filter] hover:brightness-110"
       >
         Retour au Dashboard
       </Link>

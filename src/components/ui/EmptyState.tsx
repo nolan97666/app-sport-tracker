@@ -21,7 +21,10 @@ export function EmptyState({ icon, title, description, children, compact = false
         compact ? 'py-10' : 'py-16 sm:py-24',
       )}
     >
-      <IconTile icon={icon} size={compact ? 'md' : 'lg'} />
+      <span className="relative flex items-center justify-center">
+        <span className="absolute size-24 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--tone-secondary)_30%,transparent),transparent)]" aria-hidden />
+        <IconTile icon={icon} size={compact ? 'md' : 'lg'} className="relative" />
+      </span>
       <h2 className={cn('font-semibold tracking-[-0.015em]', compact ? 'mt-4 text-[16px]' : 'mt-6 text-xl')}>
         {title}
       </h2>

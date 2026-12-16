@@ -1,21 +1,23 @@
 /**
- * Chart colors. Recharts needs raw values (not Tailwind classes).
- * The two-step pair was validated for colour-blind separation and contrast
- * on the dark surface (dataviz palette validator).
+ * Chart colors. Recharts takes raw values: these are CSS variables, so every chart
+ * follows the active theme without re-rendering (SVG resolves var() itself).
  */
 export const CHART = {
-  accent: '#c6f36b',
-  /** Primary-muscle sets (stacked charts). */
-  primary: '#7ba332',
-  /** Secondary-muscle sets (stacked charts). */
-  secondary: '#4f6e22',
-  surface: '#111113',
+  accent: 'var(--color-accent)',
+  /** Gradient ends of the main series (bars, lines). */
+  from: 'var(--tone-primary)',
+  to: 'var(--tone-tertiary)',
+  /** Primary-muscle sets (stacked charts): the bright step. */
+  primary: 'var(--color-accent)',
+  /** Secondary-muscle sets (stacked charts): the deep step, clearly darker. */
+  secondary: 'color-mix(in srgb, var(--tone-primary) 62%, var(--tone-ink))',
+  surface: 'var(--tone-ink-2)',
   grid: 'rgba(255,255,255,0.06)',
-  axis: '#6e6e73',
-  cursor: 'rgba(255,255,255,0.14)',
+  axis: 'var(--color-subtle)',
+  cursor: 'rgba(255,255,255,0.16)',
 } as const;
 
-export const AXIS_TICK = { fill: '#8e939d', fontSize: 12 } as const;
+export const AXIS_TICK = { fill: 'var(--color-subtle)', fontSize: 12 } as const;
 
 /** Shared value axis: narrow enough to leave the width to the data on a phone. */
 export const Y_AXIS = { width: 42, tickCount: 4, tickLine: false, axisLine: false, tick: AXIS_TICK } as const;

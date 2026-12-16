@@ -152,7 +152,7 @@ function StatsView({ all }: { all: DatedActivity[] }) {
                       </span>
                     </span>
                     <span className="block h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
-                      <span className="block h-full rounded-full bg-accent" style={{ width: `${share.share * 100}%` }} />
+                      <span className="bar-fill block h-full rounded-full" style={{ width: `${share.share * 100}%` }} />
                     </span>
                   </span>
                 </Link>

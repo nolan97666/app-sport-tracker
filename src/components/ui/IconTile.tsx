@@ -12,16 +12,10 @@ const SIZES = {
   lg: { tile: 'size-14 rounded-2xl', icon: 'size-6' },
 } as const;
 
-/** Rounded square holding an icon, in the style of iOS settings icons. */
+/** Rounded square of tinted glass holding an icon (iOS settings style, in the theme's light). */
 export function IconTile({ icon: Icon, size = 'md', className }: IconTileProps) {
   return (
-    <div
-      className={cn(
-        'glass-subtle flex shrink-0 items-center justify-center text-fg',
-        SIZES[size].tile,
-        className,
-      )}
-    >
+    <div className={cn('tile flex shrink-0 items-center justify-center', SIZES[size].tile, className)}>
       <Icon className={SIZES[size].icon} strokeWidth={1.75} aria-hidden />
     </div>
   );

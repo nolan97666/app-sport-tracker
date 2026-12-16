@@ -29,8 +29,13 @@ export function TrendChart({ data, formatValue, height = 240, zeroBased = false,
         <AreaChart data={data} margin={{ top: 8, right: 12, left: -4, bottom: 0 }}>
           <defs>
             <linearGradient id="trend-wash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={CHART.accent} stopOpacity={0.16} />
-              <stop offset="100%" stopColor={CHART.accent} stopOpacity={0} />
+              <stop offset="0%" stopColor={CHART.to} stopOpacity={0.28} />
+              <stop offset="55%" stopColor={CHART.from} stopOpacity={0.08} />
+              <stop offset="100%" stopColor={CHART.from} stopOpacity={0} />
+            </linearGradient>
+            <linearGradient id="trend-line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor={CHART.from} />
+              <stop offset="100%" stopColor={CHART.to} />
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} stroke={CHART.grid} />
@@ -62,8 +67,8 @@ export function TrendChart({ data, formatValue, height = 240, zeroBased = false,
           <Area
             type="monotone"
             dataKey="value"
-            stroke={CHART.accent}
-            strokeWidth={2}
+            stroke="url(#trend-line)"
+            strokeWidth={2.5}
             fill="url(#trend-wash)"
             dot={data.length > 14 ? false : { r: 4, fill: CHART.accent, stroke: CHART.surface, strokeWidth: 2 }}
             activeDot={{ r: 6, fill: CHART.accent, stroke: CHART.surface, strokeWidth: 2 }}

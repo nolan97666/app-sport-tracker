@@ -8,8 +8,8 @@ interface BadgeProps {
 }
 
 const TONES = {
-  neutral: 'bg-white/[0.06] text-muted',
-  accent: 'bg-accent-soft text-accent',
+  neutral: 'border border-white/[0.06] bg-white/[0.05] text-muted',
+  accent: 'border border-accent/20 bg-accent-soft text-accent',
 } as const;
 
 export function Badge({ children, tone = 'neutral', className }: BadgeProps) {

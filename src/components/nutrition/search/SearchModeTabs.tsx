@@ -31,10 +31,12 @@ export function SearchModeTabs({ value, onChange }: SearchModeTabsProps) {
             onClick={() => onChange(id)}
             className={cn(
               'relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border px-1 py-3 md:gap-2 md:px-3 md:py-3.5 transition-[background-color,border-color,color] duration-200 ease-apple',
-              active ? 'border-accent bg-accent-soft text-accent' : 'border-hairline bg-surface text-muted hover:text-fg',
+              active
+                ? 'border-accent/40 bg-[linear-gradient(160deg,color-mix(in_srgb,var(--tone-primary)_34%,transparent),color-mix(in_srgb,var(--tone-secondary)_10%,transparent))] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.14),var(--glow-accent)]'
+                : 'border-hairline bg-surface text-muted hover:text-fg',
             )}
           >
-            <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+            <Icon className={cn('size-5', active && 'text-accent')} strokeWidth={1.75} aria-hidden />
             <span className="max-w-full truncate text-[11px] font-semibold md:text-[12px]">{label}</span>
             {!available && (
               <span className="absolute right-1.5 top-1.5 rounded-full bg-white/[0.06] px-1.5 text-[11px] max-md:hidden font-semibold uppercase tracking-wide text-subtle">

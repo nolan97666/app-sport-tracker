@@ -35,7 +35,7 @@ export function MealCard({ meal, entries, calorieGoal, expanded, onToggle, onAdd
           aria-controls={panelId}
           className="flex min-w-0 flex-1 items-center gap-3.5 text-left"
         >
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+          <span className="tile flex size-11 shrink-0 items-center justify-center rounded-2xl">
             <Icon className="size-5" strokeWidth={1.75} aria-hidden />
           </span>
           <span className="min-w-0 flex-1">
@@ -52,8 +52,8 @@ export function MealCard({ meal, entries, calorieGoal, expanded, onToggle, onAdd
               {entries.length > 0 && <span className="text-subtle"> · {entries.length} aliment{entries.length > 1 ? 's' : ''}</span>}
             </span>
             {calorieGoal !== null && (
-              <span className="mt-2 block h-1 max-w-48 overflow-hidden rounded-full bg-white/[0.07]" aria-hidden>
-                <span className="block h-full rounded-full bg-accent transition-[width] duration-500 ease-apple" style={{ width: `${ratio * 100}%` }} />
+              <span className="track mt-2 block h-1 max-w-48 overflow-hidden rounded-full" aria-hidden>
+                <span className="bar-fill block h-full rounded-full transition-[width] duration-500 ease-apple" style={{ width: `${ratio * 100}%` }} />
               </span>
             )}
           </span>
@@ -62,7 +62,7 @@ export function MealCard({ meal, entries, calorieGoal, expanded, onToggle, onAdd
           type="button"
           onClick={onAdd}
           aria-label={`Ajouter un aliment : ${label}`}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent desk:size-10 text-canvas shadow-sm transition-transform duration-200 hover:opacity-90 active:scale-90"
+          className="accent-fill flex size-11 shrink-0 items-center justify-center rounded-full desk:size-10 transition-[transform,filter] duration-200 hover:brightness-110 active:scale-90"
         >
           <Plus className="size-5" strokeWidth={2.5} />
         </button>

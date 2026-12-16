@@ -32,7 +32,7 @@ export function MuscleSetsChart({ rows, includeSecondary }: { rows: MuscleSets[]
           <BarChart data={data} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }} barCategoryGap={8}>
             <CartesianGrid horizontal={false} stroke={CHART.grid} />
             <XAxis type="number" tickLine={false} axisLine={false} tick={AXIS_TICK} allowDecimals={false} />
-            <YAxis type="category" dataKey="name" tickLine={false} axisLine={false} tick={{ ...AXIS_TICK, fill: '#a1a1a6' }} width={104} />
+            <YAxis type="category" dataKey="name" tickLine={false} axisLine={false} tick={{ ...AXIS_TICK, fill: 'var(--color-muted)' }} width={104} />
             <Tooltip
               cursor={{ fill: 'rgba(255,255,255,0.04)' }}
               content={(props) => (

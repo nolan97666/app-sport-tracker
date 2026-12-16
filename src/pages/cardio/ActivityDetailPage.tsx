@@ -55,7 +55,7 @@ export function ActivityDetailPage() {
 
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-center gap-4">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+          <span className="tile flex size-14 shrink-0 items-center justify-center rounded-2xl">
             <Icon className="size-7" strokeWidth={1.75} aria-hidden />
           </span>
           <div className="min-w-0">
@@ -177,7 +177,7 @@ function CompareBars({ label, rows, hint }: { label: string; rows: CompareRow[];
             <span className={cn(row.current ? 'font-medium text-fg' : 'text-muted')}>{row.label}</span>
             <div className="h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
               <div
-                className={cn('h-full rounded-r-[4px] transition-[width] duration-500 ease-apple', row.current ? 'bg-accent' : 'bg-fg/35')}
+                className={cn('h-full rounded-r-[4px] transition-[width] duration-500 ease-apple', row.current ? 'bar-fill' : 'bg-fg/30')}
                 style={{ width: `${(row.value / max) * 100}%` }}
               />
             </div>

@@ -54,7 +54,7 @@ export function RestTimer({ rest, onChange }: RestTimerProps) {
         <div className="w-[5.5rem]">
           <p className="text-[17px] font-semibold tabular-nums">{remaining > 0 ? format(remaining) : 'Terminé'}</p>
           <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-accent transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
+            <div className="bar-fill h-full rounded-full transition-[width] duration-200" style={{ width: `${progress * 100}%` }} />
           </div>
         </div>
         <Button size="sm" variant="ghost" onClick={() => adjust(-15)} aria-label="Retirer 15 secondes">

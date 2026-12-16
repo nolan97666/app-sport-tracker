@@ -3,6 +3,7 @@ import { Card } from '../../../components/ui/Card';
 import { ProgressRing } from '../../../components/ui/ProgressRing';
 import { useDailyNutrition } from '../../../hooks/data/useActivityData';
 import type { MacroKey } from '../../../types/nutrition';
+import { MACRO_TONES } from '../../../theme/palette';
 import { formatNumber } from '../../../utils/format';
 
 const MACROS: ReadonlyArray<{ key: MacroKey; label: string; unit: string }> = [
@@ -28,11 +29,14 @@ export function NutritionGauges({ date }: { date: string }) {
           const { consumed, goal, ratio, remaining } = summary.progress[key];
           return (
             <Card key={key} className="flex flex-col items-center gap-3 p-4 text-center sm:p-5">
-              <ProgressRing ratio={ratio} size={92} stroke={8} label={`${label} : ${goal ? `${Math.round(ratio * 100)} %` : 'objectif non défini'}`}>
+              <ProgressRing ratio={ratio} size={96} stroke={8} tone={MACRO_TONES[key]} label={`${label} : ${goal ? `${Math.round(ratio * 100)} %` : 'objectif non défini'}`}>
                 <span className="text-[17px] font-semibold tabular-nums">{goal ? `${Math.round(ratio * 100)}%` : '—'}</span>
               </ProgressRing>
               <div>
-                <p className="text-[13px] text-muted">{label}</p>
+                <p className="flex items-center justify-center gap-1.5 text-[13px] text-muted">
+                  <span className="size-1.5 rounded-full" style={{ background: MACRO_TONES[key].solid }} aria-hidden />
+                  {label}
+                </p>
                 <p className="mt-0.5 text-[15px] font-semibold tabular-nums">
                   {formatNumber(consumed, 0)}
                   <span className="font-normal text-subtle">
@@ -54,7 +58,7 @@ export function NutritionGauges({ date }: { date: string }) {
       </div>
       <p className="mt-3 text-[12px] text-subtle">
         {entryCount === 0 ? 'Aucun aliment enregistré pour ce jour. ' : ''}
-        <Link to={`/nutrition?date=${date}`} className="font-medium text-muted underline-offset-2 hover:text-fg hover:underline">
+        <Link to={`/nutrition?date=${date}`} className="font-medium text-accent underline-offset-2 hover:underline">
           {entryCount === 0 ? 'Ajouter un aliment' : 'Ouvrir le journal alimentaire'}
         </Link>
       </p>

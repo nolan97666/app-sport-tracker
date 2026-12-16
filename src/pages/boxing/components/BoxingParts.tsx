@@ -94,7 +94,7 @@ export function TypeDistribution({ shares }: { shares: TypeShare[] }) {
               </span>
             </div>
             <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-              <div className="h-full rounded-full bg-accent transition-[width] duration-500 ease-apple" style={{ width: `${s.share * 100}%` }} />
+              <div className="bar-fill h-full rounded-full transition-[width] duration-500 ease-apple" style={{ width: `${s.share * 100}%` }} />
             </div>
           </div>
         );

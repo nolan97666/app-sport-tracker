@@ -136,9 +136,9 @@ export function RecordActivityPage() {
               key={id}
               type="button"
               onClick={() => setSportId(id)}
-              className="glass flex min-h-16 items-center gap-3 rounded-card p-2.5 text-left sm:flex-col sm:items-start sm:p-4 transition-[background-color,border-color,transform] duration-300 ease-apple hover:border-hairline-strong hover:bg-surface-raised active:scale-[0.98]"
+              className="lift glass flex min-h-16 items-center gap-3 rounded-card p-2.5 text-left sm:flex-col sm:items-start sm:p-4"
             >
-              <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <span className="tile flex size-11 items-center justify-center rounded-xl">
                 <Icon className="size-5" strokeWidth={1.75} aria-hidden />
               </span>
               <span className="min-w-0 text-[15px] font-medium leading-tight">{label}</span>
@@ -163,7 +163,7 @@ export function RecordActivityPage() {
         className="flex flex-col gap-5"
       >
         <div className="flex items-center gap-4">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+          <span className="tile flex size-12 items-center justify-center rounded-2xl">
             <SportIcon className="size-6" strokeWidth={1.75} aria-hidden />
           </span>
           <div className="min-w-0 flex-1">

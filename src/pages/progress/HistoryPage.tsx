@@ -69,7 +69,7 @@ export function HistoryPage() {
                     <Link to={`/progression/entrees/${entry.id}`} className={buttonClass('ghost', 'icon')} aria-label="Modifier l’entrée">
                       <Pencil className="size-4" />
                     </Link>
-                    <Button size="icon" variant="ghost" onClick={() => setToDelete(entry.id)} aria-label="Supprimer l’entrée" className="hover:text-red-400">
+                    <Button size="icon" variant="ghost" onClick={() => setToDelete(entry.id)} aria-label="Supprimer l’entrée" className="hover:text-danger">
                       <Trash2 className="size-4" />
                     </Button>
                   </div>

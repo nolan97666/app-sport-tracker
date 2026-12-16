@@ -20,12 +20,14 @@ export function CardioDaySummary({ date }: { date: string }) {
   return (
     <Link
       to="/cardio/historique"
-      className="mb-3 grid grid-cols-2 gap-x-4 gap-y-3 rounded-card glass px-4 py-3.5 transition-colors hover:bg-surface-raised sm:grid-cols-4 sm:px-5"
+      className="lift mb-3 grid grid-cols-2 gap-x-4 gap-y-3 rounded-card glass px-4 py-3.5 sm:grid-cols-4 sm:px-5"
       aria-label="Résumé cardio du jour"
     >
       {items.map(({ icon: Icon, label, value }) => (
         <div key={label} className="flex items-center gap-2.5">
-          <Icon className="size-4 shrink-0 text-accent" aria-hidden />
+          <span className="tile flex size-8 shrink-0 items-center justify-center rounded-[10px]">
+            <Icon className="size-4" aria-hidden />
+          </span>
           <div className="min-w-0">
             <p className="truncate text-[11px] text-subtle">{label}</p>
             <p className="text-[15px] font-semibold tabular-nums">{value}</p>

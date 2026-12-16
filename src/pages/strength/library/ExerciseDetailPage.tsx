@@ -107,7 +107,7 @@ export function ExerciseDetailPage() {
               <Button onClick={() => setIsEditing(true)} aria-label="Modifier l’exercice">
                 <Pencil className="size-4" aria-hidden />
               </Button>
-              <Button variant="ghost" onClick={() => setConfirmDelete(true)} className="hover:text-red-400" aria-label="Supprimer l’exercice">
+              <Button variant="ghost" onClick={() => setConfirmDelete(true)} className="hover:text-danger" aria-label="Supprimer l’exercice">
                 <Trash2 className="size-4" aria-hidden />
               </Button>
             </>
@@ -115,7 +115,7 @@ export function ExerciseDetailPage() {
         </div>
       </header>
 
-      {error && <p className="mb-6 rounded-2xl bg-red-500/10 px-4 py-3 text-[14px] text-red-300">{error}</p>}
+      {error && <p className="mb-6 rounded-2xl bg-danger/10 px-4 py-3 text-[14px] text-danger">{error}</p>}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
         <Card className="flex flex-col">

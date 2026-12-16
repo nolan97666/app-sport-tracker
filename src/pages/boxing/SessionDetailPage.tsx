@@ -44,7 +44,7 @@ export function SessionDetailPage() {
 
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-center gap-4">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+          <span className="tile flex size-14 shrink-0 items-center justify-center rounded-2xl">
             <Icon className="size-7" strokeWidth={1.75} aria-hidden />
           </span>
           <div className="min-w-0">

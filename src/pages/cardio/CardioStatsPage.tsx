@@ -98,7 +98,7 @@ export function CardioStatsPage() {
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                        <div className="h-full rounded-full bg-accent" style={{ width: `${d.share * 100}%` }} />
+                        <div className="bar-fill h-full rounded-full" style={{ width: `${d.share * 100}%` }} />
                       </div>
                       <span className="w-12 text-right text-[12px] tabular-nums text-muted">{formatNumber(d.share * 100, 0)} %</span>
                     </div>

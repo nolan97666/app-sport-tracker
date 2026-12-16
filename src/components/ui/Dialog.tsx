@@ -91,7 +91,7 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md', cl
     >
       <div
         className={cn(
-          'absolute inset-0 animate-fade-in bg-black/50 transition-opacity duration-200 md:backdrop-blur-md',
+          'absolute inset-0 animate-fade-in bg-[color-mix(in_srgb,var(--tone-ink)_62%,transparent)] transition-opacity duration-200 md:backdrop-blur-md',
           closing && 'opacity-0',
         )}
         onClick={dismiss}
@@ -119,16 +119,16 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md', cl
             onPointerCancel={onPointerEnd}
             className="shrink-0 touch-none md:touch-auto"
           >
-            <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-white/20 md:hidden" aria-hidden />
+            <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-white/25 md:hidden" aria-hidden />
             <div className="flex items-center justify-between gap-4 py-2 pl-5 pr-3 sm:px-6 sm:pb-3 sm:pt-5">
-              <h2 className="min-w-0 text-[20px] font-semibold tracking-[-0.02em] desk:text-[17px]">{title}</h2>
+              <h2 className="min-w-0 text-[20px] font-semibold tracking-[-0.025em] desk:text-[18px]">{title}</h2>
               <button
                 type="button"
                 onClick={dismiss}
                 className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:text-fg desk:size-8"
                 aria-label="Fermer"
               >
-                <span className="flex size-8 items-center justify-center rounded-full bg-white/[0.1]">
+                <span className="flex size-8 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.08] transition-colors hover:bg-white/[0.14]">
                   <X className="size-4" strokeWidth={2.25} />
                 </span>
               </button>

@@ -78,7 +78,7 @@ export function WorkoutDetailPage() {
               Refaire
             </Button>
           )}
-          <Button variant="ghost" onClick={() => setConfirmDelete(true)} className="hover:text-red-400" aria-label="Supprimer la séance">
+          <Button variant="ghost" onClick={() => setConfirmDelete(true)} className="hover:text-danger" aria-label="Supprimer la séance">
             <Trash2 className="size-4" aria-hidden />
           </Button>
         </div>

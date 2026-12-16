@@ -38,7 +38,7 @@ export function WeekStrip({ selected, onSelect, activeDays }: WeekStripProps) {
               <span
                 className={cn(
                   'flex size-9 items-center justify-center rounded-full text-[16px] font-semibold tabular-nums transition-colors duration-200',
-                  isSelected ? 'bg-fg text-canvas' : active ? 'bg-accent-soft text-accent' : iso === today ? 'text-accent' : 'text-fg',
+                  isSelected ? 'accent-fill' : active ? 'bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]' : iso === today ? 'text-accent' : 'text-fg',
                   !isSelected && iso === today && 'ring-1 ring-inset ring-white/25',
                 )}
               >

@@ -10,7 +10,7 @@ export function DayRecap({ activities }: { activities: DatedActivity[] }) {
   if (activities.length === 0) {
     return (
       <Card className="flex items-center gap-4 py-6">
-        <CalendarDays className="size-5 shrink-0 text-subtle" aria-hidden />
+        <IconTile icon={CalendarDays} />
         <div>
           <p className="text-[15px] font-medium">Aucune activité ce jour-là</p>
           <p className="text-[13px] text-subtle">Les séances et activités enregistrées dans les modules apparaissent ici.</p>

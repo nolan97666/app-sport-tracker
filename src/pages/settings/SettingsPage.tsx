@@ -10,6 +10,7 @@ import { useRegisterBack } from '../../navigation/pageChrome';
 import { getNavItem } from '../../navigation/navItems';
 import { formatNumber } from '../../utils/format';
 import { AccountCard } from './AccountCard';
+import { AppearanceCard } from './AppearanceCard';
 
 interface StorageInfo {
   persisted: boolean;
@@ -38,9 +39,11 @@ export function SettingsPage() {
 
       <AccountCard />
 
+      <AppearanceCard />
+
       <Card className="mb-6">
         <div className="flex items-start gap-4">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-raised">
+          <div className="tile flex size-10 shrink-0 items-center justify-center rounded-xl">
             <Database className="size-[18px]" strokeWidth={1.75} aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
@@ -57,7 +60,7 @@ export function SettingsPage() {
                   {info.persisted ? (
                     <ShieldCheck className="size-4 text-accent" aria-hidden />
                   ) : (
-                    <TriangleAlert className="size-4 text-amber-300" aria-hidden />
+                    <TriangleAlert className="size-4 text-warning" aria-hidden />
                   )}
                   {info.persisted
                     ? 'Stockage persistant accordé : le navigateur ne supprimera pas ces données automatiquement.'
@@ -89,7 +92,7 @@ export function SettingsPage() {
 
       <Card className="mb-6">
         <div className="flex items-start gap-4">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-raised">
+          <div className="tile flex size-10 shrink-0 items-center justify-center rounded-xl">
             <Apple className="size-[18px]" strokeWidth={1.75} aria-hidden />
           </div>
           <div className="min-w-0 flex-1">

@@ -68,7 +68,7 @@ export function MonthCalendar({ month, onMonthChange, selected, onSelect, active
               className={cn(
                 'flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl text-[17px] font-medium tabular-nums transition-colors duration-200 ease-apple sm:rounded-2xl sm:text-[15px]',
                 isSelected
-                  ? 'bg-fg text-canvas'
+                  ? 'accent-fill'
                   : active
                     ? 'bg-accent-soft text-fg hover:bg-accent/20'
                     : 'text-muted hover:bg-white/[0.05]',
@@ -77,7 +77,7 @@ export function MonthCalendar({ month, onMonthChange, selected, onSelect, active
             >
               {day.getDate()}
               <span
-                className={cn('size-1 rounded-full', active ? (isSelected ? 'bg-canvas' : 'bg-accent') : 'bg-transparent')}
+                className={cn('size-1 rounded-full', active ? (isSelected ? 'bg-on-accent' : 'bg-accent shadow-[0_0_6px_var(--color-accent)]') : 'bg-transparent')}
                 aria-hidden
               />
             </button>

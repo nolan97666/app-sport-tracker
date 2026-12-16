@@ -83,13 +83,13 @@ export function DayStrip({ selected, onSelect, activeDays, activeLabel = 'activi
               className={cn(
                 'flex w-12 shrink-0 snap-center flex-col items-center gap-1 rounded-2xl py-2.5 transition-colors duration-200 ease-apple',
                 isSelected
-                  ? 'bg-fg text-canvas'
+                  ? 'accent-fill'
                   : hasActivity
                     ? 'bg-accent-soft text-fg hover:bg-accent/20'
                     : 'text-muted hover:bg-white/[0.05]',
               )}
             >
-              <span className={cn('text-[11px] font-medium', isSelected ? 'text-canvas/70' : 'text-subtle')}>
+              <span className={cn('text-[11px] font-medium', isSelected ? 'text-on-accent/75' : 'text-subtle')}>
                 {formatWeekdayShort(day).replace('.', '')}
               </span>
               <span className={cn('text-[17px] font-semibold tabular-nums', !isSelected && isCurrent && 'text-accent')}>
@@ -98,7 +98,7 @@ export function DayStrip({ selected, onSelect, activeDays, activeLabel = 'activi
               <span
                 className={cn(
                   'size-1.5 rounded-full',
-                  hasActivity ? (isSelected ? 'bg-canvas' : 'bg-accent') : 'bg-transparent',
+                  hasActivity ? (isSelected ? 'bg-on-accent' : 'bg-accent shadow-[0_0_6px_var(--color-accent)]') : 'bg-transparent',
                 )}
                 aria-hidden
               />

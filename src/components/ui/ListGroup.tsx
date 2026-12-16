@@ -7,7 +7,7 @@ import { cn } from '../../utils/cn';
 export function ListGroup({ title, children, className }: { title?: string; children: ReactNode; className?: string }) {
   return (
     <section className={className}>
-      {title && <h2 className="mb-2 px-4 text-[13px] font-medium text-subtle">{title}</h2>}
+      {title && <h2 className="mb-2 px-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-subtle">{title}</h2>}
       <div className="glass overflow-hidden rounded-card">{children}</div>
     </section>
   );
@@ -29,7 +29,7 @@ interface ListRowProps {
 export function ListRow({ icon: Icon, label, detail, value, to, onClick, tone = 'default', disabled }: ListRowProps) {
   const className = cn(
     'flex min-h-[52px] w-full items-center gap-3.5 px-4 py-2.5 text-left',
-    'border-b border-hairline last:border-b-0 transition-[background-color,opacity] active:bg-white/[0.06] disabled:opacity-40',
+    'border-b border-hairline last:border-b-0 transition-[background-color,opacity] hover:bg-white/[0.03] active:bg-white/[0.06] disabled:opacity-40',
     tone === 'danger' && 'text-danger',
   );
   const content = (

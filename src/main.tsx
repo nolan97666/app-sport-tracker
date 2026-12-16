@@ -3,10 +3,14 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { requestPersistentStorage } from './db/database';
 import { startSync } from './sync/syncManager';
+import { initTheme } from './theme/themeStore';
 import './styles/index.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element #root not found');
+
+// Colour theme chosen in the settings (default: Liquid Purple)
+initTheme();
 
 // Ask the browser to keep our data even under storage pressure (best effort)
 void requestPersistentStorage();

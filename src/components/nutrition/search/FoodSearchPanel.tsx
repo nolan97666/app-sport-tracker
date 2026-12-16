@@ -71,7 +71,7 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
           aria-label="Rechercher un aliment"
           enterKeyHint="search"
           autoFocus={window.matchMedia('(pointer: fine)').matches}
-          className="h-13 w-full rounded-2xl glass pl-11 pr-11 text-[16px] text-fg shadow-sm outline-none transition-colors placeholder:text-subtle focus:border-accent [&::-webkit-search-cancel-button]:hidden"
+          className="field h-13 w-full rounded-2xl pl-11 pr-11 text-[16px] text-fg placeholder:text-subtle [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
@@ -90,7 +90,7 @@ export function FoodSearchPanel({ onSelect, onCreate }: FoodSearchPanelProps) {
         onClick={onCreate}
         className="flex items-center gap-3 rounded-2xl border border-dashed border-accent/50 bg-accent-soft px-4 py-3 text-left transition-colors hover:border-accent"
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-canvas">
+        <span className="accent-fill flex size-9 shrink-0 items-center justify-center rounded-full">
           <Plus className="size-4.5" strokeWidth={2.5} aria-hidden />
         </span>
         <span className="min-w-0">
@@ -186,7 +186,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       onClick={onClick}
       className={cn(
         'hit inline-flex h-10 shrink-0 snap-start items-center gap-1.5 rounded-full border px-4 text-[15px] desk:h-8 desk:px-3.5 desk:text-[13px] font-medium whitespace-nowrap transition-colors duration-200',
-        active ? 'border-accent bg-accent text-canvas' : 'border-hairline bg-surface text-muted hover:text-fg',
+        active ? 'accent-fill border-transparent' : 'border-hairline bg-surface text-muted hover:text-fg',
       )}
     >
       {children}

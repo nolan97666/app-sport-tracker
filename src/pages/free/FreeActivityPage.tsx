@@ -104,7 +104,7 @@ export function FreeActivityPage() {
                       <Button size="icon" variant="ghost" onClick={() => setEditing(activity)} aria-label="Modifier l’activité">
                         <Pencil className="size-4" />
                       </Button>
-                      <Button size="icon" variant="ghost" onClick={() => setToDelete(activity)} aria-label="Supprimer l’activité" className="hover:text-red-400">
+                      <Button size="icon" variant="ghost" onClick={() => setToDelete(activity)} aria-label="Supprimer l’activité" className="hover:text-danger">
                         <Trash2 className="size-4" />
                       </Button>
                     </div>

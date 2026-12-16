@@ -7,3 +7,6 @@ dist
 .env.local
 .env.*.local
 Thumbs.db
+
+# Supabase CLI (état local du lien au projet)
+supabase/.temp/

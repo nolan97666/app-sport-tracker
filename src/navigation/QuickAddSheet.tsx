@@ -26,9 +26,9 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
             key={to}
             to={to}
             onClick={onClose}
-            className="glass-subtle flex aspect-square flex-col items-center justify-center gap-2.5 rounded-[24px] text-[14px] font-medium transition-[transform,opacity] duration-200 ease-apple active:scale-95"
+            className="glass flex aspect-square flex-col items-center justify-center gap-2.5 rounded-[24px] text-[14px] font-medium transition-[transform,opacity] duration-200 ease-apple active:scale-95"
           >
-            <span className="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent">
+            <span className="tile flex size-12 items-center justify-center rounded-2xl">
               <Icon className="size-6" strokeWidth={1.75} aria-hidden />
             </span>
             {label}

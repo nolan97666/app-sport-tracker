@@ -296,7 +296,7 @@ export function ExerciseBlock({
                 aria-label={set.done ? `Série ${label} validée — annuler` : `Valider la série ${label}`}
                 className={cn(
                   'flex size-12 items-center justify-center rounded-xl transition-[background-color,transform] desk:size-9 desk:rounded-lg duration-200 active:scale-90 disabled:opacity-30',
-                  set.done ? 'bg-accent text-canvas' : 'bg-white/[0.06] text-subtle hover:text-fg',
+                  set.done ? 'accent-fill' : 'bg-white/[0.06] text-subtle hover:text-fg',
                 )}
               >
                 <Check className="size-5 desk:size-4" strokeWidth={2.75} />

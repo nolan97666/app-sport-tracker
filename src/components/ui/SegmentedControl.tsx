@@ -33,7 +33,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               'hit h-10 min-w-0 flex-auto rounded-full px-1.5 text-[14px] font-medium whitespace-nowrap transition-[background-color,color] duration-200 ease-apple md:shrink-0 md:px-3.5 desk:h-8 desk:text-[13px]',
-              active ? 'bg-surface-hover text-fg shadow-sm' : 'text-muted hover:text-fg',
+              active ? 'bg-white/[0.13] text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_6px_16px_-8px_rgb(0_0_0/0.6)]' : 'text-muted hover:text-fg',
             )}
           >
             {option.label}

@@ -5,11 +5,12 @@ export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost' | 'dang
 export type ButtonSize = 'sm' | 'md' | 'icon';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-fg text-canvas hover:opacity-90',
-  accent: 'bg-accent text-canvas shadow-[0_8px_24px_-10px_var(--color-accent)] hover:opacity-90',
-  secondary: 'glass-subtle text-fg hover:bg-surface-hover',
-  ghost: 'text-muted hover:bg-white/[0.05] hover:text-fg',
-  danger: 'bg-danger/10 text-danger hover:bg-danger/15',
+  primary: 'bg-fg text-canvas shadow-[0_10px_30px_-14px_rgb(255_255_255/0.55)] hover:bg-fg/90',
+  /** The theme's gradient (see `accent-fill`). */
+  accent: 'accent-fill hover:brightness-110',
+  secondary: 'glass-subtle text-fg hover:bg-surface-hover hover:border-[var(--glass-border-hover)]',
+  ghost: 'text-muted hover:bg-white/[0.06] hover:text-fg',
+  danger: 'bg-danger/12 text-danger hover:bg-danger/18',
 };
 
 /** Finger-sized by default, compact with a mouse (`desk:`). */
@@ -23,8 +24,9 @@ const SIZES: Record<ButtonSize, string> = {
 export function buttonClass(variant: ButtonVariant = 'secondary', size: ButtonSize = 'md', className?: string) {
   return cn(
     'inline-flex shrink-0 items-center justify-center font-medium whitespace-nowrap',
-    'transition-[background-color,opacity,color,transform] duration-200 ease-apple active:scale-[0.97]',
-    'disabled:pointer-events-none disabled:opacity-40',
+    'transition-[background-color,opacity,color,transform,filter,border-color] duration-200 ease-apple active:scale-[0.97]',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+    'disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none',
     VARIANTS[variant],
     SIZES[size],
     className,
